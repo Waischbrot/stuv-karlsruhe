@@ -35,7 +35,7 @@ export function emptyForm(kind: EntryKind): EntryFormValues {
 		location: '',
 		ticketUrl: '',
 		pinned: false,
-		published: false
+		published: kind !== 'page'
 	};
 }
 

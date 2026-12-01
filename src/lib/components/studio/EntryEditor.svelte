@@ -6,6 +6,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
+	import EntryArticle from '#lib/components/site/EntryArticle.svelte';
 	import PostCard from '#lib/components/site/PostCard.svelte';
 	import Prose from '#lib/components/site/Prose.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -98,18 +99,97 @@
 
 	const chip = (on: boolean) =>
 		`rounded-full px-4 py-2 text-sm font-semibold transition ${on ? 'bg-ink text-white' : 'bg-cream hover:bg-ink/10'}`;
+
+	/** Whole editor: form or a preview of the finished post page. */
+	let mode = $state<'edit' | 'preview'>('edit');
+	let saveLabel = $derived(
+		saving
+			? 'Speichert …'
+			: !v.published
+				? 'Als Entwurf speichern'
+				: isNew
+					? 'Veröffentlichen'
+					: 'Speichern'
+	);
+	let preview = $derived({
+		kind: v.kind,
+		title: v.title || 'Titel',
+		excerpt: v.excerpt,
+		body: v.body,
+		card: v.card,
+		coverId: v.coverId,
+		gallery: v.gallery,
+		startsAt,
+		endsAt: isEvent ? parseBerlinLocal(v.endsAt) : null,
+		location: v.location,
+		ticketUrl: v.ticketUrl || null,
+		publishedAt: v.published ? new Date() : null
+	});
 </script>
 
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+	<div class="flex gap-1 rounded-full bg-white p-1" role="group" aria-label="Ansicht">
+		<button
+			type="button"
+			class={chip(mode === 'edit')}
+			aria-pressed={mode === 'edit'}
+			onclick={() => (mode = 'edit')}
+		>
+			Bearbeiten
+		</button>
+		<button
+			type="button"
+			class={chip(mode === 'preview')}
+			aria-pressed={mode === 'preview'}
+			onclick={() => (mode = 'preview')}
+		>
+			Vorschau
+		</button>
+	</div>
+	{#if mode === 'preview'}
+		<Button
+			type="submit"
+			form="entry-form"
+			size="lg"
+			class="h-11 rounded-full"
+			disabled={saving || uploading}
+		>
+			{saveLabel}
+		</Button>
+	{/if}
+</div>
+
+{#if mode === 'preview'}
+	<div class="-mx-4 border-y-2 border-dashed border-ink/20 bg-paper sm:mx-0 sm:border-2">
+		{#if isPage}
+			<header class="mx-auto max-w-5xl px-4 pt-14 text-center">
+				<h1
+					class="text-6xl leading-[0.88] font-extrabold text-balance uppercase [font-stretch:75%] sm:text-8xl"
+				>
+					{preview.title}
+				</h1>
+				{#if v.excerpt}<p class="mx-auto mt-4 max-w-2xl text-lg text-grey">{v.excerpt}</p>{/if}
+			</header>
+			<div class="mx-auto max-w-3xl px-4 py-12"><Prose source={v.body} /></div>
+		{:else}
+			<EntryArticle entry={preview} />
+		{/if}
+	</div>
+{/if}
+
 <form
+	id="entry-form"
 	method="POST"
 	action={isNew ? undefined : '?/save'}
 	class="grid grid-cols-1 gap-6 pb-28 lg:grid-cols-[minmax(0,1fr)_340px] lg:pb-0"
+	class:hidden={mode === 'preview'}
 	use:enhance={() => {
 		saving = true;
 		return async ({ result, update }) => {
 			await update({ reset: false, invalidateAll: true });
 			saving = false;
-			if (result.type === 'success') toast.success('Gespeichert');
+			if (result.type === 'success')
+				toast.success(v.published ? 'Gespeichert und online' : 'Als Entwurf gespeichert');
 		};
 	}}
 >
@@ -427,7 +507,7 @@
 				class="h-12 flex-1 rounded-full text-base"
 				disabled={saving || uploading}
 			>
-				{saving ? 'Speichert …' : 'Speichern'}
+				{saveLabel}
 			</Button>
 			{#if !isNew}
 				<Button

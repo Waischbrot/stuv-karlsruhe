@@ -24,11 +24,6 @@
 						startsAt={e.kind === 'event' ? e.startsAt : null}
 						class="shadow-lg transition group-hover:shadow-2xl"
 					/>
-					{#if i === 0}
-						<span class="absolute -top-6 left-3 rotate-[-8deg] font-hand text-3xl text-red">
-							neu!
-						</span>
-					{/if}
 					{#if e.gallery.length}
 						<span
 							class="absolute -right-2 -bottom-4 rotate-6 bg-ink px-2 py-0.5 font-hand text-lg text-white"
