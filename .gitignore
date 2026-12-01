@@ -28,3 +28,4 @@ test-results
 
 # Uploads (local dev)
 /data
+.claude

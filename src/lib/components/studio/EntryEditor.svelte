@@ -25,7 +25,9 @@
 	let { initial, error, isNew = false }: Props = $props();
 
 	// The editor works on its own copy of the initial values.
+	// svelte-ignore state_referenced_locally
 	let v = $state(structuredClone(initial));
+	// svelte-ignore state_referenced_locally
 	let itemsText = $state(initial.card.items.join('\n'));
 	let tab = $state<'write' | 'preview'>('write');
 	let saving = $state(false);

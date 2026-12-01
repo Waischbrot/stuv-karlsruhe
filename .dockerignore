@@ -1,0 +1,16 @@
+node_modules
+build
+.svelte-kit
+.git
+.github
+.claude
+.idea
+.env
+.env.*
+!.env.example
+data
+test-results
+playwright-report
+docs
+*.md
+!src/**/*.md
