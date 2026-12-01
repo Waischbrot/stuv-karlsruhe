@@ -1,5 +1,3 @@
-import type { Pose } from '#lib/components/site/Krokki.svelte';
-
 /** Static site facts. Change here, not in components. */
 export const site = {
 	name: 'StuV Karlsruhe',
@@ -25,12 +23,11 @@ export const site = {
 	},
 	tickets: 'https://tickets.stuv-karlsruhe.de/',
 	/** Krokki pose shown next to the title of an info page (slug → pose). */
-	pageMascot: { 'ueber-uns': 'bubble', ada: 'cap' } as Record<string, Pose>
+	pageMascot: { 'ueber-uns': 'bubble', ada: 'cap' } as Record<string, string>
 } as const;
 
 export const nav = [
 	{ href: '/', label: 'Home' },
-	{ href: '/events', label: 'Events' },
 	{ href: '/posts', label: 'News' },
 	{ href: '/merch', label: 'Merch' },
 	{ href: '/hochschulsport', label: 'Sport' },
@@ -49,7 +46,7 @@ export const studyLinks = [
 
 /** Linktree replacement for the Instagram bio (/links). */
 export const links = [
-	{ href: '/events', label: 'Nächste Events' },
+	{ href: '/posts', label: 'News und Events' },
 	{ href: site.tickets, label: 'Event-Tickets' },
 	{ href: site.whatsapp.community, label: 'WhatsApp-Community (via Moodle)' },
 	{ href: '/kummerkasten', label: 'Kummerkasten (anonym)' },

@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, isNotNull, lt, lte, ne, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, isNotNull, lte, ne, or, sql } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { entry, type Entry } from '#lib/server/db/schema.ts';
 import type { EntryInput, EntryKind } from '#lib/content/entry.ts';
@@ -29,15 +29,6 @@ export function listUpcomingEvents(limit = 50) {
 		.from(entry)
 		.where(and(eq(entry.kind, 'event'), isPublished(), gte(eventEnd, sql`now()`)))
 		.orderBy(asc(entry.startsAt))
-		.limit(limit);
-}
-
-export function listPastEvents(limit = 12) {
-	return db
-		.select()
-		.from(entry)
-		.where(and(eq(entry.kind, 'event'), isPublished(), lt(eventEnd, sql`now()`)))
-		.orderBy(desc(entry.startsAt))
 		.limit(limit);
 }
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Krokki from '#lib/components/site/Krokki.svelte';
+	import { pickPose } from '#lib/content/krokki.ts';
 
 	const status = $derived(page.status);
 	const notFound = $derived(status === 404);
@@ -32,7 +33,7 @@
 					404
 				</p>
 				<Krokki
-					pose="cards"
+					pose={pickPose('baustelle', 'cards')}
 					class="absolute bottom-[-30%] left-1/2 w-[clamp(10rem,32vw,14rem)] -translate-x-1/2 rotate-2"
 				/>
 			</div>
@@ -63,10 +64,10 @@
 				Startseite
 			</a>
 			<a
-				href="/events"
+				href="/posts"
 				class="border-2 border-ink px-6 py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
 			>
-				Events
+				News
 			</a>
 		</div>
 	</div>
