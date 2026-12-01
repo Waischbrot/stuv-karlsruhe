@@ -12,6 +12,11 @@ export const variables = defineEnvVars({
 		description: 'Directory for uploaded images (Docker volume in production).',
 		schema: (value) => value || './data/uploads'
 	},
+	INSTAGRAM_TOKEN: {
+		description:
+			'Long-lived Instagram API token (Instagram Login, Professional account). Feed is hidden when unset.',
+		schema: optional
+	},
 	BOOTSTRAP_ADMIN_EMAIL: {
 		description:
 			'If set and no user exists yet, a one-time admin invite link is logged on startup.',

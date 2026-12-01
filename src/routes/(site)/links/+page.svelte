@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { links } from '#lib/site.ts';
+	import { links, studyLinks } from '#lib/site.ts';
 	import Logo from '#lib/components/site/Logo.svelte';
 </script>
 
@@ -19,6 +19,16 @@
 					class="block rounded-full bg-white px-6 py-4 font-bold shadow-sm transition hover:-translate-y-0.5 hover:bg-red hover:text-white"
 				>
 					{link.label}
+				</a>
+			</li>
+		{/each}
+	</ul>
+	<p class="mt-10 font-hand text-2xl text-red">fürs Studium</p>
+	<ul class="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 font-semibold">
+		{#each studyLinks as link (link.href)}
+			<li>
+				<a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-red">
+					{link.label} ↗
 				</a>
 			</li>
 		{/each}

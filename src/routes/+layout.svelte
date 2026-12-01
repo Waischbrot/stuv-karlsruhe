@@ -1,6 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import { Toaster } from '#lib/components/ui/sonner/index.ts';
+	import NavProgress from '#lib/components/site/NavProgress.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -12,5 +13,6 @@
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </svelte:head>
 
+<NavProgress />
 {@render children()}
 <Toaster position="top-center" richColors />

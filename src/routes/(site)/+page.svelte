@@ -1,8 +1,9 @@
 <script lang="ts">
 	import Hero from '#lib/components/site/Hero.svelte';
 	import NextEvent from '#lib/components/site/NextEvent.svelte';
-	import Feed from '#lib/components/site/Feed.svelte';
-	import { site } from '#lib/site.ts';
+	import NewsBoard from '#lib/components/site/NewsBoard.svelte';
+	import InstagramFeed from '#lib/components/site/InstagramFeed.svelte';
+	import { site, studyLinks } from '#lib/site.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -18,31 +19,50 @@
 
 <Hero />
 
+<nav aria-label="Wichtige Links" class="border-b border-ink/10 bg-white">
+	<ul
+		class="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4 py-4 text-sm font-semibold whitespace-nowrap sm:justify-center"
+	>
+		<li class="font-hand text-lg text-red">schnell zu</li>
+		{#each studyLinks as link (link.href)}
+			<li>
+				<a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-red">
+					{link.label} ↗
+				</a>
+			</li>
+		{/each}
+	</ul>
+</nav>
+
 {#if data.event}
 	<div class="mt-20"><NextEvent event={data.event} /></div>
 {/if}
 
-<section class="mx-auto mt-24 max-w-6xl px-4">
-	<h2 class="mb-10 text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
+<section class="mx-auto mt-28 max-w-6xl px-4">
+	<h2 class="mb-12 text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
 		News
 	</h2>
 	{#if data.feed.length}
-		<Feed entries={data.feed} />
-		<p class="mt-8 text-center">
-			<a href="/posts" class="font-hand text-3xl text-red hover:underline">alle Posts ansehen</a>
+		<NewsBoard entries={data.feed} />
+		<p class="mt-12 text-center">
+			<a href="/posts" class="font-hand text-3xl text-red hover:underline">alle News ansehen</a>
 		</p>
 	{:else}
-		<p class="text-center text-grey">Noch keine Posts.</p>
+		<p class="text-center text-grey">Noch keine News.</p>
 	{/if}
 </section>
 
+{#await data.instagram then posts}
+	<InstagramFeed {posts} />
+{/await}
+
 {#if data.pages.length}
-	<section class="mx-auto mt-24 max-w-4xl px-4">
+	<section class="mx-auto mt-28 max-w-4xl px-4">
 		<h2 class="mb-6 text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
-			Infos
+			Mehr von uns
 		</h2>
 		<ul class="border-t-2 border-ink">
-			{#each data.pages as p (p.slug)}
+			{#each [{ slug: 'merch', title: 'Merch', excerpt: 'Hoodies und Shirts mit Karlsruhe-Print.' }, { slug: 'hochschulsport', title: 'Hochschulsport', excerpt: 'Trainings, Zeiten und die WhatsApp-Gruppe.' }, ...data.pages] as p (p.slug)}
 				<li class="border-b border-ink/15">
 					<a href="/{p.slug}" class="group flex items-baseline justify-between gap-6 py-5">
 						<span>
