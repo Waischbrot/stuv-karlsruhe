@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { site } from '#lib/site.ts';
 	import type { Snippet } from 'svelte';
+	import Croc from './Croc.svelte';
 
 	let { notes }: { notes?: Snippet } = $props();
 	const meeting = `${site.meeting.label} · ${site.meeting.room} · ${site.meeting.day} · ${site.meeting.time}`;
@@ -54,6 +55,8 @@
 		</span>
 		{@render notes?.()}
 	</div>
+
+	<Croc animate class="absolute right-10 bottom-6 hidden w-28 lg:block xl:right-16 xl:w-36" />
 
 	<p
 		class="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs font-semibold tracking-[0.3em] uppercase opacity-80 sm:bottom-12"

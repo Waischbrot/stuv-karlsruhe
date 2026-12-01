@@ -1,9 +1,14 @@
 <script lang="ts">
 	import { site } from '#lib/site.ts';
+	import Croc from './Croc.svelte';
 	import Logo from './Logo.svelte';
 </script>
 
-<footer class="mt-24 bg-ink text-paper">
+<footer class="relative mt-24 bg-ink text-paper">
+	<Croc
+		animate
+		class="pointer-events-none absolute right-6 bottom-[calc(100%-6px)] h-[90px] w-auto sm:right-12 sm:h-[130px]"
+	/>
 	<div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-3">
 		<Logo light class="h-14" />
 		<address class="text-sm leading-relaxed text-paper/80 not-italic">
