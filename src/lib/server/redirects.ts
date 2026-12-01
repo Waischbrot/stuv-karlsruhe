@@ -9,15 +9,15 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
 	'/events-anstehendes/ersti-monat-2': '/posts',
 	'/datenschutzerklaerung': '/datenschutz',
 	'/whatsapp-community-link': '/links',
-	'/tipps-in-karlsruhe': '/links',
-	'/wohnen-in-ka': '/links',
-	'/bibliothek': '/links',
-	'/beratung': '/links',
-	'/pruefungen': '/links',
-	'/parken': '/links',
-	'/rapla-dualis': '/links',
-	'/drucken': '/links',
-	'/dhbewell': '/links'
+	'/tipps-in-karlsruhe': '/studi-guide',
+	'/wohnen-in-ka': '/studi-guide',
+	'/bibliothek': '/studi-guide',
+	'/beratung': '/studi-guide',
+	'/pruefungen': '/studi-guide',
+	'/parken': '/studi-guide',
+	'/rapla-dualis': '/studi-guide',
+	'/drucken': '/studi-guide',
+	'/dhbewell': '/studi-guide'
 };
 
 export function legacyRedirect(pathname: string): string | undefined {

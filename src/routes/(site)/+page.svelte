@@ -3,7 +3,7 @@
 	import NextEvent from '#lib/components/site/NextEvent.svelte';
 	import NewsBoard from '#lib/components/site/NewsBoard.svelte';
 	import InstagramFeed from '#lib/components/site/InstagramFeed.svelte';
-	import { site, studyLinks } from '#lib/site.ts';
+	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -18,21 +18,6 @@
 </svelte:head>
 
 <Hero />
-
-<nav aria-label="Wichtige Links" class="border-b border-ink/10 bg-white">
-	<ul
-		class="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4 py-4 text-sm font-semibold whitespace-nowrap sm:justify-center"
-	>
-		<li class="font-hand text-lg text-red">schnell zu</li>
-		{#each studyLinks as link (link.href)}
-			<li>
-				<a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-red">
-					{link.label} ↗
-				</a>
-			</li>
-		{/each}
-	</ul>
-</nav>
 
 {#if data.event}
 	<div class="mt-20"><NextEvent event={data.event} /></div>
@@ -51,6 +36,32 @@
 		<p class="text-center text-grey">Noch keine News.</p>
 	{/if}
 </section>
+
+{#if data.guide.length}
+	<section class="mx-auto mt-28 max-w-6xl px-4">
+		<div class="text-center">
+			<h2 class="text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">Studi-Guide</h2>
+			<p class="mt-2 font-hand text-3xl text-red">alles, was du im Studium brauchst</p>
+		</div>
+		<ol class="mt-10 grid gap-x-10 border-t-2 border-ink sm:grid-cols-2">
+			{#each data.guide as topic, i (topic.href)}
+				<li class="border-b border-ink/15">
+					<a href={topic.href} class="group flex items-baseline gap-5 py-5">
+						<span class="font-hand text-3xl text-red">{String(i + 1).padStart(2, '0')}</span>
+						<span
+							class="flex-1 text-2xl font-extrabold uppercase [font-stretch:75%] transition group-hover:text-red sm:text-3xl"
+						>
+							{topic.title}
+						</span>
+						<span aria-hidden="true" class="text-2xl text-red transition group-hover:translate-x-1">
+							→
+						</span>
+					</a>
+				</li>
+			{/each}
+		</ol>
+	</section>
+{/if}
 
 {#await data.instagram then posts}
 	<InstagramFeed {posts} />

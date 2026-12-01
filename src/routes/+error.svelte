@@ -40,7 +40,7 @@
 			<h1 class="sr-only">Seite nicht gefunden</h1>
 			<div class="mt-[clamp(6rem,24vw,10rem)]"></div>
 		{:else}
-			<Krokki pose="sign" text="Kurze Pause" class="w-52 sm:w-64" />
+			<Krokki pose={pickPose('pause', 'sign')} text="Kurze Pause" class="w-52 sm:w-64" />
 			<p
 				class="mt-6 text-7xl leading-none font-extrabold tracking-[-0.02em] text-red uppercase [font-stretch:75%] sm:text-8xl"
 			>

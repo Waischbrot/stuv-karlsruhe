@@ -21,14 +21,21 @@ in frame with some margin, no text, no letters, no logos, no other objects or pe
 
 ## Posen
 
-| Datei           | Wo auf der Seite | Prompt                                                                                                                                                                                                                      |
-| --------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `baustelle.png` | 404-Seite        | Full body, wearing a yellow construction helmet and an orange safety vest, holding a small traffic cone under one arm, scratching his head with the other hand, slightly confused but cheerful.                             |
-| `kante.png`     | Footer           | Front view, only head, shoulders and both hands visible above a straight horizontal edge at the very bottom of the image, both hands gripping that edge, peeking over it and smiling at the viewer. Nothing below the edge. |
-| `merch.png`     | Merch            | Full body, wearing a navy blue hoodie and black sunglasses, arms crossed, confident cool pose, leaning slightly.                                                                                                            |
-| `sport.png`     | Hochschulsport   | Full body, wearing a red tracksuit with two white stripes on the sleeves and trousers (no brand logos), white sneakers and a sweatband, dribbling an orange basketball, dynamic sporty pose.                                |
+Jede Stelle der Website nutzt eine eigene Pose. Liegt die neue Datei noch nicht vor, zeigt die Seite die bisherige Pose.
 
-Weitere Ideen, die die Seite noch nicht nutzt: `party` (Partyhut, Konfetti, Arme hoch), `brief` (sitzt und hält einen Umschlag mit rotem Herz), `abschluss` (Doktorhut und Talar mit Urkunde).
+| Datei           | Wo                   | Prompt                                                                                                                                                                                                                      |
+| --------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `baustelle.png` | 404-Seite            | Full body, wearing a yellow construction helmet and an orange safety vest, holding a small traffic cone under one arm, scratching his head with the other hand, slightly confused but cheerful.                             |
+| `pause.png`     | Fehlerseite (Server) | Full body, sitting on a toolbox, holding a wrench, wiping his forehead, tired but smiling, small sweat drop.                                                                                                                |
+| `kante.png`     | Footer               | Front view, only head, shoulders and both hands visible above a straight horizontal edge at the very bottom of the image, both hands gripping that edge, peeking over it and smiling at the viewer. Nothing below the edge. |
+| `merch.png`     | Merch                | Full body, wearing a navy blue hoodie and black sunglasses, arms crossed, confident cool pose, leaning slightly.                                                                                                            |
+| `sport.png`     | Hochschulsport       | Full body, wearing a red tracksuit with two white stripes on the sleeves and trousers (no brand logos), white sneakers and a sweatband, dribbling an orange basketball, dynamic sporty pose.                                |
+| `brief.png`     | Kummerkasten         | Sitting cross-legged, holding a white envelope with a red heart seal close to his chest, warm and caring smile, slightly tilted head.                                                                                       |
+| `megafon.png`   | News                 | Full body, standing on a small wooden crate, shouting happily into a red megaphone, one arm raised.                                                                                                                         |
+| `hallo.png`     | Über uns             | Full body, waving with one hand towards the viewer, the other hand on his hip, friendly and welcoming.                                                                                                                      |
+| `abschluss.png` | AdA-Schein           | Full body, wearing a black graduation cap and gown, proudly holding up a rolled diploma with a red ribbon.                                                                                                                  |
+| `guide.png`     | Studi-Guide          | Full body, wearing a small backpack, holding an unfolded map, pointing forward like a tour guide, adventurous smile.                                                                                                        |
+| `kaffee.png`    | Studio-Login         | Sitting at a small desk with an open laptop, holding a big white coffee mug, relaxed and focused.                                                                                                                           |
 
 ## Hinweise
 

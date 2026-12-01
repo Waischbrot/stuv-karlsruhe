@@ -22,8 +22,12 @@ export const site = {
 		merch: 'https://wa.me/490000000000'
 	},
 	tickets: 'https://tickets.stuv-karlsruhe.de/',
-	/** Krokki pose shown next to the title of an info page (slug → pose). */
-	pageMascot: { 'ueber-uns': 'bubble', ada: 'cap' } as Record<string, string>
+	/** Krokki poses for info pages (slug → preferred pose, then fallbacks). */
+	pageMascot: {
+		'ueber-uns': ['hallo', 'bubble'],
+		ada: ['abschluss', 'cap'],
+		'studi-guide': ['guide', 'coffee']
+	} as Record<string, string[]>
 } as const;
 
 export const nav = [
@@ -31,6 +35,7 @@ export const nav = [
 	{ href: '/posts', label: 'News' },
 	{ href: '/merch', label: 'Merch' },
 	{ href: '/hochschulsport', label: 'Sport' },
+	{ href: '/studi-guide', label: 'Studi-Guide' },
 	{ href: '/ueber-uns', label: 'Über uns' },
 	{ href: '/kummerkasten', label: 'Kummerkasten' }
 ] as const;

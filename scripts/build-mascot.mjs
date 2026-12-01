@@ -36,17 +36,6 @@ const props = {
 			<path d="M123 548 H287 M205 466 V630" fill="none" ${stroke(5)}/>
 			<path d="M148 488 C180 520 180 576 148 608 M262 488 C230 520 230 576 262 608" fill="none" ${stroke(5)}/>
 		</g>`,
-	party: `
-		<g transform="rotate(14 430 120)">
-			<path d="M360 186 L440 6 L520 186 Z" fill="#e2001a" ${line}/>
-			<path d="M392 116 L486 102 M374 156 L506 140 M412 70 L466 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-			<circle cx="440" cy="2" r="20" fill="#ffc72c" ${stroke(5)}/>
-		</g>
-		<g stroke="none">
-			<rect x="150" y="70" width="18" height="34" rx="4" fill="#fcdde6" transform="rotate(-25 159 87)"/>
-			<rect x="600" y="140" width="18" height="34" rx="4" fill="#c9c97e" transform="rotate(30 609 157)"/>
-			<circle cx="230" cy="40" r="10" fill="#f47621"/><circle cx="630" cy="70" r="9" fill="#e2001a"/>
-		</g>`,
 	sunglasses: `
 		<g transform="rotate(-6 330 250)">
 			<ellipse cx="262" cy="255" rx="64" ry="46" fill="#161616" ${line}/>

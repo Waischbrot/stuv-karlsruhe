@@ -5,6 +5,7 @@
 	import LockIcon from '@lucide/svelte/icons/lock';
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
 	import Krokki from '#lib/components/site/Krokki.svelte';
+	import { pickPose } from '#lib/content/krokki.ts';
 	import PaperStack from '#lib/components/site/PaperStack.svelte';
 	import type { PageProps } from './$types';
 
@@ -54,7 +55,10 @@
 </ul>
 
 <section class="relative mx-auto mt-16 max-w-2xl px-4 pb-8">
-	<Krokki pose="letter" class="absolute -top-24 -right-2 z-10 w-28 rotate-3 sm:-right-20 sm:w-40" />
+	<Krokki
+		pose={pickPose('brief', 'letter')}
+		class="absolute -top-24 -right-2 z-10 w-28 rotate-3 sm:-right-20 sm:w-40"
+	/>
 
 	<PaperStack class="rotate-[-0.6deg]">
 		{#if form?.sent}
