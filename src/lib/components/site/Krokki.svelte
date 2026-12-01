@@ -5,17 +5,16 @@
 <script lang="ts" module>
 	export const POSES = {
 		ball: [560, 542],
+		cards: [560, 603],
+		cheer: [560, 572],
 		bubble: [560, 535],
 		cap: [560, 557],
 		coffee: [560, 542],
-		helmet: [560, 560],
 		letter: [560, 533],
 		megaphone: [560, 435],
 		party: [560, 613],
-		peek: [560, 429],
 		sign: [560, 503],
-		sunglasses: [560, 510],
-		ticket: [560, 542]
+		sunglasses: [560, 510]
 	} as const;
 	export type Pose = keyof typeof POSES;
 </script>
@@ -24,7 +23,7 @@
 	import { cn } from '#lib/utils.ts';
 
 	let {
-		pose = 'peek',
+		pose = 'cards',
 		text,
 		class: className = ''
 	}: { pose?: Pose; text?: string; class?: string } = $props();

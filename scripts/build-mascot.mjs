@@ -14,32 +14,8 @@ const croc = { x: 90, y: 120, w: 524, h: 470 }; // 2x source in design space
 const stroke = (w = 7) =>
 	`stroke="#1c2a1f" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 const line = stroke();
-/**
- * Paw gripping an edge at y: palm above, three fingers hanging over it.
- * @param {number} x
- * @param {number} y
- */
-const hand = (x, y) => `
-	<g transform="translate(${x} ${y})">
-		<path d="M-46 4 C-48 -24 -28 -36 0 -36 C28 -36 48 -24 46 4 Z" fill="#5f9b3c" ${line}/>
-		<g fill="#5f9b3c" ${stroke(6)}>
-			<rect x="-40" y="-6" width="22" height="34" rx="11"/>
-			<rect x="-12" y="-6" width="22" height="38" rx="11"/>
-			<rect x="16" y="-6" width="22" height="34" rx="11"/>
-		</g>
-	</g>`;
-/** Peek pose: px kept below the edge line (fingers); fixed crop so the edge position is known. */
-const PEEK_BELOW = 50;
-const PEEK_CROP = { left: 110, top: 160, width: 640 };
 
 const props = {
-	peek: { edge: 520, front: hand(240, 520) + hand(500, 520) },
-	helmet: `
-		<g transform="rotate(7 400 168)">
-			<path d="M305 168 C302 98 350 74 400 74 C452 74 498 98 495 168 Z" fill="#ffc72c" ${line}/>
-			<path d="M382 78 C378 110 380 145 384 168 M418 78 C422 110 420 145 416 168" fill="none" ${stroke(5)}/>
-			<rect x="282" y="158" width="236" height="22" rx="11" fill="#f2a900" ${line}/>
-		</g>`,
 	sign: `
 		<g transform="rotate(-4 380 545)">
 			<rect x="110" y="470" width="540" height="150" rx="14" fill="#fffdf6" ${line}/>
@@ -82,13 +58,6 @@ const props = {
 			<ellipse cx="630" cy="536" rx="20" ry="90" fill="#ff5a6b" ${line}/>
 		</g>
 		<path d="M672 380 q22 30 6 66 M700 354 q34 48 10 102" fill="none" ${stroke(6)}/>`,
-	ticket: `
-		<g transform="rotate(-10 260 560)">
-			<rect x="110" y="488" width="300" height="136" rx="14" fill="#ffc72c" ${line}/>
-			<path d="M330 498 V614" fill="none" stroke="#1c2a1f" stroke-width="4" stroke-dasharray="10 9"/>
-			<text x="220" y="574" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="46" fill="#1c2a1f">TICKET</text>
-			<path d="M370 536 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-16 9 l4 -18 l-13 -12 l18 -2 Z" fill="#e2001a"/>
-		</g>`,
 	cap: `
 		<g transform="rotate(8 410 140)">
 			<path d="M330 136 L330 176 Q410 204 490 176 L490 136 Z" fill="#161616" ${line}/>
@@ -126,25 +95,34 @@ const image = `<image x="${croc.x}" y="${croc.y}" width="${croc.w}" height="${cr
 const only = process.argv.slice(2);
 for (const [name, def] of Object.entries(props)) {
 	if (only.length && !only.includes(name)) continue;
-	let body;
-	let height = H;
-	if (typeof def === 'string') {
-		body = `<g filter="url(#st)">${image}${def}</g>`;
-	} else {
-		// Peek: croc clipped at the edge after the outline filter (clean cut), fingers hang over it.
-		height = PAD.y + def.edge + PEEK_BELOW;
-		body = `<clipPath id="edge"><rect x="-200" y="-200" width="${W + 400}" height="${def.edge + 200}"/></clipPath>
-			<g clip-path="url(#edge)"><g filter="url(#st)">${image}</g></g>
-			<g filter="url(#st)">${def.front}</g>`;
-	}
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${height}">
+	const body = `<g filter="url(#st)">${image}${def}</g>`;
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">
 		<defs>${sticker}</defs><g transform="translate(${PAD.x} ${PAD.y})">${body}</g></svg>`;
-	const base = sharp(Buffer.from(svg));
-	const cropped =
-		typeof def === 'string'
-			? base.trim({ threshold: 1 })
-			: base.extract({ ...PEEK_CROP, height: height - PEEK_CROP.top });
-	const info = await cropped
+	const info = await sharp(Buffer.from(svg))
+		.trim({ threshold: 1 })
+		.resize({ width: 560, withoutEnlargement: true })
+		.webp({ quality: 86, alphaQuality: 90 })
+		.toFile(`${OUT}/${name}.webp`);
+	process.stdout.write(
+		`${name} ${info.width}x${info.height} ${(info.size / 1024).toFixed(1)} kB\n`
+	);
+}
+
+// Full-body poses: separate cut-outs from other StuV posts, only the sticker treatment.
+const FULL = {
+	cards: 'assets/mascot/croc-cards.png', // sitting in the hoodie with playing cards
+	cheer: 'assets/mascot/croc-cheer.png' // cheering, full body
+};
+for (const [name, file] of Object.entries(FULL)) {
+	if (only.length && !only.includes(name)) continue;
+	const { width = 0, height = 0 } = await sharp(file).metadata();
+	const w = width * 2;
+	const h = height * 2;
+	const png = await sharp(file).resize(w, h, { kernel: 'lanczos3' }).png().toBuffer();
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w + 80}" height="${h + 100}">
+		<defs>${sticker}</defs><g filter="url(#st)"><image x="40" y="40" width="${w}" height="${h}" xlink:href="data:image/png;base64,${png.toString('base64')}"/></g></svg>`;
+	const info = await sharp(Buffer.from(svg))
+		.trim({ threshold: 1 })
 		.resize({ width: 560, withoutEnlargement: true })
 		.webp({ quality: 86, alphaQuality: 90 })
 		.toFile(`${OUT}/${name}.webp`);

@@ -32,8 +32,8 @@
 					404
 				</p>
 				<Krokki
-					pose="helmet"
-					class="absolute bottom-[-18%] left-1/2 w-[clamp(10rem,34vw,15rem)] -translate-x-1/2"
+					pose="cards"
+					class="absolute bottom-[-30%] left-1/2 w-[clamp(10rem,32vw,14rem)] -translate-x-1/2 rotate-2"
 				/>
 			</div>
 			<h1 class="sr-only">Seite nicht gefunden</h1>
@@ -51,7 +51,7 @@
 		<p class="mt-6 max-w-md text-lg text-grey">{message}</p>
 		{#if notFound}
 			<p class="mt-2 font-hand text-2xl text-ink">
-				Vielleicht hilft dir einer dieser Links weiter.
+				Diese Seite haben wir leider nicht auf der Hand.
 			</p>
 		{/if}
 

@@ -25,7 +25,7 @@
 						class="shadow-lg transition group-hover:shadow-2xl"
 					/>
 					{#if i === 0}
-						<span class="absolute -top-5 -left-2 rotate-[-8deg] font-hand text-3xl text-red">
+						<span class="absolute -top-6 left-3 rotate-[-8deg] font-hand text-3xl text-red">
 							neu!
 						</span>
 					{/if}
