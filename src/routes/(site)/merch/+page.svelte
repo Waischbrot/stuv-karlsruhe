@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Krokki from '#lib/components/site/Krokki.svelte';
 	import { formatPrice } from '#lib/content/price.ts';
 	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -50,6 +51,10 @@
 </svelte:head>
 
 <section class="relative mx-auto max-w-3xl px-4 pt-12 text-center sm:pt-16">
+	<Krokki
+		pose="sunglasses"
+		class="absolute top-4 right-0 w-24 rotate-6 sm:top-8 sm:-right-16 sm:w-36"
+	/>
 	<h1 class="text-6xl font-extrabold uppercase [font-stretch:75%] sm:text-8xl">
 		Merch <span
 			class="inline-block -rotate-3 bg-ink px-3 font-serif text-pink normal-case italic [font-stretch:100%]"

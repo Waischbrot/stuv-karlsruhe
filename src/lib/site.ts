@@ -1,3 +1,5 @@
+import type { Pose } from '#lib/components/site/Krokki.svelte';
+
 /** Static site facts. Change here, not in components. */
 export const site = {
 	name: 'StuV Karlsruhe',
@@ -21,7 +23,9 @@ export const site = {
 		sport: 'https://chat.whatsapp.com/PLATZHALTER-SPORT',
 		merch: 'https://wa.me/490000000000'
 	},
-	tickets: 'https://tickets.stuv-karlsruhe.de/'
+	tickets: 'https://tickets.stuv-karlsruhe.de/',
+	/** Krokki pose shown next to the title of an info page (slug → pose). */
+	pageMascot: { 'ueber-uns': 'bubble', ada: 'cap' } as Record<string, Pose>
 } as const;
 
 export const nav = [

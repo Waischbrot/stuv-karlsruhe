@@ -44,7 +44,8 @@
 		</h2>
 		<div class="opacity-75"><Feed entries={data.past} /></div>
 	{/if}
-	<p class="mt-16 text-center">
+	<Krokki pose="ticket" class="mx-auto mt-20 w-32 -rotate-3 sm:w-40" />
+	<p class="mt-4 text-center">
 		<a class="font-hand text-3xl text-red hover:underline" href={site.tickets}>
 			zu den Event-Tickets
 		</a>

@@ -5,14 +5,21 @@
 	import { page } from '$app/state';
 
 	// Pages with their own Krokki pose: no second croc in the footer.
-	const OWN_CROC = new Set(['/(site)/hochschulsport', '/(site)/kummerkasten']);
+	const OWN_CROC = new Set([
+		'/(site)/hochschulsport',
+		'/(site)/kummerkasten',
+		'/(site)/merch',
+		'/(site)/posts',
+		'/(site)/events',
+		'/(site)/[slug]'
+	]);
 </script>
 
 <footer class="relative mt-24 bg-ink text-paper">
 	{#if !OWN_CROC.has(page.route.id ?? '')}
 		<Krokki
 			pose="peek"
-			class="pointer-events-none absolute right-6 bottom-[calc(100%-4px)] w-24 sm:right-12 sm:w-32"
+			class="pointer-events-none absolute right-6 bottom-full w-28 translate-y-[10.2%] sm:right-12 sm:w-36"
 		/>
 	{/if}
 	<div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-3">
