@@ -2,6 +2,7 @@
 	import PostCard from '#lib/components/site/PostCard.svelte';
 	import Countdown from '#lib/components/site/Countdown.svelte';
 	import Prose from '#lib/components/site/Prose.svelte';
+	import Gallery from '#lib/components/site/Gallery.svelte';
 	import { formatDate, formatDateTime, formatTime } from '#lib/content/time.ts';
 	import type { PageProps } from './$types';
 
@@ -69,3 +70,12 @@
 		{#if e.body}<Prose source={e.body} class="mt-6" />{/if}
 	</div>
 </article>
+
+{#if e.gallery.length}
+	<section class="mx-auto max-w-6xl px-4 pb-10">
+		<h2 class="mb-6 text-center text-4xl font-extrabold uppercase [font-stretch:75%] sm:text-6xl">
+			Galerie
+		</h2>
+		<Gallery images={e.gallery} />
+	</section>
+{/if}

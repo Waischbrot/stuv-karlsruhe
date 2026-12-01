@@ -32,6 +32,8 @@
 	let tab = $state<'write' | 'preview'>('write');
 	let saving = $state(false);
 	let uploading = $state(false);
+	// svelte-ignore state_referenced_locally
+	let sellTickets = $state(Boolean(initial.ticketUrl));
 
 	let isEvent = $derived(v.kind === 'event');
 	let isPage = $derived(v.kind === 'page');
@@ -83,6 +85,15 @@
 		const id = await upload(e.currentTarget.files?.[0]);
 		if (id) v.body = `${v.body.trimEnd()}\n\n![Bildbeschreibung](/media/${id})\n`;
 		e.currentTarget.value = '';
+	}
+
+	async function addGallery(e: Event & { currentTarget: HTMLInputElement }) {
+		const input = e.currentTarget;
+		for (const file of Array.from(input.files ?? [])) {
+			const id = await upload(file);
+			if (id) v.gallery.push(id);
+		}
+		input.value = '';
 	}
 
 	const chip = (on: boolean) =>
@@ -167,14 +178,67 @@
 						placeholder="Cen Nightclub"
 					/>
 				</div>
-				<div class="grid gap-2">
-					<Label for="ticketUrl">Ticket-Link (optional)</Label><Input
-						id="ticketUrl"
-						type="url"
-						bind:value={v.ticketUrl}
-						placeholder="https://tickets.stuv-karlsruhe.de/…"
+				<div class="flex items-center justify-between gap-3 sm:col-span-2">
+					<Label for="sellTickets">Ticketverkauf</Label>
+					<Switch
+						id="sellTickets"
+						bind:checked={sellTickets}
+						onCheckedChange={(on) => {
+							if (!on) v.ticketUrl = '';
+						}}
 					/>
 				</div>
+				{#if sellTickets}
+					<div class="grid gap-2 sm:col-span-2">
+						<Label for="ticketUrl">Link zum Ticketshop</Label><Input
+							id="ticketUrl"
+							type="url"
+							bind:value={v.ticketUrl}
+							required
+							placeholder="https://tickets.stuv-karlsruhe.de/…"
+						/>
+					</div>
+				{/if}
+			</section>
+		{/if}
+
+		{#if !isPage}
+			<section class="grid gap-3 rounded-2xl bg-white p-5">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<h2 class="font-extrabold">Galerie</h2>
+					<label
+						class="cursor-pointer rounded-full bg-cream px-4 py-2 text-sm font-semibold hover:bg-ink/10"
+					>
+						Fotos hinzufügen
+						<input
+							type="file"
+							accept="image/*"
+							multiple
+							class="sr-only"
+							onchange={addGallery}
+							disabled={uploading}
+						/>
+					</label>
+				</div>
+				{#if v.gallery.length}
+					<ul class="grid grid-cols-3 gap-2 sm:grid-cols-4">
+						{#each v.gallery as id, i (id)}
+							<li class="group relative">
+								<img src="/media/{id}" alt="" class="aspect-square w-full rounded object-cover" />
+								<button
+									type="button"
+									class="absolute top-1 right-1 rounded-full bg-ink/80 px-2 text-sm text-white"
+									aria-label="Foto entfernen"
+									onclick={() => v.gallery.splice(i, 1)}
+								>
+									×
+								</button>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="text-sm text-grey">Fotos vom Event erscheinen als Galerie unter dem Beitrag.</p>
+				{/if}
 			</section>
 		{/if}
 
