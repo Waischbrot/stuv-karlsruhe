@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm';
 import { INSTAGRAM_TOKEN, UPLOAD_DIR } from '$app/env/private';
 import { db } from '#lib/server/db/index.ts';
 import { appSetting } from '#lib/server/db/schema.ts';
+import { site } from '#lib/site.ts';
 
 /**
  * Latest Instagram posts via the Instagram API (Instagram Login).
@@ -12,7 +13,7 @@ import { appSetting } from '#lib/server/db/schema.ts';
  * contact Meta. Results are cached in memory; the token is refreshed weekly
  * and persisted in `app_setting` (long-lived tokens expire after 60 days).
  */
-export type InstagramPost = { id: string; permalink: string; caption: string; timestamp: string };
+export type InstagramPost = { id: string; image: string; permalink: string; caption: string };
 
 const API = 'https://graph.instagram.com';
 const TTL_MS = 30 * 60 * 1000;
@@ -68,7 +69,21 @@ type ApiMedia = {
 	timestamp: string;
 };
 
+/** Shown until an API token is configured: recent posts saved from the old website. */
+const FALLBACK: InstagramPost[] = Array.from({ length: 8 }, (_, i) => ({
+	id: `fallback-${i + 1}`,
+	image: `/img/instagram/post-${i + 1}.webp`,
+	permalink: site.instagram.url,
+	caption: ''
+}));
+
+/** Latest posts from the API, or the saved fallback posts when the API yields nothing. */
 export async function latestInstagram(limit = 8): Promise<InstagramPost[]> {
+	const posts = await fetchLatest(limit);
+	return posts.length ? posts : FALLBACK.slice(0, limit);
+}
+
+async function fetchLatest(limit: number): Promise<InstagramPost[]> {
 	if (cache && Date.now() - cache.at < TTL_MS) return cache.posts.slice(0, limit);
 	try {
 		const token = await getToken();
@@ -84,9 +99,9 @@ export async function latestInstagram(limit = 8): Promise<InstagramPost[]> {
 			await storeImage(m.id, image);
 			posts.push({
 				id: m.id,
+				image: `/ig/${m.id}`,
 				permalink: m.permalink,
-				caption: m.caption ?? '',
-				timestamp: m.timestamp
+				caption: m.caption ?? ''
 			});
 		}
 		cache = { at: Date.now(), posts };

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandIcon from '#lib/components/site/BrandIcon.svelte';
 	import Krokki from '#lib/components/site/Krokki.svelte';
 	import { pickPose } from '#lib/content/krokki.ts';
 	import { groupByWeekday } from '#lib/content/weekdays.ts';
@@ -117,9 +118,9 @@
 			</p>
 			<a
 				href={site.whatsapp.sport}
-				class="mt-5 inline-block rounded-full bg-red px-6 py-3 font-bold text-white md:hidden"
+				class="mt-5 inline-flex items-center gap-2 rounded-full bg-red px-6 py-3 font-bold text-white md:hidden"
 			>
-				Gruppe beitreten
+				<BrandIcon name="whatsapp" class="size-5" />Gruppe beitreten
 			</a>
 			<p class="mt-5 font-hand text-2xl text-grey">
 				Fragen? Schreib an

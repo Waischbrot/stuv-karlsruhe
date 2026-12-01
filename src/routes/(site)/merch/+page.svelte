@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandIcon from '#lib/components/site/BrandIcon.svelte';
 	import Krokki from '#lib/components/site/Krokki.svelte';
 	import { pickPose } from '#lib/content/krokki.ts';
 	import { site } from '#lib/site.ts';
@@ -8,8 +9,8 @@
 	let { data }: PageProps = $props();
 
 	const orders = $derived([
-		{ name: 'WhatsApp', href: site.whatsapp.merch, qr: data.whatsappQr },
-		{ name: 'Instagram', href: site.instagram.dm, qr: data.instagramQr }
+		{ name: 'WhatsApp', icon: 'whatsapp' as const, href: site.whatsapp.merch, qr: data.whatsappQr },
+		{ name: 'Instagram', icon: 'instagram' as const, href: site.instagram.dm, qr: data.instagramQr }
 	]);
 </script>
 
@@ -62,9 +63,9 @@
 					href={o.href}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="mt-5 inline-block text-xl font-bold tracking-[0.15em] uppercase underline decoration-red decoration-2 underline-offset-[6px] hover:text-red sm:text-2xl"
+					class="mt-5 inline-flex items-center gap-2 text-xl font-bold tracking-[0.15em] uppercase underline decoration-red decoration-2 underline-offset-[6px] hover:text-red sm:text-2xl"
 				>
-					{o.name} ↗
+					<BrandIcon name={o.icon} class="size-6" />{o.name} ↗
 				</a>
 			</div>
 		{/each}

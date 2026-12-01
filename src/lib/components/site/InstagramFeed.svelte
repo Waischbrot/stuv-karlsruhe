@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandIcon from './BrandIcon.svelte';
 	import { site } from '#lib/site.ts';
 	import type { InstagramPost } from '#lib/server/services/instagram.ts';
 
@@ -15,9 +16,9 @@
 				href={site.instagram.url}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="font-hand text-3xl text-red hover:underline"
+				class="inline-flex items-center gap-2 font-hand text-3xl text-red hover:underline"
 			>
-				{site.instagram.handle}
+				<BrandIcon name="instagram" class="size-6" />{site.instagram.handle}
 			</a>
 		</div>
 		<ul class="grid grid-cols-2 gap-1 sm:grid-cols-4">
@@ -31,7 +32,7 @@
 						aria-label={post.caption.slice(0, 80) || 'Instagram-Post'}
 					>
 						<img
-							src="/ig/{post.id}"
+							src={post.image}
 							alt=""
 							loading="lazy"
 							class="size-full object-cover transition duration-300 group-hover:scale-105"

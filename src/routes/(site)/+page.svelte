@@ -37,32 +37,6 @@
 	{/if}
 </section>
 
-{#if data.guide.length}
-	<section class="mx-auto mt-28 max-w-6xl px-4">
-		<div class="text-center">
-			<h2 class="text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">Studi-Guide</h2>
-			<p class="mt-2 font-hand text-3xl text-red">alles, was du im Studium brauchst</p>
-		</div>
-		<ol class="mt-10 grid gap-x-10 border-t-2 border-ink sm:grid-cols-2">
-			{#each data.guide as topic, i (topic.href)}
-				<li class="border-b border-ink/15">
-					<a href={topic.href} class="group flex items-baseline gap-5 py-5">
-						<span class="font-hand text-3xl text-red">{String(i + 1).padStart(2, '0')}</span>
-						<span
-							class="flex-1 text-2xl font-extrabold uppercase [font-stretch:75%] transition group-hover:text-red sm:text-3xl"
-						>
-							{topic.title}
-						</span>
-						<span aria-hidden="true" class="text-2xl text-red transition group-hover:translate-x-1">
-							→
-						</span>
-					</a>
-				</li>
-			{/each}
-		</ol>
-	</section>
-{/if}
-
 {#await data.instagram then posts}
 	<InstagramFeed {posts} />
 {/await}

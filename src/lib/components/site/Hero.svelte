@@ -1,5 +1,6 @@
 <!-- Campus photo with a thin inset frame, centred headline and handwritten notes around it. -->
 <script lang="ts">
+	import BrandIcon from './BrandIcon.svelte';
 	import { site } from '#lib/site.ts';
 	import type { Snippet } from 'svelte';
 
@@ -43,9 +44,9 @@
 			href={site.instagram.url}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="hidden font-hand text-3xl [text-shadow:0_2px_12px_rgb(0_0_0/0.6)] hover:text-red lg:absolute lg:-top-20 lg:right-0 lg:block lg:rotate-6"
+			class="hidden font-hand text-3xl [text-shadow:0_2px_12px_rgb(0_0_0/0.6)] hover:text-red lg:absolute lg:-top-20 lg:right-0 lg:flex lg:rotate-6 lg:items-center lg:gap-2"
 		>
-			{site.instagram.handle}
+			<BrandIcon name="instagram" class="size-6" />{site.instagram.handle}
 		</a>
 		<span
 			class="hidden font-hand text-3xl [text-shadow:0_2px_12px_rgb(0_0_0/0.6)] lg:absolute lg:-top-16 lg:left-0 lg:block lg:-rotate-6"

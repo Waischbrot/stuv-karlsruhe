@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrandIcon from './BrandIcon.svelte';
 	import { site } from '#lib/site.ts';
 	import Logo from './Logo.svelte';
 	import Krokki from './Krokki.svelte';
@@ -24,16 +25,21 @@
 			</a>
 		</address>
 		<div class="flex flex-col gap-2 text-sm">
-			<a class="hover:text-red" href={site.instagram.url} rel="noopener noreferrer" target="_blank">
-				Instagram
+			<a
+				class="inline-flex items-center gap-2 hover:text-red"
+				href={site.instagram.url}
+				rel="noopener noreferrer"
+				target="_blank"
+			>
+				<BrandIcon name="instagram" /> Instagram
 			</a>
 			<a
-				class="hover:text-red"
+				class="inline-flex items-center gap-2 hover:text-red"
 				href={site.whatsapp.community}
 				rel="noopener noreferrer"
 				target="_blank"
 			>
-				WhatsApp-Community
+				<BrandIcon name="whatsapp" /> WhatsApp-Community
 			</a>
 			<a class="hover:text-red" href={site.tickets} rel="noopener noreferrer" target="_blank">
 				Event-Tickets
