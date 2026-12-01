@@ -4,7 +4,7 @@ Diese Ergänzung beschreibt die Verarbeitung auf dieser Website. Sie geht den al
 
 ### Was hier nicht eingesetzt wird
 
-Diese Website nutzt **kein** Google Analytics, **kein** Google Maps, **keinen** eingebetteten Instagram-Feed und lädt **keine** Schriftarten oder Skripte von Drittanbietern. Alle Schriftarten werden lokal von unserem Server ausgeliefert.
+Diese Website nutzt **kein** Google Analytics, **kein** Google Maps, **keine** Instagram-Einbettung von Meta und lädt **keine** Schriftarten oder Skripte von Drittanbietern. Alle Schriftarten werden lokal von unserem Server ausgeliefert.
 
 ### Hosting und Server-Logs
 
@@ -21,6 +21,10 @@ Für Besucher*innen setzen wir keine Cookies. Nur wer sich als Redakteur*in anme
 ### Redaktionszugang
 
 Für Redakteur*innen speichern wir Name, E-Mail-Adresse, ein gehashtes Passwort sowie Sitzungsdaten (inkl. IP-Adresse und Browser-Kennung der Sitzung), um den Zugang abzusichern. Die Daten werden gelöscht, wenn der Zugang entfernt wird.
+
+### Instagram-Feed
+
+Auf der Startseite zeigen wir unsere neuesten Instagram-Beiträge. Unser Server lädt die Bilder direkt bei Instagram und liefert sie selbst aus. Beim Ansehen der Startseite werden deshalb keine Daten an Meta übertragen, erst wenn du einen Beitrag anklickst und Instagram öffnest.
 
 ### Ticketshop und externe Links
 

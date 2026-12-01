@@ -1,101 +1,149 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { onMount } from 'svelte';
-	import { Button } from '#lib/components/ui/button/index.ts';
-	import { Input } from '#lib/components/ui/input/index.ts';
-	import { Textarea } from '#lib/components/ui/textarea/index.ts';
-	import { Label } from '#lib/components/ui/label/index.ts';
+	import EyeOffIcon from '@lucide/svelte/icons/eye-off';
+	import LockIcon from '@lucide/svelte/icons/lock';
+	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
+	import Croc from '#lib/components/site/Croc.svelte';
+	import PaperStack from '#lib/components/site/PaperStack.svelte';
 	import type { PageProps } from './$types';
 
 	let { form }: PageProps = $props();
 	let startedAt = $state(0);
 	onMount(() => (startedAt = Date.now()));
 	let pending = $state(false);
+
+	const promises = [
+		{
+			icon: EyeOffIcon,
+			title: 'Anonym, wenn du willst',
+			text: 'Name und Kontakt sind freiwillig.'
+		},
+		{ icon: LockIcon, title: 'Vertraulich', text: 'Nur der StuV-Vorsitz liest deine Nachricht.' },
+		{
+			icon: MessageCircleIcon,
+			title: 'Wir kümmern uns',
+			text: 'Mit Kontakt melden wir uns bei dir.'
+		}
+	];
+	const field =
+		'w-full border-0 border-b-2 border-ink/15 bg-transparent px-0 py-2 text-lg outline-none placeholder:text-grey/60 focus:border-red';
 </script>
 
 <svelte:head><title>Kummerkasten | StuV Karlsruhe</title></svelte:head>
 
-<section class="mx-auto grid max-w-5xl grid-cols-1 gap-10 px-4 py-12 md:grid-cols-2">
-	<div>
-		<h1
-			class="text-6xl leading-[0.9] font-extrabold tracking-tight uppercase [font-stretch:75%] sm:text-7xl"
-		>
-			Kummer&shy;kasten
-		</h1>
-		<p class="mt-6 text-lg">
-			Probleme mit Vorlesungen, Organisation oder eine Idee? Schreib uns, gern <strong>
-				anonym
-			</strong>. Nachrichten liest nur der StuV-Vorsitz.
-		</p>
-		<p class="mt-6 text-sm text-grey">
-			In einer akuten Krise: Telefonseelsorge: <a class="font-bold" href="tel:08001110111">
-				0800 111 0 111
-			</a> , kostenlos und rund um die Uhr.
-		</p>
-	</div>
+<header class="mx-auto max-w-3xl px-4 pt-14 text-center">
+	<h1 class="text-6xl leading-[0.88] font-extrabold uppercase [font-stretch:75%] sm:text-8xl">
+		Kummerkasten
+	</h1>
+	<p class="mt-3 font-hand text-3xl text-red">Wir hören zu.</p>
+	<p class="mx-auto mt-6 max-w-xl text-lg">
+		Ärger in der Vorlesung, Stress mit der Orga oder einfach eine Idee, wie es besser laufen könnte?
+		Du musst das nicht allein klären. Schreib uns, kein Anliegen ist zu klein.
+	</p>
+</header>
 
-	{#if form?.sent}
-		<div class="self-start border-t-2 border-ink pt-6">
-			<p class="font-hand text-5xl text-red">Danke!</p>
-			<p class="mt-2">Deine Nachricht ist angekommen.</p>
-		</div>
-	{:else}
-		<form
-			method="POST"
-			class="grid gap-4 self-start border-t-2 border-ink pt-6"
-			use:enhance={() => {
-				pending = true;
-				return async ({ update }) => {
-					await update({ reset: false });
-					pending = false;
-				};
-			}}
-		>
-			<input type="hidden" name="t" value={startedAt} />
-			<div class="hidden" aria-hidden="true">
-				<label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
-			</div>
-			<div class="grid gap-2">
-				<Label for="subject">Betreff</Label><Input
-					id="subject"
-					name="subject"
-					required
-					maxlength={120}
-					value={form?.values?.subject ?? ''}
-				/>
-			</div>
-			<div class="grid gap-2">
-				<Label for="message">Nachricht</Label><Textarea
-					id="message"
-					name="message"
-					required
-					minlength={10}
-					maxlength={5000}
-					rows={7}
-					value={form?.values?.message ?? ''}
-				/>
-			</div>
-			<div class="grid gap-2">
-				<Label for="contact">Kontakt <span class="font-normal text-grey">(optional)</span></Label>
-				<Input
-					id="contact"
-					name="contact"
-					maxlength={200}
-					placeholder="E-Mail oder Insta, falls wir antworten sollen"
-					value={form?.values?.contact ?? ''}
-				/>
-			</div>
-			{#if form?.error}<p class="text-sm font-semibold text-destructive" role="alert">
-					{form.error}
-				</p>{/if}
-			<Button type="submit" size="lg" class="h-12 rounded-none text-base" disabled={pending}>
-				{pending ? 'Sende …' : 'Abschicken'}
-			</Button>
-			<p class="text-xs text-grey">
-				Wir speichern keine IP-Adresse. Details in der <a class="underline" href="/datenschutz">
-					Datenschutzerklärung
-				</a>.
+<ul class="mx-auto mt-12 grid max-w-4xl gap-8 px-4 text-center sm:grid-cols-3">
+	{#each promises as p (p.title)}
+		<li>
+			<p.icon class="mx-auto size-8 text-red" />
+			<p class="mt-3 text-xl font-extrabold">{p.title}</p>
+			<p class="mt-1 text-grey">{p.text}</p>
+		</li>
+	{/each}
+</ul>
+
+<section class="relative mx-auto mt-16 max-w-2xl px-4 pb-8">
+	<Croc
+		variant="sign"
+		sign={form?.sent ? 'Danke!' : 'Ich hör zu'}
+		animate
+		class="absolute -top-20 -right-2 z-10 w-28 sm:-right-16 sm:w-36"
+	/>
+
+	<PaperStack class="rotate-[-0.6deg]">
+		{#if form?.sent}
+			<p class="font-hand text-4xl text-red">Danke, dass du uns schreibst.</p>
+			<p class="mt-3 text-lg">
+				Deine Nachricht ist angekommen. Wenn du einen Kontakt angegeben hast, melden wir uns.
 			</p>
-		</form>
-	{/if}
+			<a href="/" class="mt-6 inline-block font-bold underline underline-offset-4 hover:text-red">
+				Zur Startseite
+			</a>
+		{:else}
+			<form
+				method="POST"
+				class="grid gap-6"
+				use:enhance={() => {
+					pending = true;
+					return async ({ update }) => {
+						await update({ reset: false });
+						pending = false;
+					};
+				}}
+			>
+				<input type="hidden" name="t" value={startedAt} />
+				<div class="hidden" aria-hidden="true">
+					<label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+				</div>
+
+				<p class="font-hand text-3xl">Liebe StuV,</p>
+				<label class="grid gap-1">
+					<span class="text-sm font-semibold text-grey">Worum geht es?</span>
+					<input
+						name="subject"
+						required
+						maxlength={120}
+						class={field}
+						placeholder="z. B. Prüfungsorga im 3. Semester"
+						value={form?.values?.subject ?? ''}
+					/>
+				</label>
+				<label class="grid gap-1">
+					<span class="text-sm font-semibold text-grey">Deine Nachricht</span>
+					<textarea
+						name="message"
+						required
+						minlength={10}
+						maxlength={5000}
+						rows={7}
+						class="{field} resize-y leading-relaxed"
+						placeholder="Schreib einfach drauf los.">{form?.values?.message ?? ''}</textarea
+					>
+				</label>
+				<label class="grid gap-1">
+					<span class="text-sm font-semibold text-grey">
+						Kontakt, falls wir antworten sollen (optional)
+					</span>
+					<input
+						name="contact"
+						maxlength={200}
+						class={field}
+						placeholder="E-Mail oder Instagram"
+						value={form?.values?.contact ?? ''}
+					/>
+				</label>
+				{#if form?.error}
+					<p class="text-sm font-semibold text-destructive" role="alert">{form.error}</p>
+				{/if}
+				<div class="flex flex-wrap items-center justify-between gap-4">
+					<p class="font-hand text-2xl text-grey">deine Nachricht bleibt bei uns</p>
+					<button
+						type="submit"
+						disabled={pending}
+						class="bg-red px-8 py-3.5 font-bold text-white transition hover:bg-ink disabled:opacity-60"
+					>
+						{pending ? 'Wird gesendet …' : 'Abschicken'}
+					</button>
+				</div>
+			</form>
+		{/if}
+	</PaperStack>
 </section>
+
+<p class="mx-auto max-w-2xl px-4 pb-4 text-center text-sm text-grey">
+	Wir speichern keine IP-Adresse, Nachrichten werden nach 180 Tagen gelöscht. Mehr in der
+	<a class="underline" href="/datenschutz">Datenschutzerklärung</a>. In einer akuten Krise erreichst
+	du die Telefonseelsorge kostenlos und rund um die Uhr unter
+	<a class="font-bold text-ink" href="tel:08001110111">0800 111 0 111</a>.
+</p>
