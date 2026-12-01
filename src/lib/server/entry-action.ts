@@ -19,5 +19,9 @@ export async function parseEntryForm(request: Request) {
 			failure: fail(400, { error: `${issue.path.join('.') || 'Eingabe'}: ${issue.message}` })
 		};
 	}
+	// The clicked button decides the publish state: publish, draft, or keep as edited.
+	const intent = text(form, 'intent');
+	if (intent === 'publish') parsed.data.published = true;
+	if (intent === 'draft') parsed.data.published = false;
 	return { data: parsed.data };
 }

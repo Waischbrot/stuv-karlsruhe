@@ -102,15 +102,9 @@
 
 	/** Whole editor: form or a preview of the finished post page. */
 	let mode = $state<'edit' | 'preview'>('edit');
-	let saveLabel = $derived(
-		saving
-			? 'Speichert …'
-			: !v.published
-				? 'Als Entwurf speichern'
-				: isNew
-					? 'Veröffentlichen'
-					: 'Speichern'
-	);
+	/** Online state as stored on the server; decides which buttons are shown. */
+	// svelte-ignore state_referenced_locally
+	let online = $state(!isNew && initial.published);
 	let preview = $derived({
 		kind: v.kind,
 		title: v.title || 'Titel',
@@ -126,6 +120,30 @@
 		publishedAt: v.published ? new Date() : null
 	});
 </script>
+
+{#snippet saveButtons(size: string)}
+	<Button
+		type="submit"
+		form="entry-form"
+		name="intent"
+		value={online ? 'keep' : 'publish'}
+		class="{size} flex-1 rounded-full"
+		disabled={saving || uploading}
+	>
+		{saving ? 'Speichert …' : online ? 'Speichern' : 'Veröffentlichen'}
+	</Button>
+	<Button
+		type="submit"
+		form="entry-form"
+		name="intent"
+		value="draft"
+		variant="outline"
+		class="{size} rounded-full"
+		disabled={saving || uploading}
+	>
+		{online ? 'Offline nehmen' : 'Als Entwurf speichern'}
+	</Button>
+{/snippet}
 
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
 	<div class="flex gap-1 rounded-full bg-white p-1" role="group" aria-label="Ansicht">
@@ -147,15 +165,7 @@
 		</button>
 	</div>
 	{#if mode === 'preview'}
-		<Button
-			type="submit"
-			form="entry-form"
-			size="lg"
-			class="h-11 rounded-full"
-			disabled={saving || uploading}
-		>
-			{saveLabel}
-		</Button>
+		<div class="flex gap-2">{@render saveButtons('h-11')}</div>
 	{/if}
 </div>
 
@@ -183,13 +193,19 @@
 	action={isNew ? undefined : '?/save'}
 	class="grid grid-cols-1 gap-6 pb-28 lg:grid-cols-[minmax(0,1fr)_340px] lg:pb-0"
 	class:hidden={mode === 'preview'}
-	use:enhance={() => {
+	use:enhance={({ formData, submitter }) => {
+		const intent = submitter instanceof HTMLButtonElement ? submitter.value : '';
+		if (intent === 'publish') v.published = true;
+		if (intent === 'draft') v.published = false;
+		formData.set(FORM_FIELD, JSON.stringify(v));
 		saving = true;
 		return async ({ result, update }) => {
 			await update({ reset: false, invalidateAll: true });
 			saving = false;
-			if (result.type === 'success')
+			if (result.type === 'success') {
+				online = v.published;
 				toast.success(v.published ? 'Gespeichert und online' : 'Als Entwurf gespeichert');
+			}
 		};
 	}}
 >
@@ -477,12 +493,10 @@
 			</div>
 		{/if}
 		<section class="grid gap-4 rounded-2xl bg-white p-5">
-			<div class="flex items-center justify-between gap-3">
-				<Label for="published">Veröffentlicht</Label><Switch
-					id="published"
-					bind:checked={v.published}
-				/>
-			</div>
+			<p class="text-sm font-semibold">
+				Status:
+				<span class={online ? 'text-red' : 'text-grey'}>{online ? 'Online' : 'Entwurf'}</span>
+			</p>
 			{#if !isPage}
 				<div class="flex items-center justify-between gap-3">
 					<Label for="pinned">Oben anpinnen</Label><Switch id="pinned" bind:checked={v.pinned} />
@@ -501,14 +515,7 @@
 		<div
 			class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t bg-white p-3 lg:static lg:border-0 lg:bg-transparent lg:p-0"
 		>
-			<Button
-				type="submit"
-				size="lg"
-				class="h-12 flex-1 rounded-full text-base"
-				disabled={saving || uploading}
-			>
-				{saveLabel}
-			</Button>
+			{@render saveButtons('h-12 text-base')}
 			{#if !isNew}
 				<Button
 					type="submit"
