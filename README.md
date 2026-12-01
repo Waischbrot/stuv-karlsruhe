@@ -1,54 +1,36 @@
-# sv
+# StuV Karlsruhe
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Website der Studierendenvertretung der DHBW Karlsruhe. Öffentliche Seite + verstecktes Studio, in dem das Marketing Posts, Events und Infoseiten pflegt.
 
-## Creating a project
+**Stack:** SvelteKit 3 · Svelte 5 · TypeScript · Tailwind 4 · shadcn-svelte · Drizzle + Postgres · Better Auth · Docker
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Schnellstart
 
-```sh
-# create a new project
-npx sv create my-app
+```bash
+cp .env.example .env              # BETTER_AUTH_SECRET setzen: openssl rand -base64 32
+pnpm install
+pnpm db:start                     # Postgres in Docker
+pnpm dev                          # http://localhost:5173
 ```
 
-To recreate this project with the same configuration:
+Beim ersten Start laufen Migrationen und Seed automatisch. Ist `BOOTSTRAP_ADMIN_EMAIL` gesetzt und gibt es noch keinen User, steht ein Admin-Einladungslink im Log.
 
-```sh
-# recreate this project
-pnpm dlx sv@1.7.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit" playwright="demo:no" tailwindcss="plugins:typography" sveltekit-adapter="adapter:node" drizzle="database:postgresql+postgresql:postgres.js+docker:yes" better-auth="demo:password" --install pnpm .
-```
+## Befehle
 
-## Adding features
+| Befehl                           | Zweck                                        |
+| -------------------------------- | -------------------------------------------- |
+| `pnpm dev`                       | Dev-Server                                   |
+| `pnpm lint` / `pnpm format`      | Prettier + ESLint                            |
+| `pnpm check`                     | Typecheck                                    |
+| `pnpm vitest`                    | Unit-Tests                                   |
+| `pnpm test:e2e`                  | Playwright-Smoke-Tests (braucht laufende DB) |
+| `pnpm db:generate --name <name>` | Migration aus Schema-Änderung erzeugen       |
+| `pnpm db:studio`                 | DB im Browser ansehen                        |
 
-Add features to your project with `sv add`:
+## Doku
 
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Aufbau, Datenmodell, Sicherheit
+- [docs/OPERATIONS.md](docs/OPERATIONS.md): Deployment, Backups, Go-live-Checkliste
+- [docs/EDITING.md](docs/EDITING.md): Anleitung für Redakteur*innen
+- [docs/WORKFLOW.md](docs/WORKFLOW.md): Entwicklungsprozess (Anforderung bis Release)
+- [AGENTS.md](AGENTS.md): Regeln für Coding-Agents
