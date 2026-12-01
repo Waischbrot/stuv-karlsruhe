@@ -8,3 +8,9 @@ bun.lockb
 # Miscellaneous
 /static/
 /drizzle/
+
+# Generated / vendored
+drizzle/
+src/lib/components/ui/
+src/lib/content/legal/
+src/lib/server/seed/pages/

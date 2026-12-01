@@ -1,6 +1,6 @@
 ---
 title: AdA-Schein
-excerpt: Der Ausbilderschein nach AEVO als Zusatzqualifikation – Kosten, Ablauf und Anmeldung.
+excerpt: Ausbilderschein nach AEVO: Kosten, Ablauf und Anmeldung.
 tone: orange
 ---
 

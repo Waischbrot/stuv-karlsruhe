@@ -7,6 +7,7 @@ import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { auth } from '#lib/server/auth.ts';
 import { db } from '#lib/server/db/index.ts';
 import { seedPages } from '#lib/server/seed/index.ts';
+import { legacyRedirect } from '#lib/server/redirects.ts';
 import { createInvite, hasAnyUser } from '#lib/server/services/invites.ts';
 
 /** Runs once on server start: migrate → seed → print first admin invite. */
@@ -18,6 +19,13 @@ export const init: ServerInit = async () => {
 		const link = await createInvite(BOOTSTRAP_ADMIN_EMAIL, 'admin', null);
 		console.info(`[bootstrap] No users yet. Admin invite for ${BOOTSTRAP_ADMIN_EMAIL}:\n${link}`);
 	}
+};
+
+const redirects: Handle = ({ event, resolve }) => {
+	const target = legacyRedirect(event.url.pathname);
+	return target
+		? new Response(null, { status: 301, headers: { location: target } })
+		: resolve(event);
 };
 
 const authentication: Handle = async ({ event, resolve }) => {
@@ -43,4 +51,4 @@ const securityHeaders: Handle = async ({ event, resolve }) => {
 	return response;
 };
 
-export const handle = sequence(securityHeaders, authentication);
+export const handle = sequence(redirects, securityHeaders, authentication);

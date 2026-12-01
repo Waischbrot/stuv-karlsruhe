@@ -1,6 +1,6 @@
 ---
 title: Hochschulsport
-excerpt: Basketball, Volleyball, Badminton, Laufgruppe und Bouldern – so kommst du zu unseren Sportangeboten.
+excerpt: Basketball, Volleyball, Badminton, Laufgruppe und Bouldern.
 tone: olive
 ---
 

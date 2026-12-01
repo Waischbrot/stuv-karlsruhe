@@ -1,0 +1,29 @@
+<script lang="ts">
+	import { site } from '#lib/site.ts';
+	import Logo from './Logo.svelte';
+</script>
+
+<footer class="mt-24 bg-ink text-paper">
+	<div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-3">
+		<Logo light class="h-14" />
+		<address class="text-sm leading-relaxed text-paper/80 not-italic">
+			{#each site.address as line (line)}{line}<br />{/each}
+			<a class="mt-2 inline-block underline-offset-4 hover:underline" href="mailto:{site.email}">
+				{site.email}
+			</a>
+		</address>
+		<div class="flex flex-col gap-2 text-sm">
+			<a class="hover:text-red" href={site.instagram.url} rel="noopener noreferrer" target="_blank">
+				Instagram
+			</a>
+			<a class="hover:text-red" href={site.whatsapp} rel="noopener noreferrer" target="_blank">
+				WhatsApp-Community
+			</a>
+			<a class="hover:text-red" href={site.tickets} rel="noopener noreferrer" target="_blank">
+				Tickets
+			</a>
+			<a class="hover:text-red" href="/impressum">Impressum</a>
+			<a class="hover:text-red" href="/datenschutz">Datenschutz</a>
+		</div>
+	</div>
+</footer>

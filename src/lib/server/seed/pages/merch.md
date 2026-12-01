@@ -18,4 +18,4 @@ Schick uns eine [DM auf Instagram](https://ig.me/m/stuv.karlsruhe.dhbw) oder ein
 
 ## Abholen
 
-Hol deinen Merch bei der StuV-Sitzung ab: **dienstags um 18 Uhr im StuV-Raum** (Haupteingang links). Alternativ kannst du einen anderen Termin mit uns vereinbaren.
+Hol deinen Merch bei der StuV-Sitzung ab: **dienstags um 18 Uhr in Raum B353**. Alternativ kannst du einen anderen Termin mit uns vereinbaren.

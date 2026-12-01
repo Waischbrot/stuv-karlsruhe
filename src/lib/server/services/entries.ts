@@ -27,7 +27,7 @@ export function listUpcomingEvents(limit = 50) {
 	return db
 		.select()
 		.from(entry)
-		.where(and(eq(entry.kind, 'event'), isPublished(), gte(eventEnd, new Date())))
+		.where(and(eq(entry.kind, 'event'), isPublished(), gte(eventEnd, sql`now()`)))
 		.orderBy(asc(entry.startsAt))
 		.limit(limit);
 }
@@ -36,7 +36,7 @@ export function listPastEvents(limit = 12) {
 	return db
 		.select()
 		.from(entry)
-		.where(and(eq(entry.kind, 'event'), isPublished(), lt(eventEnd, new Date())))
+		.where(and(eq(entry.kind, 'event'), isPublished(), lt(eventEnd, sql`now()`)))
 		.orderBy(desc(entry.startsAt))
 		.limit(limit);
 }

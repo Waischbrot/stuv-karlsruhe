@@ -64,7 +64,7 @@ Im DHBW-Gebäude kannst du die Kopiergeräte nutzen und bezahlst mit dem Studier
 
 ## DHBeWell
 
-DHBeWell ist das studentische Gesundheitsmanagement an der DHBW Karlsruhe. Ziel ist es, deine Gesundheit und Gesundheitskompetenz zu stärken – gemeinsam mit Studierenden entstehen dafür passende Angebote.
+DHBeWell ist das studentische Gesundheitsmanagement an der DHBW Karlsruhe. Ziel ist es, deine Gesundheit und Gesundheitskompetenz zu stärken. Gemeinsam mit Studierenden entstehen dafür passende Angebote.
 
 - [DHBeWell auf Instagram](https://www.instagram.com/dhbewell_karlsruhe/)
 - [Moodle-Kurs](https://moodle.dhbw.de/enrol/index.php?id=8358)

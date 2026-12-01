@@ -1,12 +1,12 @@
 ---
 title: Über uns
-excerpt: Die StuV ist die Studierendenvertretung der DHBW Karlsruhe – so sind wir organisiert, so erreichst du uns und so machst du mit.
+excerpt: Wie wir organisiert sind, wie du uns erreichst und wie du mitmachst.
 tone: red
 ---
 
 ## Wer wir sind
 
-Die Studierendenvertretung (StuV) der DHBW Karlsruhe ist das Sprachrohr aller Studierenden. Wir vertreten deine Interessen gegenüber der Hochschule und den dualen Partnerunternehmen – konstruktiv, lösungsorientiert und im Dialog.
+Die Studierendenvertretung (StuV) der DHBW Karlsruhe ist das Sprachrohr aller Studierenden. Wir vertreten deine Interessen gegenüber der Hochschule und den dualen Partnerunternehmen, konstruktiv, lösungsorientiert und im Dialog.
 
 - Wir gestalten den Studienalltag aktiv mit und setzen uns für faire Rahmenbedingungen ein.
 - Wir unterstützen bei Herausforderungen im Studienverlauf.
@@ -15,7 +15,7 @@ Die Studierendenvertretung (StuV) der DHBW Karlsruhe ist das Sprachrohr aller St
 
 ## Vorsitz
 
-Der StuV-Vorsitz ist die gewählte Ansprechperson der gesamten Studierendenschaft am Standort Karlsruhe – innerhalb der Hochschule und gegenüber externen Partnern. Er koordiniert die Gremien und Arbeitsgruppen, setzt Impulse für neue Initiativen und bringt die Perspektive Karlsruhes in den Allgemeinen Studierendenausschuss (AStA) ein.
+Der StuV-Vorsitz ist die gewählte Ansprechperson der gesamten Studierendenschaft am Standort Karlsruhe, innerhalb der Hochschule und gegenüber externen Partnern. Er koordiniert die Gremien und Arbeitsgruppen, setzt Impulse für neue Initiativen und bringt die Perspektive Karlsruhes in den Allgemeinen Studierendenausschuss (AStA) ein.
 
 ## Referate
 
@@ -45,13 +45,13 @@ Unsere Vertreter*innen tragen deine Anliegen direkt in die Gremien:
 
 ## Mitmachen
 
-Du willst mehr als nur studieren? Du musst kein Profi sein, nur Lust haben, etwas zu bewegen – ob für Hochschulpolitik, Events, Nachhaltigkeit, Sport, soziale Aktionen oder IT.
+Du willst mehr als nur studieren? Du musst kein Profi sein, nur Lust haben, etwas zu bewegen, ob für Hochschulpolitik, Events, Nachhaltigkeit, Sport, soziale Aktionen oder IT.
 
-**Offene Sitzung: jeden Dienstag, 18 Uhr, im StuV-Raum.** Komm einfach unverbindlich vorbei, sprich uns auf dem Campus an oder schreib uns eine Mail.
+**StuV Sitzung: Raum B353, dienstags, 18 Uhr.** Komm einfach unverbindlich vorbei, sprich uns auf dem Campus an oder schreib uns eine Mail.
 
 ## So findest du den StuV-Raum
 
-- Raum **D014**, zusätzlich nutzen wir **B353**.
+- StuV-Raum: **D014**. Die Sitzung findet in **B353** statt.
 - Geh durch den Haupteingang der DHBW Karlsruhe und halte dich links.
 - Links hinter der gelben Säule findest du die Tür zum StuV-Raum.
 - Eine Orientierungshilfe bietet der [360°-Rundgang der DHBW](https://www.36o.de/dhbw-karlsruhe/).

@@ -3,11 +3,11 @@ import { entry } from '#lib/server/db/schema.ts';
 import { cardSchema, CARD_TONES, type CardTone } from '#lib/content/card.ts';
 import { parseSeed } from './parse.ts';
 
-const files = import.meta.glob('./pages/*.md', {
+const files = import.meta.glob<string>('./pages/*.md', {
 	query: '?raw',
 	import: 'default',
 	eager: true
-}) as Record<string, string>;
+});
 
 /** Inserts the initial info pages once, on a fresh database. Editors own them afterwards. */
 export async function seedPages() {

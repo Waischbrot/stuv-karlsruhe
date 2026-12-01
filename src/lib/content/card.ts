@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 /** Visual templates for the Instagram-style post card. */
 export const CARD_TEMPLATES = ['bigtype', 'quote', 'list', 'photo'] as const;
-export const CARD_TONES = ['red', 'paper', 'pink', 'olive', 'orange', 'ink'] as const;
+export const CARD_TONES = ['red', 'paper', 'pink', 'olive', 'orange', 'grey', 'ink'] as const;
 
 export type CardTemplate = (typeof CARD_TEMPLATES)[number];
 export type CardTone = (typeof CARD_TONES)[number];
@@ -20,6 +20,7 @@ export const TONE_LABELS: Record<CardTone, string> = {
 	pink: 'Rosa',
 	olive: 'Olive',
 	orange: 'Orange',
+	grey: 'Grau',
 	ink: 'Tinte'
 };
 
