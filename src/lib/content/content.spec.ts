@@ -46,3 +46,12 @@ describe('entryInputSchema', () => {
 		expect(r.success).toBe(false);
 	});
 });
+
+describe('joinGerman', async () => {
+	const { joinGerman } = await import('./product.ts');
+	it('joins with commas and "und"', () => {
+		expect(joinGerman(['Grau'])).toBe('Grau');
+		expect(joinGerman(['Grau', 'Navy'])).toBe('Grau und Navy');
+		expect(joinGerman(['XS', 'S', 'M'])).toBe('XS, S und M');
+	});
+});

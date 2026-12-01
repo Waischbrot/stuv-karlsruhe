@@ -30,3 +30,9 @@ export const splitList = (s: string) =>
 		.split(',')
 		.map((x) => x.trim())
 		.filter(Boolean);
+
+/** ["Grau", "Navy", "Weiß"] → "Grau, Navy und Weiß" */
+export function joinGerman(items: string[]): string {
+	if (items.length <= 1) return items.join('');
+	return `${items.slice(0, -1).join(', ')} und ${items.at(-1)}`;
+}
