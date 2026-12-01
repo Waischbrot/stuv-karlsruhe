@@ -1,17 +1,46 @@
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
+import { sequence } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
-import { auth } from '#lib/server/auth.ts';
+import { BOOTSTRAP_ADMIN_EMAIL, ORIGIN } from '$app/env/private';
+import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
+import { auth } from '#lib/server/auth.ts';
+import { db } from '#lib/server/db/index.ts';
+import { seedPages } from '#lib/server/seed/index.ts';
+import { createInvite, hasAnyUser } from '#lib/server/services/invites.ts';
 
-const handleBetterAuth: Handle = async ({ event, resolve }) => {
+/** Runs once on server start: migrate → seed → print first admin invite. */
+export const init: ServerInit = async () => {
+	if (building) return;
+	await migrate(db, { migrationsFolder: 'drizzle' });
+	await seedPages();
+	if (BOOTSTRAP_ADMIN_EMAIL && !(await hasAnyUser())) {
+		const link = await createInvite(BOOTSTRAP_ADMIN_EMAIL, 'admin', null);
+		console.info(`[bootstrap] No users yet. Admin invite for ${BOOTSTRAP_ADMIN_EMAIL}:\n${link}`);
+	}
+};
+
+const authentication: Handle = async ({ event, resolve }) => {
 	const session = await auth.api.getSession({ headers: event.request.headers });
-
 	if (session) {
 		event.locals.session = session.session;
 		event.locals.user = session.user;
 	}
-
 	return svelteKitHandler({ event, resolve, auth, building });
 };
 
-export const handle: Handle = handleBetterAuth;
+const securityHeaders: Handle = async ({ event, resolve }) => {
+	const response = await resolve(event);
+	const h = response.headers;
+	h.set('X-Content-Type-Options', 'nosniff');
+	h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+	h.set('Cross-Origin-Opener-Policy', 'same-origin');
+	if (ORIGIN.startsWith('https://'))
+		h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+	// Logged-in pages must never land in shared caches.
+	if (event.locals.user) h.set('Cache-Control', 'private, no-store');
+	return response;
+};
+
+export const handle = sequence(securityHeaders, authentication);
