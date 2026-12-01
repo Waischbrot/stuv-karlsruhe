@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Croc from '#lib/components/site/Croc.svelte';
 	import { groupByWeekday } from '#lib/content/weekdays.ts';
 	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -20,7 +19,6 @@
 
 <section class="mx-auto max-w-5xl px-4 py-12">
 	<div class="relative text-center">
-		<Croc animate class="absolute -top-4 -left-2 w-20 -rotate-6 sm:-left-6 sm:w-28" />
 		<h1
 			class="text-6xl leading-[0.9] font-extrabold tracking-tight uppercase [font-stretch:75%] sm:text-8xl"
 		>

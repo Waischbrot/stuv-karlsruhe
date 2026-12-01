@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Croc from '#lib/components/site/Croc.svelte';
 	import { formatPrice } from '#lib/content/price.ts';
 	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -11,15 +10,6 @@
 		'/img/merch/hoodie-grau.webp': '/img/merch/hoodie-navy.webp',
 		'/img/merch/tshirt-weiss.webp': '/img/merch/tshirt-navy.webp'
 	};
-
-	const lookbook = [
-		{ src: 'lookbook-1', tilt: '-rotate-2', alt: 'Mitglied der StuV im Hoodie' },
-		{ src: 'lookbook-gruppe', tilt: 'rotate-1', alt: 'Gruppe der StuV in Merch' },
-		{ src: 'lookbook-2', tilt: 'rotate-2', alt: 'Mitglied der StuV im T-Shirt' },
-		{ src: 'lookbook-paar', tilt: '-rotate-1', alt: 'Zwei Mitglieder der StuV in Merch' },
-		{ src: 'lookbook-3', tilt: '-rotate-2', alt: 'Mitglied der StuV im Hoodie' },
-		{ src: 'lookbook-4', tilt: 'rotate-1', alt: 'Mitglied der StuV im T-Shirt' }
-	];
 
 	const swatch: Record<string, string> = {
 		grau: '#9aa0a4',
@@ -60,11 +50,6 @@
 </svelte:head>
 
 <section class="relative mx-auto max-w-3xl px-4 pt-12 text-center sm:pt-16">
-	<Croc
-		variant="party"
-		animate
-		class="absolute top-6 right-2 w-20 rotate-6 sm:top-10 sm:-right-10 sm:w-32"
-	/>
 	<h1 class="text-6xl font-extrabold uppercase [font-stretch:75%] sm:text-8xl">
 		Merch <span
 			class="inline-block -rotate-3 bg-ink px-3 font-serif text-pink normal-case italic [font-stretch:100%]"
@@ -131,27 +116,6 @@
 	{:else}
 		<p class="text-center text-grey">Gerade ist nichts verfügbar. Schau bald wieder vorbei.</p>
 	{/each}
-</section>
-
-<section class="mx-auto mt-24 max-w-6xl px-4">
-	<h2 class="text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
-		Lookbook
-	</h2>
-	<p class="mt-2 text-center font-hand text-3xl text-grey">getragen vom Team</p>
-	<ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 md:grid-cols-3">
-		{#each lookbook as l (l.src)}
-			<li class={l.tilt}>
-				<img
-					src="/img/merch/{l.src}.webp"
-					alt={l.alt}
-					width="933"
-					height="1400"
-					loading="lazy"
-					class="aspect-[2/3] w-full border-8 border-b-[2rem] border-white object-cover shadow-md"
-				/>
-			</li>
-		{/each}
-	</ul>
 </section>
 
 <section class="mx-auto mt-24 mb-20 max-w-4xl px-4">
