@@ -1,4 +1,7 @@
-<!-- One product: photo beside a short text; the colour photos are clickable below the text. -->
+<!--
+  One product: photo beside a short text. Colour photos are clickable:
+  on phones right under the big photo, on larger screens below the text.
+-->
 <script lang="ts">
 	import { formatPrice } from '#lib/content/price.ts';
 	import { joinGerman, splitList } from '#lib/content/product.ts';
@@ -11,24 +14,48 @@
 	let fits = $derived(splitList(product.fits));
 </script>
 
+{#snippet thumbs(rowClass: string, size: string)}
+	{#if product.variants.length > 1}
+		<div class={rowClass}>
+			{#each product.variants as v, i (v.color)}
+				<button
+					type="button"
+					onclick={() => (active = i)}
+					aria-label="{product.name} in {v.color} zeigen"
+					aria-pressed={i === active}
+					class="{size} overflow-hidden border-2 transition {i === active
+						? 'border-ink'
+						: 'border-transparent opacity-60 hover:opacity-100'}"
+				>
+					<img src={v.image} alt="" loading="lazy" class="size-full object-cover" />
+				</button>
+			{/each}
+		</div>
+	{/if}
+{/snippet}
+
 <article
-	class="grid grid-cols-1 items-center gap-8 md:gap-14 {flip
+	class="grid grid-cols-1 items-center gap-6 md:gap-14 {flip
 		? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:[&>*:first-child]:order-2'
 		: 'md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]'}"
 >
-	<div class="relative aspect-square overflow-hidden bg-white shadow-xl">
-		{#each product.variants as v, i (v.color)}
-			<img
-				src={v.image}
-				alt="{product.name} in {v.color}"
-				width="1200"
-				height="1200"
-				loading="lazy"
-				class="absolute inset-0 size-full object-cover transition-opacity duration-300 {i === active
-					? 'opacity-100'
-					: 'opacity-0'}"
-			/>
-		{/each}
+	<div>
+		<div class="relative aspect-square overflow-hidden bg-white shadow-xl">
+			{#each product.variants as v, i (v.color)}
+				<img
+					src={v.image}
+					alt="{product.name} in {v.color}"
+					width="1200"
+					height="1200"
+					loading="lazy"
+					class="absolute inset-0 size-full object-cover transition-opacity duration-300 {i ===
+					active
+						? 'opacity-100'
+						: 'opacity-0'}"
+				/>
+			{/each}
+		</div>
+		{@render thumbs('mt-3 flex gap-2 md:hidden', 'size-16')}
 	</div>
 
 	<div class={flip ? 'md:text-right' : ''}>
@@ -47,23 +74,6 @@
 				{#if fits.length}Schnitt: {joinGerman(fits).replace(' und ', ' oder ')}.{/if}
 			</p>
 		</div>
-
-		{#if product.variants.length > 1}
-			<div class="mt-6 flex gap-3 {flip ? 'md:justify-end' : ''}">
-				{#each product.variants as v, i (v.color)}
-					<button
-						type="button"
-						onclick={() => (active = i)}
-						aria-label="{product.name} in {v.color} zeigen"
-						aria-pressed={i === active}
-						class="size-24 overflow-hidden border-2 transition {i === active
-							? 'border-ink'
-							: 'border-transparent opacity-60 hover:opacity-100'}"
-					>
-						<img src={v.image} alt="" loading="lazy" class="size-full object-cover" />
-					</button>
-				{/each}
-			</div>
-		{/if}
+		{@render thumbs(`mt-6 hidden gap-3 md:flex ${flip ? 'md:justify-end' : ''}`, 'size-24')}
 	</div>
 </article>
