@@ -43,6 +43,8 @@
 		<div class="opacity-75"><Feed entries={data.past} /></div>
 	{/if}
 	<p class="mt-16 text-center">
-		<a class="font-hand text-3xl text-red hover:underline" href={site.tickets}>zum Ticketshop</a>
+		<a class="font-hand text-3xl text-red hover:underline" href={site.tickets}>
+			zu den Event-Tickets
+		</a>
 	</p>
 </div>

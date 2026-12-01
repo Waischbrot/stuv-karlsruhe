@@ -29,3 +29,6 @@ test-results
 # Uploads (local dev)
 /data
 .claude
+
+# Raw asset drops
+*.zip

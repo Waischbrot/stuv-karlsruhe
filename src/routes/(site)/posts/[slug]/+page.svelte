@@ -59,7 +59,7 @@
 					rel="noopener noreferrer"
 					class="mt-4 flex justify-center rounded-full bg-ink px-6 py-4 text-lg font-bold text-white transition hover:bg-red"
 				>
-					Tickets sichern →
+					Event-Tickets kaufen →
 				</a>
 			{/if}
 		{:else if e.publishedAt}

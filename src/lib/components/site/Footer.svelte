@@ -16,11 +16,16 @@
 			<a class="hover:text-red" href={site.instagram.url} rel="noopener noreferrer" target="_blank">
 				Instagram
 			</a>
-			<a class="hover:text-red" href={site.whatsapp} rel="noopener noreferrer" target="_blank">
+			<a
+				class="hover:text-red"
+				href={site.whatsapp.community}
+				rel="noopener noreferrer"
+				target="_blank"
+			>
 				WhatsApp-Community
 			</a>
 			<a class="hover:text-red" href={site.tickets} rel="noopener noreferrer" target="_blank">
-				Tickets
+				Event-Tickets
 			</a>
 			<a class="hover:text-red" href="/impressum">Impressum</a>
 			<a class="hover:text-red" href="/datenschutz">Datenschutz</a>

@@ -12,27 +12,45 @@ export const site = {
 	email: 'stuv@dhbw-karlsruhe.de',
 	instagram: {
 		handle: '@stuv.karlsruhe.dhbw',
-		url: 'https://www.instagram.com/stuv.karlsruhe.dhbw/'
+		url: 'https://www.instagram.com/stuv.karlsruhe.dhbw/',
+		dm: 'https://ig.me/m/stuv.karlsruhe.dhbw'
 	},
-	whatsapp: 'https://moodle.dhbw.de/course/view.php?id=7989',
+	whatsapp: {
+		community: 'https://moodle.dhbw.de/course/view.php?id=7989',
+		// TODO(StuV): echte Links eintragen
+		sport: 'https://chat.whatsapp.com/PLATZHALTER-SPORT',
+		merch: 'https://wa.me/490000000000'
+	},
 	tickets: 'https://tickets.stuv-karlsruhe.de/'
 } as const;
 
 export const nav = [
+	{ href: '/', label: 'Home' },
 	{ href: '/events', label: 'Events' },
 	{ href: '/posts', label: 'News' },
+	{ href: '/merch', label: 'Merch' },
+	{ href: '/hochschulsport', label: 'Sport' },
 	{ href: '/ueber-uns', label: 'Über uns' },
-	{ href: '/studi-guide', label: 'Studi-Guide' },
 	{ href: '/kummerkasten', label: 'Kummerkasten' }
+] as const;
+
+/** Uni portals students need constantly. Shown on home and /links. */
+export const studyLinks = [
+	{ href: 'https://dualis.dhbw.de/', label: 'Dualis' },
+	{ href: 'https://rapla.dhbw-karlsruhe.de/', label: 'Rapla' },
+	{ href: 'https://moodle.dhbw.de/', label: 'Moodle' },
+	{ href: 'https://www.karlsruhe.dhbw.de/bibliothek.html', label: 'Bibliothek' },
+	{ href: 'https://www.karlsruhe.dhbw.de/beratung.html', label: 'Beratung' }
 ] as const;
 
 /** Linktree replacement for the Instagram bio (/links). */
 export const links = [
 	{ href: '/events', label: 'Nächste Events' },
-	{ href: site.tickets, label: 'Tickets' },
-	{ href: site.whatsapp, label: 'WhatsApp-Community (via Moodle)' },
+	{ href: site.tickets, label: 'Event-Tickets' },
+	{ href: site.whatsapp.community, label: 'WhatsApp-Community (via Moodle)' },
 	{ href: '/kummerkasten', label: 'Kummerkasten (anonym)' },
 	{ href: '/merch', label: 'Merch' },
+	{ href: '/hochschulsport', label: 'Hochschulsport' },
 	{ href: '/ueber-uns', label: 'Mitmachen' },
 	{ href: '/', label: 'Website' }
 ] as const;

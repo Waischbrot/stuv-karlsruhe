@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import {
 	boolean,
 	index,
@@ -40,6 +41,11 @@ export const entry = pgTable(
 		body: text('body').notNull().default(''),
 		card: jsonb('card').$type<Card>().notNull(),
 		coverId: uuid('cover_id').references(() => media.id, { onDelete: 'set null' }),
+		/** Extra images shown as gallery on the detail page (media ids). */
+		gallery: uuid('gallery')
+			.array()
+			.notNull()
+			.default(sql`'{}'::uuid[]`),
 		startsAt: timestamp('starts_at', { withTimezone: true }),
 		endsAt: timestamp('ends_at', { withTimezone: true }),
 		location: text('location').notNull().default(''),
@@ -84,3 +90,42 @@ export const invite = pgTable('invite', {
 export type Entry = typeof entry.$inferSelect;
 export type Media = typeof media.$inferSelect;
 export type Feedback = typeof feedback.$inferSelect;
+
+/** Merch products shown on /merch. Ordering happens via WhatsApp / Instagram DM. */
+export const product = pgTable('product', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	name: text('name').notNull(),
+	description: text('description').notNull().default(''),
+	/** Price in cents. */
+	priceCents: integer('price_cents').notNull(),
+	/** Comma separated, e.g. "Grau, Navy". */
+	colors: text('colors').notNull().default(''),
+	/** Image path: `/media/<id>` (upload) or `/img/...` (static). */
+	image: text('image').notNull().default(''),
+	sort: integer('sort').notNull().default(0),
+	active: boolean('active').notNull().default(true),
+	createdAt: createdAt()
+});
+
+/** Weekly Hochschulsport sessions. weekday: 1 = Montag … 7 = Sonntag. */
+export const sportSession = pgTable('sport_session', {
+	id: uuid('id').primaryKey().defaultRandom(),
+	sport: text('sport').notNull(),
+	weekday: integer('weekday').notNull(),
+	/** "HH:MM" Berlin wall clock. */
+	startTime: text('start_time').notNull(),
+	endTime: text('end_time').notNull().default(''),
+	location: text('location').notNull().default(''),
+	note: text('note').notNull().default(''),
+	createdAt: createdAt()
+});
+
+/** Small key/value store for runtime state (e.g. refreshed Instagram token). */
+export const appSetting = pgTable('app_setting', {
+	key: text('key').primaryKey(),
+	value: text('value').notNull(),
+	updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
+});
+
+export type Product = typeof product.$inferSelect;
+export type SportSession = typeof sportSession.$inferSelect;

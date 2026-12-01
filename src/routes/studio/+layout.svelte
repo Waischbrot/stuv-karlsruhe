@@ -7,6 +7,8 @@
 	let { children, data }: LayoutProps = $props();
 	let items = $derived([
 		{ href: '/studio', label: 'Inhalte' },
+		{ href: '/studio/merch', label: 'Merch' },
+		{ href: '/studio/sport', label: 'Sport' },
 		...(data.user.role === 'admin'
 			? [
 					{ href: '/studio/postfach', label: 'Postfach' },
@@ -16,7 +18,7 @@
 	]);
 	const active = (href: string) =>
 		href === '/studio'
-			? !/^\/studio\/(team|postfach)/.test(page.url.pathname)
+			? !/^\/studio\/(team|postfach|merch|sport)/.test(page.url.pathname)
 			: page.url.pathname.startsWith(href);
 </script>
 

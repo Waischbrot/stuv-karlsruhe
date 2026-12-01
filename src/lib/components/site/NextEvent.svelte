@@ -42,7 +42,7 @@
 					rel="noopener noreferrer"
 					class="bg-red px-7 py-3.5 font-bold text-white transition hover:bg-ink"
 				>
-					Tickets
+					Event-Tickets
 				</a>
 			{/if}
 			<a
