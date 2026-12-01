@@ -1,9 +1,11 @@
 import { TZ } from '#lib/content/time.ts';
 import { isoWeekday } from '#lib/content/weekdays.ts';
+import { qrSvg } from '#lib/server/qr.ts';
 import { listSportSessions } from '#lib/server/services/sport.ts';
+import { site } from '#lib/site.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async () => ({
-	sessions: await listSportSessions(),
-	today: isoWeekday(new Date(), TZ)
-});
+export const load: PageServerLoad = async () => {
+	const [sessions, qr] = await Promise.all([listSportSessions(), qrSvg(site.whatsapp.sport)]);
+	return { sessions, qr, today: isoWeekday(new Date(), TZ) };
+};

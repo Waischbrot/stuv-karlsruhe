@@ -117,24 +117,30 @@
 		</dl>
 	</div>
 
-	<div class="mt-16 border-t-2 border-ink pt-8">
+	<div class="mt-16 border-t-2 border-ink pt-10 text-center">
 		<h2 class="text-4xl font-extrabold tracking-tight uppercase [font-stretch:75%] sm:text-5xl">
 			So machst du mit
 		</h2>
-		<p class="mt-3 max-w-2xl text-lg">
-			Komm einfach zu einem Training vorbei, eine Anmeldung brauchst du nicht. Jede Sportart hat
-			eine eigene WhatsApp-Gruppe in der StuV-Community: Dort erfährst du, wann trainiert wird, und
-			sagst per Umfrage Bescheid, ob du kommst.
+		<p class="mx-auto mt-3 max-w-xl text-lg text-grey">
+			Komm einfach zu einem Training vorbei, eine Anmeldung brauchst du nicht. In der
+			WhatsApp-Gruppe erfährst du, wann trainiert wird, und sagst per Umfrage Bescheid, ob du
+			kommst.
 		</p>
-		<p class="mt-3 max-w-2xl text-lg">
-			Für den Beitritt schreib uns mit deiner Handynummer. Auch wenn du selbst eine Gruppe leiten
-			möchtest, melde dich gern.
-		</p>
-		<a
-			href="mailto:sport@stuv-karlsruhe.de?subject=Hochschulsport"
-			class="mt-6 inline-flex items-center gap-2 bg-red px-6 py-3 font-bold text-white transition hover:bg-ink"
+		<div
+			class="mx-auto mt-8 hidden size-44 sm:block"
+			role="img"
+			aria-label="QR-Code WhatsApp-Gruppe"
 		>
-			<BrandIcon name="whatsapp" class="size-5" />sport@stuv-karlsruhe.de
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- SVG generated server-side by qrSvg -->
+			{@html data.qr}
+		</div>
+		<a
+			href={site.whatsapp.sport}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="mt-5 inline-flex items-center gap-2 text-xl font-bold tracking-[0.15em] uppercase underline decoration-red decoration-2 underline-offset-[6px] hover:text-red sm:text-2xl"
+		>
+			<BrandIcon name="whatsapp" class="size-6" />WhatsApp ↗
 		</a>
 	</div>
 </section>
