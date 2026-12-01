@@ -1,8 +1,8 @@
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { eq } from 'drizzle-orm';
-import { INSTAGRAM_TOKEN, UPLOAD_DIR } from '$app/env/private';
+import { INSTAGRAM_MOCK, INSTAGRAM_TOKEN, UPLOAD_DIR } from '$app/env/private';
 import { db } from '#lib/server/db/index.ts';
 import { appSetting } from '#lib/server/db/schema.ts';
 
@@ -72,7 +72,7 @@ export async function latestInstagram(limit = 8): Promise<InstagramPost[]> {
 	if (cache && Date.now() - cache.at < TTL_MS) return cache.posts.slice(0, limit);
 	try {
 		const token = await getToken();
-		if (!token) return [];
+		if (!token) return INSTAGRAM_MOCK ? mockPosts(limit) : [];
 		const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
 		const res = await fetch(`${API}/me/media?fields=${fields}&limit=12&access_token=${token}`);
 		if (!res.ok) throw new Error(`Instagram API ${res.status}`);
@@ -100,4 +100,22 @@ export async function latestInstagram(limit = 8): Promise<InstagramPost[]> {
 export async function readInstagramImage(id: string): Promise<Buffer | undefined> {
 	if (!/^\d+$/.test(id)) return undefined;
 	return readFile(path.join(DIR, `${id}.webp`)).catch(() => undefined);
+}
+
+/** Local preview (INSTAGRAM_MOCK=true): images already in the cache folder, linking to the profile. */
+async function mockPosts(limit: number): Promise<InstagramPost[]> {
+	const files = await readdir(DIR).catch(() => [] as string[]);
+	return files
+		.filter((f) => /^\d+\.webp$/.test(f))
+		.sort()
+		.slice(0, limit)
+		.map((f) => {
+			const id = f.replace('.webp', '');
+			return {
+				id,
+				image: `/ig/${id}`,
+				permalink: 'https://www.instagram.com/stuv.karlsruhe.dhbw/',
+				caption: ''
+			};
+		});
 }
