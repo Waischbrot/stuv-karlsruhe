@@ -30,4 +30,6 @@ docker run --rm -v stuv_uploads:/u -v "$PWD":/b alpine tar czf /b/uploads-$(date
 - [ ] DNS auf neuen Server, `ORIGIN` mit `https://` setzen
 - [ ] pretix-Footer: Impressum/Datenschutz-Links zeigen dann automatisch auf die neuen Seiten
 - [ ] Erste Admin-Person einladen, danach `BOOTSTRAP_ADMIN_EMAIL` leeren
+- [ ] Echte WhatsApp-Links (Sportgruppe, Merch) in `src/lib/site.ts` eintragen (aktuell Platzhalter)
+- [ ] Optional: `INSTAGRAM_TOKEN` setzen (Instagram-Profikonto, Instagram API mit Instagram-Login, Long-lived Token)
 - [ ] Backup-Cronjob einrichten

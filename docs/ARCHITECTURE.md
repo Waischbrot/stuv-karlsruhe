@@ -43,6 +43,9 @@ SvelteKit-Routing: `+page.svelte` = Seite, `+page.server.ts` = Daten laden (`loa
 | `media`                                      | Bild-Metadaten. Datei liegt als `<UPLOAD_DIR>/<id>.webp`                                          |
 | `feedback`                                   | Kummerkasten. Auto-Löschung nach 180 Tagen                                                        |
 | `invite`                                     | Einladungen. Nur SHA-256-Hash des Tokens, 7 Tage gültig, einmalig                                 |
+| `product`                                    | Merch-Produkte (/merch). Bild als Pfad `/media/<id>` oder `/img/...`                              |
+| `sport_session`                              | Wochenplan Hochschulsport (Wochentag 1 bis 7, Uhrzeit als Text)                                   |
+| `app_setting`                                | Laufzeitwerte, z. B. erneuerter Instagram-Token                                                   |
 | `user`, `session`, `account`, `verification` | Better Auth (generiert)                                                                           |
 
 Die Karte eines Posts (`entry.card`, JSONB) beschreibt nur Vorlage, Farbe und Text. Gerendert wird sie von `PostCard.svelte`, damit sie überall gleich aussieht und ohne Bilddateien auskommt.
@@ -61,6 +64,8 @@ Zeiten werden in UTC gespeichert und in `Europe/Berlin` angezeigt bzw. eingegebe
 
 ## Erweiterungspunkte
 
+- **Instagram-Feed:** `services/instagram.ts` holt alle 30 Min die neuesten Posts (Instagram API, Token in `INSTAGRAM_TOKEN`, wird wöchentlich erneuert und in `app_setting` gespeichert). Bilder liegen unter `<UPLOAD_DIR>/instagram`, ausgeliefert über `/ig/[id]`. Ohne Token bleibt der Bereich aus.
+- **Maskottchen:** `components/site/Croc.svelte` (Posen `wave`, `helmet`, `sign`, `party`). Canva-Bausteine: `PaperStack`, `HandNote`.
 - **pretix:** Heute `ticketUrl` pro Event. Später ein Service `server/services/pretix.ts`, der Events per pretix-API liest und `entry` synchronisiert. UI bleibt gleich.
 - **Neue Kartenvorlage:** `CARD_TEMPLATES` in `content/card.ts` + Zweig in `PostCard.svelte`.
 - **Neue Farbe:** `CARD_TONES` + `content/tones.ts` + Token in `routes/layout.css`.

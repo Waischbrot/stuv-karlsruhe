@@ -29,3 +29,10 @@ Bilder über **Bild einfügen** hochladen. Fotos werden automatisch verkleinert 
 
 - **Team:** Einladungslink erstellen (7 Tage gültig) und der Person direkt schicken. Accounts entfernen
 - **Postfach:** Kummerkasten-Nachrichten. Vertraulich behandeln. Nach 180 Tagen werden sie automatisch gelöscht
+
+## Galerie, Merch, Sport
+
+- **Galerie:** Im Editor unter „Galerie“ mehrere Fotos hochladen. Sie erscheinen unter dem Beitrag, ideal für Event-Rückblicke
+- **Ticketverkauf:** Bei Events optional. Schalter „Ticketverkauf“ an, Link zum pretix-Shop eintragen
+- **Merch:** Studio → Merch. Produkte anlegen, Preis, Farben, Foto. Aus = nicht mehr auf der Seite
+- **Sport:** Studio → Sport. Trainings mit Wochentag, Uhrzeit und Halle pflegen. Die Seite zeigt daraus den Wochenplan
