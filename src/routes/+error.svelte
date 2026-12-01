@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Croc from '#lib/components/site/Croc.svelte';
+	import Krokki from '#lib/components/site/Krokki.svelte';
 
 	const status = $derived(page.status);
 	const notFound = $derived(status === 404);
@@ -31,17 +31,15 @@
 				>
 					404
 				</p>
-				<Croc
-					variant="helmet"
-					sign="Hier wird noch gebaut"
-					animate
-					class="absolute bottom-[-12%] left-1/2 w-[clamp(11rem,40vw,17rem)] -translate-x-1/2 drop-shadow-xl"
+				<Krokki
+					pose="helmet"
+					class="absolute bottom-[-18%] left-1/2 w-[clamp(10rem,34vw,15rem)] -translate-x-1/2"
 				/>
 			</div>
 			<h1 class="sr-only">Seite nicht gefunden</h1>
 			<div class="mt-[clamp(6rem,24vw,10rem)]"></div>
 		{:else}
-			<Croc variant="sign" sign="Kurze Pause" animate class="w-48 sm:w-60" />
+			<Krokki pose="sign" text="Kurze Pause" class="w-52 sm:w-64" />
 			<p
 				class="mt-6 text-7xl leading-none font-extrabold tracking-[-0.02em] text-red uppercase [font-stretch:75%] sm:text-8xl"
 			>

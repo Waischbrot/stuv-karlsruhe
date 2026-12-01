@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Krokki from '#lib/components/site/Krokki.svelte';
 	import NextEvent from '#lib/components/site/NextEvent.svelte';
 	import Feed from '#lib/components/site/Feed.svelte';
 	import { site } from '#lib/site.ts';
@@ -18,6 +19,7 @@
 {#if next}
 	<NextEvent event={next} />
 {:else}
+	<Krokki pose="party" class="mx-auto mb-6 w-40 sm:w-48" />
 	<p class="px-4 text-center text-lg">
 		Gerade ist nichts geplant. Neue Events kündigen wir auf <a
 			class="font-bold text-red"

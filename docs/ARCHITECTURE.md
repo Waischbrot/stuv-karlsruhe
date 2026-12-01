@@ -65,7 +65,7 @@ Zeiten werden in UTC gespeichert und in `Europe/Berlin` angezeigt bzw. eingegebe
 ## Erweiterungspunkte
 
 - **Instagram-Feed:** `services/instagram.ts` holt alle 30 Min die neuesten Posts (Instagram API, Token in `INSTAGRAM_TOKEN`, wird wöchentlich erneuert und in `app_setting` gespeichert). Bilder liegen unter `<UPLOAD_DIR>/instagram`, ausgeliefert über `/ig/[id]`. Ohne Token bleibt der Bereich aus.
-- **Maskottchen:** `components/site/Croc.svelte` (Posen `wave`, `helmet`, `sign`, `party`). Canva-Bausteine: `PaperStack`, `HandNote`.
+- **Maskottchen Krokki:** Artwork aus den StuV-Instagram-Posts (`assets/mascot/croc-hoodie.png`). `node scripts/build-mascot.mjs` erzeugt die Sticker-Posen `peek`, `helmet`, `sign`, `letter`, `ball`, `party` in `static/img/croc/`. Einsatz über `components/site/Krokki.svelte`, höchstens einmal pro Seite. Canva-Baustein: `PaperStack`.
 - **pretix:** Heute `ticketUrl` pro Event. Später ein Service `server/services/pretix.ts`, der Events per pretix-API liest und `entry` synchronisiert. UI bleibt gleich.
 - **Neue Kartenvorlage:** `CARD_TEMPLATES` in `content/card.ts` + Zweig in `PostCard.svelte`.
 - **Neue Farbe:** `CARD_TONES` + `content/tones.ts` + Token in `routes/layout.css`.
