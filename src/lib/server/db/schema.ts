@@ -11,6 +11,7 @@ import {
 	uuid
 } from 'drizzle-orm/pg-core';
 import type { Card } from '#lib/content/card.ts';
+import type { Variant } from '#lib/content/product.ts';
 import { user } from './auth.schema.ts';
 
 export * from './auth.schema.ts';
@@ -98,10 +99,12 @@ export const product = pgTable('product', {
 	description: text('description').notNull().default(''),
 	/** Price in cents. */
 	priceCents: integer('price_cents').notNull(),
-	/** Comma separated, e.g. "Grau, Navy". */
-	colors: text('colors').notNull().default(''),
-	/** Image path: `/media/<id>` (upload) or `/img/...` (static). */
-	image: text('image').notNull().default(''),
+	/** Colours with photo, first one is shown by default. */
+	variants: jsonb('variants').$type<Variant[]>().notNull().default([]),
+	/** Comma separated, e.g. "XS, S, M". */
+	sizes: text('sizes').notNull().default(''),
+	/** Comma separated, e.g. "Unisex, Women’s Fit". */
+	fits: text('fits').notNull().default(''),
 	sort: integer('sort').notNull().default(0),
 	active: boolean('active').notNull().default(true),
 	createdAt: createdAt()

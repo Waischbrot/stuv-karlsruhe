@@ -9,13 +9,24 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	return { products: await listAll() };
 };
 
+/** Variant rows arrive as parallel lists: variant_color[i] + variant_image[i]. */
+function variants(form: FormData) {
+	const str = (v: FormDataEntryValue | undefined) => (typeof v === 'string' ? v : '');
+	const images = form.getAll('variant_image');
+	return form
+		.getAll('variant_color')
+		.map((c, i) => ({ color: str(c), image: str(images[i]) }))
+		.filter((v) => v.color.trim());
+}
+
 function parse(form: FormData) {
 	return productSchema.safeParse({
 		name: text(form, 'name'),
 		description: text(form, 'description'),
 		price: text(form, 'price'),
-		colors: text(form, 'colors'),
-		image: text(form, 'image'),
+		variants: variants(form),
+		sizes: text(form, 'sizes'),
+		fits: text(form, 'fits'),
 		sort: text(form, 'sort') || '0',
 		active: form.get('active') === 'on'
 	});
