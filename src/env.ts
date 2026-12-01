@@ -17,11 +17,6 @@ export const variables = defineEnvVars({
 			'Long-lived Instagram API token (Instagram Login, Professional account). Feed is hidden when unset.',
 		schema: optional
 	},
-	INSTAGRAM_MOCK: {
-		description:
-			'Local preview only: without a token, show the images in <UPLOAD_DIR>/instagram as sample posts.',
-		schema: (value) => value === 'true'
-	},
 	BOOTSTRAP_ADMIN_EMAIL: {
 		description:
 			'If set and no user exists yet, a one-time admin invite link is logged on startup.',
