@@ -35,14 +35,14 @@
 	</div>
 
 	{#if form?.sent}
-		<div class="self-start rounded-[2rem] bg-olive p-8">
-			<p class="text-3xl font-extrabold tracking-tight">Danke!</p>
+		<div class="self-start border-t-2 border-ink pt-6">
+			<p class="font-hand text-5xl text-red">Danke!</p>
 			<p class="mt-2">Deine Nachricht ist angekommen.</p>
 		</div>
 	{:else}
 		<form
 			method="POST"
-			class="grid gap-4 self-start rounded-[2rem] bg-white p-6 sm:p-8"
+			class="grid gap-4 self-start border-t-2 border-ink pt-6"
 			use:enhance={() => {
 				pending = true;
 				return async ({ update }) => {
@@ -88,7 +88,7 @@
 			{#if form?.error}<p class="text-sm font-semibold text-destructive" role="alert">
 					{form.error}
 				</p>{/if}
-			<Button type="submit" size="lg" class="h-12 rounded-full text-base" disabled={pending}>
+			<Button type="submit" size="lg" class="h-12 rounded-none text-base" disabled={pending}>
 				{pending ? 'Sende …' : 'Abschicken'}
 			</Button>
 			<p class="text-xs text-grey">

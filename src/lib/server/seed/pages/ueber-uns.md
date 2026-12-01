@@ -53,7 +53,13 @@ Du willst mehr als nur studieren? Du musst kein Profi sein, nur Lust haben, etwa
 
 - StuV-Raum: **D014**. Die Sitzung findet in **B353** statt.
 - Geh durch den Haupteingang der DHBW Karlsruhe und halte dich links.
+
+![Haupteingang der DHBW Karlsruhe, der Weg führt links an der gelben Säule vorbei](/img/weg-eingang.webp)
+
 - Links hinter der gelben Säule findest du die Tür zum StuV-Raum.
+
+![Tür zum StuV-Raum](/img/weg-stuv-raum.webp)
+
 - Eine Orientierungshilfe bietet der [360°-Rundgang der DHBW](https://www.36o.de/dhbw-karlsruhe/).
 
 ## Kontakt

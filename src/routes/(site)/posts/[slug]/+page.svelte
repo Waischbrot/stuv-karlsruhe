@@ -39,7 +39,7 @@
 			{e.title}
 		</h1>
 		{#if e.kind === 'event' && e.startsAt}
-			<dl class="mt-6 grid gap-1 rounded-3xl bg-white p-5 font-semibold">
+			<dl class="mt-6 grid gap-1 border-y-2 border-ink py-4 text-lg font-semibold">
 				<div>
 					<dt class="sr-only">Wann</dt>
 					<dd>{formatDateTime(e.startsAt)}{e.endsAt ? ` bis ${formatTime(e.endsAt)} Uhr` : ''}</dd>

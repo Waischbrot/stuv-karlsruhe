@@ -30,7 +30,7 @@ const marked = new Marked({
 			return `<a ${attrs.filter(Boolean).join(' ')}>${text}</a>`;
 		},
 		image({ href, text }: Tokens.Image) {
-			if (!/^(https:|\/media\/)/i.test(href)) return escape(text);
+			if (!/^(https:|\/(media|img)\/)/i.test(href)) return escape(text);
 			return `<img src="${escape(href)}" alt="${escape(text)}" loading="lazy">`;
 		},
 		heading({ tokens, depth }: Tokens.Heading) {

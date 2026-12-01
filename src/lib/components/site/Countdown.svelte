@@ -20,13 +20,27 @@
 	});
 </script>
 
-<div class="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label="Countdown">
-	{#each parts as part (part.label)}
-		<div class="rounded-2xl bg-white/15 px-2 py-3 text-center backdrop-blur sm:py-4">
-			<span class="block text-4xl font-extrabold tabular-nums sm:text-6xl">
+<div
+	class="flex items-start justify-center gap-3 sm:gap-5 md:justify-start"
+	role="timer"
+	aria-label="Countdown"
+>
+	{#each parts as part, i (part.label)}
+		{#if i > 0}<span
+				aria-hidden="true"
+				class="text-5xl leading-none font-extrabold text-red sm:text-7xl"
+			>
+				:
+			</span>{/if}
+		<div class="text-center">
+			<span
+				class="block text-5xl leading-none font-extrabold [font-stretch:75%] tabular-nums sm:text-7xl"
+			>
 				{String(part.value).padStart(2, '0')}
 			</span>
-			<span class="text-xs font-medium opacity-80">{part.label}</span>
+			<span class="mt-1 block text-xs font-semibold tracking-widest text-grey uppercase">
+				{part.label}
+			</span>
 		</div>
 	{/each}
 </div>

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Prose from '#lib/components/site/Prose.svelte';
-	import { TONE_CLASSES } from '#lib/content/tones.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	let p = $derived(data.page);
+	let image = $derived(p.coverId ? `/media/${p.coverId}` : null);
 </script>
 
 <svelte:head>
@@ -12,17 +12,21 @@
 	{#if p.excerpt}<meta name="description" content={p.excerpt} />{/if}
 </svelte:head>
 
-<header class="mx-auto max-w-6xl px-4 pt-10">
-	<div
-		class="rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16 {TONE_CLASSES[p.card.tone] ??
-			TONE_CLASSES.paper}"
+<header class="mx-auto max-w-5xl px-4 pt-14 text-center">
+	<h1
+		class="text-6xl leading-[0.88] font-extrabold text-balance uppercase [font-stretch:75%] sm:text-8xl"
 	>
-		<h1
-			class="text-5xl leading-[0.9] font-extrabold tracking-tight text-balance uppercase [font-stretch:75%] sm:text-8xl"
-		>
-			{p.title}
-		</h1>
-		{#if p.excerpt}<p class="mt-4 max-w-2xl text-lg font-medium opacity-85">{p.excerpt}</p>{/if}
-	</div>
+		{p.title}
+	</h1>
+	{#if p.excerpt}<p class="mx-auto mt-4 max-w-2xl text-lg text-grey">{p.excerpt}</p>{/if}
 </header>
+{#if image}
+	<figure class="relative mx-auto mt-10 max-w-5xl px-4">
+		<img src={image} alt="" class="aspect-[16/9] w-full object-cover" loading="lazy" />
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-y-3 right-7 left-7 border border-white/80"
+		></div>
+	</figure>
+{/if}
 <div class="mx-auto max-w-3xl px-4 py-12"><Prose source={p.body} /></div>

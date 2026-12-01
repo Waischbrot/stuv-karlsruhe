@@ -20,3 +20,10 @@ describe('renderMarkdown', () => {
 		expect(renderMarkdown('# Über uns')).toContain('<h2 id="ueber-uns">Über uns</h2>');
 	});
 });
+
+describe('renderMarkdown images', () => {
+	it('allows same-origin /img and /media paths only', () => {
+		expect(renderMarkdown('![a](/img/x.webp)')).toContain('<img src="/img/x.webp"');
+		expect(renderMarkdown('![a](http://evil.test/x.png)')).not.toContain('<img');
+	});
+});

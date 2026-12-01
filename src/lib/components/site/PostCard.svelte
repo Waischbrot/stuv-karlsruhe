@@ -34,7 +34,7 @@
 </script>
 
 <div
-	class="@container relative isolate aspect-[4/5] w-full overflow-hidden rounded-[3cqw] {photo
+	class="@container relative isolate aspect-[4/5] w-full overflow-hidden rounded-[1.5cqw] {photo
 		? 'bg-ink text-white'
 		: tone} {className}"
 >
