@@ -32,5 +32,6 @@ Beim ersten Start laufen Migrationen und Seed automatisch. Ist `BOOTSTRAP_ADMIN_
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Aufbau, Datenmodell, Sicherheit
 - [docs/OPERATIONS.md](docs/OPERATIONS.md): Deployment, Backups, Go-live-Checkliste
 - [docs/EDITING.md](docs/EDITING.md): Anleitung für Redakteur*innen
+- [docs/MASCOT.md](docs/MASCOT.md): Neue Krokodil-Posen generieren und einbinden
 - [docs/WORKFLOW.md](docs/WORKFLOW.md): Entwicklungsprozess (Anforderung bis Release)
 - [AGENTS.md](AGENTS.md): Regeln für Coding-Agents

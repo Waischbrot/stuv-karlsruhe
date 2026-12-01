@@ -32,3 +32,4 @@ test-results
 
 # Raw asset drops
 *.zip
+assets/mascot/inbox/.done-*

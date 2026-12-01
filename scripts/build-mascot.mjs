@@ -1,7 +1,10 @@
-// Builds the mascot sticker poses: node scripts/build-mascot.mjs
+// Builds the mascot sticker poses: pnpm mascot [pose ...]
+// 1. New artwork in assets/mascot/inbox/<pose>.png is cut out (macOS Vision) to assets/mascot/full-<pose>.png.
 // Source: assets/mascot/croc-hoodie.png (cut out from the StuV Instagram artwork).
 // Output: static/img/croc/<pose>.webp with white sticker outline and soft shadow.
 // Props are drawn in a 700x640 design space and shifted by PAD on a larger canvas.
+import { execFileSync } from 'node:child_process';
+import { readdirSync, renameSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const SRC = 'assets/mascot/croc-hoodie.png';
@@ -108,11 +111,25 @@ for (const [name, def] of Object.entries(props)) {
 	);
 }
 
-// Full-body poses: separate cut-outs from other StuV posts, only the sticker treatment.
-const FULL = {
-	cards: 'assets/mascot/croc-cards.png', // sitting in the hoodie with playing cards
-	cheer: 'assets/mascot/croc-cheer.png' // cheering, full body
-};
+// Inbox → cut-out. Requires macOS (Vision); elsewhere put ready cut-outs in assets/mascot/full-<pose>.png.
+const INBOX = 'assets/mascot/inbox';
+for (const file of readdirSync(INBOX).filter((f) => /\.(png|jpe?g|webp)$/i.test(f))) {
+	const pose = file.replace(/\.[^.]+$/, '').toLowerCase();
+	execFileSync(
+		'swift',
+		['scripts/cutout.swift', `${INBOX}/${file}`, `assets/mascot/full-${pose}.png`],
+		{ stdio: 'inherit' }
+	);
+	renameSync(`${INBOX}/${file}`, `${INBOX}/.done-${file}`);
+	process.stdout.write(`cut out ${file}\n`);
+}
+
+// Full-body poses: every assets/mascot/full-<pose>.png gets the sticker treatment.
+const FULL = Object.fromEntries(
+	readdirSync('assets/mascot')
+		.filter((f) => /^full-.+\.png$/.test(f))
+		.map((f) => [f.slice(5, -4), `assets/mascot/${f}`])
+);
 for (const [name, file] of Object.entries(FULL)) {
 	if (only.length && !only.includes(name)) continue;
 	const { width = 0, height = 0 } = await sharp(file).metadata();
@@ -130,3 +147,14 @@ for (const [name, file] of Object.entries(FULL)) {
 		`${name} ${info.width}x${info.height} ${(info.size / 1024).toFixed(1)} kB\n`
 	);
 }
+
+// Pose sizes for the Krokki component (keeps width/height attributes correct).
+/** @type {Record<string, [number, number]>} */
+const sizes = {};
+for (const f of readdirSync(OUT)
+	.filter((f) => f.endsWith('.webp'))
+	.sort()) {
+	const { width, height } = await sharp(`${OUT}/${f}`).metadata();
+	sizes[f.slice(0, -5)] = [width ?? 0, height ?? 0];
+}
+writeFileSync('src/lib/content/krokki-poses.json', JSON.stringify(sizes, null, '\t') + '\n');

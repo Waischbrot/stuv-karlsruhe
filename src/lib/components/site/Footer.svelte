@@ -1,9 +1,20 @@
 <script lang="ts">
 	import { site } from '#lib/site.ts';
 	import Logo from './Logo.svelte';
+	import Krokki from './Krokki.svelte';
+	import { pickPose } from '#lib/content/krokki.ts';
+
+	// Footer croc only once dedicated 'kante' artwork exists (frontal, peeking over an edge).
+	const edgePose = pickPose('kante');
 </script>
 
 <footer class="relative mt-24 bg-ink text-paper">
+	{#if edgePose}
+		<Krokki
+			pose={edgePose}
+			class="pointer-events-none absolute right-6 bottom-full w-28 sm:right-12 sm:w-36"
+		/>
+	{/if}
 	<div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-3">
 		<Logo light class="h-14" />
 		<address class="text-sm leading-relaxed text-paper/80 not-italic">
