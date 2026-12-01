@@ -1,12 +1,20 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
+const optional = (value: string | undefined) => value || undefined;
+
 export const variables = defineEnvVars({
-	DATABASE_URL: { description: 'The database connection string.' },
-	ORIGIN: {
-		description: 'The app origin (base URL), e.g. `http://localhost:5173`.'
-	},
+	DATABASE_URL: { description: 'Postgres connection string.' },
+	ORIGIN: { description: 'Public base URL, e.g. `https://stuv-karlsruhe.de`.' },
 	BETTER_AUTH_SECRET: {
+		description: 'Session signing secret, ≥32 random chars (`openssl rand -base64 32`).'
+	},
+	UPLOAD_DIR: {
+		description: 'Directory for uploaded images (Docker volume in production).',
+		schema: (value) => value || './data/uploads'
+	},
+	BOOTSTRAP_ADMIN_EMAIL: {
 		description:
-			'Secret used to sign tokens. For production use 32 characters generated with high entropy. See [Better Auth installation](https://www.better-auth.com/docs/installation).'
+			'If set and no user exists yet, a one-time admin invite link is logged on startup.',
+		schema: optional
 	}
 });

@@ -1,14 +1,52 @@
+# Local dev:   docker compose up -d db      (then `pnpm dev`)
+# Production:  docker compose --profile app up -d
+#              add `--profile proxy` if this host should terminate TLS itself (Caddy)
+name: stuv
+
 services:
   db:
-    image: postgres
-    restart: always
-    ports:
-      - 5432:5432
+    image: postgres:18-alpine
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: root
-      POSTGRES_PASSWORD: mysecretpassword
-      POSTGRES_DB: local
+      POSTGRES_USER: ${POSTGRES_USER:-stuv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stuv}
+      POSTGRES_DB: ${POSTGRES_DB:-stuv}
+    ports:
+      - 127.0.0.1:5432:5432
     volumes:
       - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}"']
+      interval: 5s
+      retries: 10
+
+  app:
+    profiles: [app]
+    image: ghcr.io/waischbrot/stuv-karlsruhe:${APP_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-stuv}:${POSTGRES_PASSWORD:-stuv}@db:5432/${POSTGRES_DB:-stuv}
+      UPLOAD_DIR: /data/uploads
+    ports:
+      - 127.0.0.1:3000:3000
+    volumes:
+      - uploads:/data/uploads
+
+  caddy:
+    profiles: [proxy]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:-stuv-karlsruhe.de} --to app:3000
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - caddy:/data
+
 volumes:
   pgdata:
+  uploads:
+  caddy:
