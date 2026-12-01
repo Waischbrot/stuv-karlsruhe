@@ -8,6 +8,8 @@ import { auth } from '#lib/server/auth.ts';
 import { db } from '#lib/server/db/index.ts';
 import { seedPages } from '#lib/server/seed/index.ts';
 import { legacyRedirect } from '#lib/server/redirects.ts';
+import { seedProducts } from '#lib/server/services/products.ts';
+import { seedSportSessions } from '#lib/server/services/sport.ts';
 import { createInvite, hasAnyUser } from '#lib/server/services/invites.ts';
 
 /** Runs once on server start: migrate → seed → print first admin invite. */
@@ -15,6 +17,8 @@ export const init: ServerInit = async () => {
 	if (building) return;
 	await migrate(db, { migrationsFolder: 'drizzle' });
 	await seedPages();
+	await seedProducts();
+	await seedSportSessions();
 	if (BOOTSTRAP_ADMIN_EMAIL && !(await hasAnyUser())) {
 		const link = await createInvite(BOOTSTRAP_ADMIN_EMAIL, 'admin', null);
 		console.info(`[bootstrap] No users yet. Admin invite for ${BOOTSTRAP_ADMIN_EMAIL}:\n${link}`);
