@@ -1,7 +1,5 @@
 <script lang="ts">
 	import BrandIcon from '#lib/components/site/BrandIcon.svelte';
-	import Krokki from '#lib/components/site/Krokki.svelte';
-	import { pickPose } from '#lib/content/krokki.ts';
 	import { groupByWeekday } from '#lib/content/weekdays.ts';
 	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -100,10 +98,6 @@
 	<div
 		class="relative mt-16 grid items-center gap-8 border-t-2 border-ink pt-8 md:grid-cols-[auto_1fr]"
 	>
-		<Krokki
-			pose={pickPose('sport', 'ball')}
-			class="absolute -top-24 right-0 w-24 -rotate-3 sm:-top-32 sm:w-36"
-		/>
 		<div class="hidden size-40 md:block" aria-hidden="true">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- SVG generated server-side by qrSvg() -->
 			{@html data.qr}

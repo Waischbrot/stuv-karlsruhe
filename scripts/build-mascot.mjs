@@ -4,7 +4,7 @@
 // Output: static/img/croc/<pose>.webp with white sticker outline and soft shadow.
 // Props are drawn in a 700x640 design space and shifted by PAD on a larger canvas.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const SRC = 'assets/mascot/croc-hoodie.png';
@@ -81,11 +81,16 @@ const sticker = `
 		<feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
 	</filter>`;
 
-const src = await sharp(SRC).resize(croc.w, croc.h, { kernel: 'lanczos3' }).png().toBuffer();
-const image = `<image x="${croc.x}" y="${croc.y}" width="${croc.w}" height="${croc.h}" xlink:href="data:image/png;base64,${src.toString('base64')}"/>`;
+const src = existsSync(SRC)
+	? await sharp(SRC).resize(croc.w, croc.h, { kernel: 'lanczos3' }).png().toBuffer()
+	: null;
+const image = src
+	? `<image x="${croc.x}" y="${croc.y}" width="${croc.w}" height="${croc.h}" xlink:href="data:image/png;base64,${src.toString('base64')}"/>`
+	: '';
 
 const only = process.argv.slice(2);
-for (const [name, def] of Object.entries(props)) {
+// Bust poses with props need the bust source; skipped when it is not there.
+for (const [name, def] of src ? Object.entries(props) : []) {
 	if (only.length && !only.includes(name)) continue;
 	const body = `<g filter="url(#st)">${image}${def}</g>`;
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">

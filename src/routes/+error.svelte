@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Krokki from '#lib/components/site/Krokki.svelte';
-	import { pickPose } from '#lib/content/krokki.ts';
 
 	const status = $derived(page.status);
 	const notFound = $derived(status === 404);
@@ -32,15 +30,9 @@
 				>
 					404
 				</p>
-				<Krokki
-					pose={pickPose('baustelle', 'cards')}
-					class="absolute bottom-[-30%] left-1/2 w-[clamp(10rem,32vw,14rem)] -translate-x-1/2 rotate-2"
-				/>
 			</div>
 			<h1 class="sr-only">Seite nicht gefunden</h1>
-			<div class="mt-[clamp(6rem,24vw,10rem)]"></div>
 		{:else}
-			<Krokki pose={pickPose('pause', 'sign')} text="Kurze Pause" class="w-52 sm:w-64" />
 			<p
 				class="mt-6 text-7xl leading-none font-extrabold tracking-[-0.02em] text-red uppercase [font-stretch:75%] sm:text-8xl"
 			>

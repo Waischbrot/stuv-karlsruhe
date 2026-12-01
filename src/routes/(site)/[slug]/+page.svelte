@@ -1,8 +1,5 @@
 <script lang="ts">
 	import Prose from '#lib/components/site/Prose.svelte';
-	import Krokki from '#lib/components/site/Krokki.svelte';
-	import { pickPose } from '#lib/content/krokki.ts';
-	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -16,12 +13,6 @@
 </svelte:head>
 
 <header class="relative mx-auto max-w-5xl px-4 pt-14 text-center">
-	{#if site.pageMascot[p.slug]}
-		<Krokki
-			pose={pickPose(...site.pageMascot[p.slug])}
-			class="absolute top-0 right-2 w-24 rotate-6 sm:-right-4 sm:w-36"
-		/>
-	{/if}
 	<h1
 		class="text-6xl leading-[0.88] font-extrabold text-balance uppercase [font-stretch:75%] sm:text-8xl"
 	>

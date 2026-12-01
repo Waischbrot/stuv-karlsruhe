@@ -21,7 +21,7 @@ in frame with some margin, no text, no letters, no logos, no other objects or pe
 
 ## Posen
 
-Jede Stelle der Website nutzt eine eigene Pose. Liegt die neue Datei noch nicht vor, zeigt die Seite die bisherige Pose.
+Aktuell zeigt nur der Kummerkasten ein Krokodil (`brief`, Fallback: die alte Brief-Pose). Die übrigen Posen sind vorbereitet: PNG generieren, `pnpm mascot`, dann an der genannten Stelle `<Krokki pose={pickPose("name")} />` einbauen.
 
 | Datei           | Wo                   | Prompt                                                                                                                                                                                                                      |
 | --------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
