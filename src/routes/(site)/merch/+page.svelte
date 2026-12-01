@@ -29,7 +29,7 @@
 	/>
 	<h1 class="text-6xl font-extrabold uppercase [font-stretch:75%] sm:text-8xl">
 		Merch <span
-			class="inline-block -rotate-3 bg-ink px-3 font-serif text-pink normal-case italic [font-stretch:100%]"
+			class="inline-block -rotate-3 bg-ink px-3 font-serif text-red normal-case italic [font-stretch:100%]"
 		>
 			drop
 		</span>
