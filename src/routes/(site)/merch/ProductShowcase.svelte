@@ -47,7 +47,6 @@
 				{#if fits.length}Schnitt: {joinGerman(fits).replace(' und ', ' oder ')}.{/if}
 			</p>
 		</div>
-		<p class="mt-4 inline-block -rotate-2 font-hand text-2xl text-red">solange der Vorrat reicht</p>
 
 		{#if product.variants.length > 1}
 			<div class="mt-6 flex gap-3 {flip ? 'md:justify-end' : ''}">

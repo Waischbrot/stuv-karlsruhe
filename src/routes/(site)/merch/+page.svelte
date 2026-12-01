@@ -37,6 +37,7 @@
 	<p class="mx-auto mt-4 max-w-xl text-lg text-grey">
 		Hoodies und T-Shirts von Studis für Studis, mit Karlsruhe-Print im College-Look.
 	</p>
+	<p class="mt-2 -rotate-2 font-hand text-3xl text-red">solange der Vorrat reicht</p>
 </section>
 
 <div class="mx-auto mt-16 grid max-w-7xl gap-24 px-4 sm:mt-24 sm:gap-32">
