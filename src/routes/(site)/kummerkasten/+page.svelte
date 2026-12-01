@@ -39,8 +39,8 @@
 	</h1>
 	<p class="mt-3 font-hand text-3xl text-red">Wir hören zu.</p>
 	<p class="mx-auto mt-6 max-w-xl text-lg">
-		Ärger in der Vorlesung, Stress mit der Orga oder einfach eine Idee, wie es besser laufen könnte?
-		Du musst das nicht allein klären. Schreib uns, kein Anliegen ist zu klein.
+		Ärger in der Vorlesung, Probleme im Kurs oder einfach eine Idee, wie es besser laufen könnte? Du
+		musst das nicht allein klären. Schreib uns, kein Anliegen ist zu klein.
 	</p>
 </header>
 
@@ -93,7 +93,7 @@
 						required
 						maxlength={120}
 						class={field}
-						placeholder="z. B. Prüfungsorga im 3. Semester"
+						placeholder="z. B. Klausurtermine im 3. Semester"
 						value={form?.values?.subject ?? ''}
 					/>
 				</label>

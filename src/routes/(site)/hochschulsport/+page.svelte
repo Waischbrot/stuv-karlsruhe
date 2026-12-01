@@ -6,6 +6,25 @@
 
 	let { data }: PageProps = $props();
 	let days = $derived(groupByWeekday(data.sessions));
+	/** Details from the StuV sport posts on Instagram. */
+	const facts = [
+		{
+			sport: 'Basketball',
+			text: 'Zweimal pro Woche: montags im Kant-Gymnasium, donnerstags in der Hebel-Schule.'
+		},
+		{
+			sport: 'Volleyball',
+			text: 'Zweimal pro Woche: montags im Kant-Gymnasium, donnerstags in der Heinrich-Hübsch-Schule.'
+		},
+		{
+			sport: 'Badminton',
+			text: 'Dienstags in der Marylandschule, donnerstags in der Heinrich-Hübsch-Schule. Schläger und Bälle gibt es vor Ort.'
+		},
+		{
+			sport: 'Laufen',
+			text: 'Treffpunkt ist der Haupteingang der DHBW, im Winter um 18 Uhr, im Sommer um 19 Uhr. Rund 6 km, das Tempo passt sich der Gruppe an. Den Tag stimmen wir jede Woche in der Gruppe ab.'
+		}
+	];
 	let activeDays = $derived(days.filter((d) => d.items.length));
 </script>
 
@@ -86,40 +105,36 @@
 		{/if}
 	</div>
 
-	{#if data.sports.length}
-		<div class="mt-14">
-			<h2 class="font-hand text-4xl text-red">Alle Angebote</h2>
-			<p class="mt-3 text-2xl font-extrabold tracking-tight uppercase [font-stretch:75%]">
-				{data.sports.join(' / ')}
-			</p>
-		</div>
-	{/if}
+	<div class="mt-16">
+		<h2 class="font-hand text-4xl text-red">Gut zu wissen</h2>
+		<dl class="mt-4 grid gap-x-12 gap-y-6 border-t-2 border-ink pt-6 sm:grid-cols-2">
+			{#each facts as f (f.sport)}
+				<div>
+					<dt class="text-2xl font-extrabold uppercase [font-stretch:75%]">{f.sport}</dt>
+					<dd class="mt-1 text-grey">{f.text}</dd>
+				</div>
+			{/each}
+		</dl>
+	</div>
 
-	<div
-		class="relative mt-16 grid items-center gap-8 border-t-2 border-ink pt-8 md:grid-cols-[auto_1fr]"
-	>
-		<div class="hidden size-40 md:block" aria-hidden="true">
-			<!-- eslint-disable-next-line svelte/no-at-html-tags -- SVG generated server-side by qrSvg() -->
-			{@html data.qr}
-		</div>
-		<div>
-			<h2 class="text-4xl font-extrabold tracking-tight uppercase [font-stretch:75%] sm:text-5xl">
-				Komm in die Gruppe
-			</h2>
-			<p class="mt-3 max-w-xl">
-				In der WhatsApp-Gruppe erfährst du, wann trainiert wird und ob etwas ausfällt. Scanne den
-				Code oder tippe auf den Button.
-			</p>
-			<a
-				href={site.whatsapp.sport}
-				class="mt-5 inline-flex items-center gap-2 rounded-full bg-red px-6 py-3 font-bold text-white md:hidden"
-			>
-				<BrandIcon name="whatsapp" class="size-5" />Gruppe beitreten
-			</a>
-			<p class="mt-5 font-hand text-2xl text-grey">
-				Fragen? Schreib an
-				<a class="text-red" href="mailto:sport@stuv-karlsruhe.de">sport@stuv-karlsruhe.de</a>
-			</p>
-		</div>
+	<div class="mt-16 border-t-2 border-ink pt-8">
+		<h2 class="text-4xl font-extrabold tracking-tight uppercase [font-stretch:75%] sm:text-5xl">
+			So machst du mit
+		</h2>
+		<p class="mt-3 max-w-2xl text-lg">
+			Komm einfach zu einem Training vorbei, eine Anmeldung brauchst du nicht. Jede Sportart hat
+			eine eigene WhatsApp-Gruppe in der StuV-Community: Dort erfährst du, wann trainiert wird, und
+			sagst per Umfrage Bescheid, ob du kommst.
+		</p>
+		<p class="mt-3 max-w-2xl text-lg">
+			Für den Beitritt schreib uns mit deiner Handynummer. Auch wenn du selbst eine Gruppe leiten
+			möchtest, melde dich gern.
+		</p>
+		<a
+			href="mailto:sport@stuv-karlsruhe.de?subject=Hochschulsport"
+			class="mt-6 inline-flex items-center gap-2 bg-red px-6 py-3 font-bold text-white transition hover:bg-ink"
+		>
+			<BrandIcon name="whatsapp" class="size-5" />sport@stuv-karlsruhe.de
+		</a>
 	</div>
 </section>

@@ -17,8 +17,7 @@ export const site = {
 	},
 	whatsapp: {
 		community: 'https://moodle.dhbw.de/course/view.php?id=7989',
-		// TODO(StuV): echte Links eintragen
-		sport: 'https://chat.whatsapp.com/PLATZHALTER-SPORT',
+		// TODO(StuV): echten Link für Merch-Bestellungen eintragen
 		merch: 'https://wa.me/490000000000'
 	},
 	tickets: 'https://tickets.stuv-karlsruhe.de/'
