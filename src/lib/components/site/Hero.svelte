@@ -46,7 +46,7 @@
 			rel="noopener noreferrer"
 			class="hidden font-hand text-3xl [text-shadow:0_2px_12px_rgb(0_0_0/0.6)] hover:text-red lg:absolute lg:-top-20 lg:right-0 lg:flex lg:rotate-6 lg:items-center lg:gap-2"
 		>
-			<BrandIcon name="instagram" class="size-6" />{site.instagram.handle}
+			<BrandIcon name="instagram" class="size-6" />{site.instagram.handle.slice(1)}
 		</a>
 		<span
 			class="hidden font-hand text-3xl [text-shadow:0_2px_12px_rgb(0_0_0/0.6)] lg:absolute lg:-top-16 lg:left-0 lg:block lg:-rotate-6"

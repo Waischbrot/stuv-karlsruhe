@@ -5,7 +5,6 @@ import { eq } from 'drizzle-orm';
 import { INSTAGRAM_TOKEN, UPLOAD_DIR } from '$app/env/private';
 import { db } from '#lib/server/db/index.ts';
 import { appSetting } from '#lib/server/db/schema.ts';
-import { site } from '#lib/site.ts';
 
 /**
  * Latest Instagram posts via the Instagram API (Instagram Login).
@@ -69,21 +68,7 @@ type ApiMedia = {
 	timestamp: string;
 };
 
-/** Shown until an API token is configured: recent posts saved from the old website. */
-const FALLBACK: InstagramPost[] = Array.from({ length: 8 }, (_, i) => ({
-	id: `fallback-${i + 1}`,
-	image: `/img/instagram/post-${i + 1}.webp`,
-	permalink: site.instagram.url,
-	caption: ''
-}));
-
-/** Latest posts from the API, or the saved fallback posts when the API yields nothing. */
 export async function latestInstagram(limit = 8): Promise<InstagramPost[]> {
-	const posts = await fetchLatest(limit);
-	return posts.length ? posts : FALLBACK.slice(0, limit);
-}
-
-async function fetchLatest(limit: number): Promise<InstagramPost[]> {
 	if (cache && Date.now() - cache.at < TTL_MS) return cache.posts.slice(0, limit);
 	try {
 		const token = await getToken();

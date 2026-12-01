@@ -16,9 +16,9 @@
 				href={site.instagram.url}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex items-center gap-2 font-hand text-3xl text-red hover:underline"
+				class="inline-flex items-center gap-1 font-hand text-3xl text-red hover:underline"
 			>
-				<BrandIcon name="instagram" class="size-6" />{site.instagram.handle}
+				<BrandIcon name="instagram" class="size-6" />{site.instagram.handle.slice(1)}
 			</a>
 		</div>
 		<ul class="grid grid-cols-2 gap-1 sm:grid-cols-4">
