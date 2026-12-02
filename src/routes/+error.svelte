@@ -26,7 +26,7 @@
 			<div class="relative mt-6 w-full [perspective:700px]">
 				<p
 					aria-hidden="true"
-					class="origin-bottom [transform:rotateX(28deg)] text-[clamp(8rem,38vw,22rem)] leading-[0.8] font-extrabold tracking-[-0.02em] text-red uppercase [font-stretch:75%] select-none [text-shadow:0_0.03em_0_#b30015,0_0.06em_0_#8f0011,0_0.09em_0_#6b000d,0_0.12em_0_#47000a,0_0.15em_0_#240005,0_0.2em_0.12em_rgb(0_0_0/0.25)]"
+					class="mb-[0.2em] origin-bottom [transform:rotateX(28deg)] text-[clamp(8rem,38vw,22rem)] leading-[0.8] font-extrabold tracking-[-0.02em] text-red uppercase [font-stretch:75%] select-none [text-shadow:0_0.03em_0_#b30015,0_0.06em_0_#8f0011,0_0.09em_0_#6b000d,0_0.12em_0_#47000a,0_0.15em_0_#240005,0_0.2em_0.12em_rgb(0_0_0/0.25)]"
 				>
 					404
 				</p>
@@ -48,19 +48,9 @@
 			</p>
 		{/if}
 
-		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-			<a
-				href="/"
-				class="bg-red px-6 py-3 text-sm font-bold tracking-wide text-white uppercase [font-stretch:75%] transition-colors hover:bg-ink"
-			>
-				Startseite
-			</a>
-			<a
-				href="/posts"
-				class="border-2 border-ink px-6 py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
-			>
-				News
-			</a>
+		<div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+			<a href="/" class="font-hand text-3xl text-red hover:underline">zur Startseite</a>
+			<a href="/posts" class="font-hand text-3xl text-red hover:underline">alle News ansehen</a>
 		</div>
 	</div>
 </main>
