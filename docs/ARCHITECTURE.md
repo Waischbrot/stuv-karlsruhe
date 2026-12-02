@@ -80,7 +80,7 @@ Zeiten werden in UTC gespeichert und in `Europe/Berlin` angezeigt bzw. eingegebe
 ## Erweiterungspunkte
 
 - **Instagram-Feed:** `services/instagram.ts` holt alle 30 Min die neuesten Posts (Token in `INSTAGRAM_TOKEN`, wird wöchentlich erneuert und in `app_setting` gespeichert). Bilder unter `<UPLOAD_DIR>/instagram`. Ohne Token bleibt der Bereich aus
-- **Maskottchen Krokki:** Sticker in `static/img/croc/`, gebaut von `pnpm mascot`, Größen in `content/krokki-poses.json`. Einsatz über `components/site/Krokki.svelte` und `pickPose()` (`content/krokki.ts`), höchstens einmal pro Seite; aktuell nur im Kummerkasten. Neue Posen: [MASCOT.md](MASCOT.md)
+- **Maskottchen Krokki:** Sticker in `static/img/croc/`, gebaut von `pnpm mascot`, Größen in `content/krokki-poses.json`. Einsatz über `components/site/Krokki.svelte` und `pickPose()` (`content/krokki.ts`), höchstens einmal pro Seite; aktuell im Kummerkasten, auf der AdA-Seite, beim Hochschulsport und auf der 404-Seite. Am Handy steht Krokki im Textfluss, erst auf großen Bildschirmen daneben. Neue Posen: [MASCOT.md](MASCOT.md)
 - **pretix:** Heute `ticketUrl` pro Event. Später ein Service `server/services/pretix.ts`, der Events per pretix-API liest und `entry` synchronisiert. UI bleibt gleich
 - **Neue Kartenvorlage:** `CARD_TEMPLATES` in `content/card.ts` + Zweig in `PostCard.svelte`
 - **Neue Farbe:** `CARD_TONES` + `content/tones.ts` + Token in `routes/layout.css`

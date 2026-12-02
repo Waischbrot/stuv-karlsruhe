@@ -21,7 +21,9 @@ export const site = {
 		sport: 'https://chat.whatsapp.com/PLATZHALTER-SPORT',
 		merch: 'https://wa.me/490000000000'
 	},
-	tickets: 'https://tickets.stuv-karlsruhe.de/'
+	tickets: 'https://tickets.stuv-karlsruhe.de/',
+	/** Krokki pose per info page (slug → preferred pose, then fallbacks). */
+	pageMascot: { ada: ['abschluss', 'cap'] } as Record<string, string[]>
 } as const;
 
 export const nav = [

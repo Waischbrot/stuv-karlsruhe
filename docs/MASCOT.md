@@ -21,7 +21,7 @@ in frame with some margin, no text, no letters, no logos, no other objects or pe
 
 ## Posen
 
-Aktuell zeigt nur der Kummerkasten ein Krokodil (`brief`, Fallback: die alte Brief-Pose). Die übrigen Posen sind vorbereitet: PNG generieren, `pnpm mascot`, dann an der genannten Stelle `<Krokki pose={pickPose("name")} />` einbauen.
+Live sind Kummerkasten (`brief`, Fallback `letter`), AdA (`abschluss`, Fallback `cap`), Hochschulsport (`sport`, Fallback `ball`) und 404 (`baustelle`, Fallback `helmet`). Die Fallbacks sind Büsten mit gezeichneten Requisiten aus `scripts/build-mascot.mjs`. Die übrigen Posen sind vorbereitet: PNG generieren, `pnpm mascot`, dann an der genannten Stelle `<Krokki pose={pickPose("name")} />` einbauen.
 
 | Datei           | Wo                   | Prompt                                                                                                                                                                                                                      |
 | --------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

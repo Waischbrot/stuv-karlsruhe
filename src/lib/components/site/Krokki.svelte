@@ -13,21 +13,23 @@
 	}: { pose?: string; text?: string; class?: string } = $props();
 </script>
 
-<div class={cn('relative', className)}>
-	<img
-		src="/img/croc/{pose}.webp"
-		alt="Krokki, das Krokodil der StuV"
-		width={POSES[pose][0]}
-		height={POSES[pose][1]}
-		loading="lazy"
-		class="h-auto w-full select-none"
-		draggable="false"
-	/>
-	{#if pose === 'sign' && text}
-		<span
-			class="[container-type:inline-size] absolute inset-x-[9%] bottom-[12%] flex h-[24%] -rotate-[4deg] items-center justify-center text-center font-hand text-[clamp(0.9rem,7cqw,1.6rem)] leading-none text-ink"
-		>
-			{text}
-		</span>
-	{/if}
-</div>
+{#if POSES[pose]}
+	<div class={cn('relative', className)}>
+		<img
+			src="/img/croc/{pose}.webp"
+			alt="Krokki, das Krokodil der StuV"
+			width={POSES[pose][0]}
+			height={POSES[pose][1]}
+			loading="lazy"
+			class="h-auto w-full select-none"
+			draggable="false"
+		/>
+		{#if pose === 'sign' && text}
+			<span
+				class="[container-type:inline-size] absolute inset-x-[9%] bottom-[12%] flex h-[24%] -rotate-[4deg] items-center justify-center text-center font-hand text-[clamp(0.9rem,7cqw,1.6rem)] leading-none text-ink"
+			>
+				{text}
+			</span>
+		{/if}
+	</div>
+{/if}

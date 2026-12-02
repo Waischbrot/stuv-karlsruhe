@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Krokki from '#lib/components/site/Krokki.svelte';
+	import { pickPose } from '#lib/content/krokki.ts';
 
 	const status = $derived(page.status);
 	const notFound = $derived(status === 404);
@@ -24,9 +26,13 @@
 	<div class="my-auto flex w-full max-w-3xl flex-col items-center pt-8 text-center">
 		{#if notFound}
 			<div class="relative mt-6 w-full [perspective:700px]">
+				<Krokki
+					pose={pickPose('baustelle', 'helmet')}
+					class="mx-auto -mb-[clamp(1.5rem,6vw,3.5rem)] w-[clamp(7rem,26vw,12rem)] -rotate-3"
+				/>
 				<p
 					aria-hidden="true"
-					class="mb-[0.2em] origin-bottom [transform:rotateX(28deg)] text-[clamp(8rem,38vw,22rem)] leading-[0.8] font-extrabold tracking-[-0.02em] text-red uppercase [font-stretch:75%] select-none [text-shadow:0_0.03em_0_#b30015,0_0.06em_0_#8f0011,0_0.09em_0_#6b000d,0_0.12em_0_#47000a,0_0.15em_0_#240005,0_0.2em_0.12em_rgb(0_0_0/0.25)]"
+					class="relative z-10 mb-[0.2em] origin-bottom [transform:rotateX(28deg)] text-[clamp(8rem,38vw,22rem)] leading-[0.8] font-extrabold tracking-[-0.02em] text-red uppercase [font-stretch:75%] select-none [text-shadow:0_0.03em_0_#b30015,0_0.06em_0_#8f0011,0_0.09em_0_#6b000d,0_0.12em_0_#47000a,0_0.15em_0_#240005,0_0.2em_0.12em_rgb(0_0_0/0.25)]"
 				>
 					404
 				</p>

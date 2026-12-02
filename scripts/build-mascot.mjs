@@ -19,6 +19,12 @@ const stroke = (w = 7) =>
 const line = stroke();
 
 const props = {
+	helmet: `
+		<g transform="rotate(-5 350 184)">
+			<path d="M232 184 C228 100 290 62 350 62 C410 62 472 100 468 184 Z" fill="#ffc72c" ${line}/>
+			<path d="M336 66 C330 104 330 146 334 184 M364 66 C370 104 370 146 366 184" fill="none" ${stroke(5)}/>
+			<rect x="206" y="172" width="288" height="24" rx="12" fill="#f2a900" ${line}/>
+		</g>`,
 	sign: `
 		<g transform="rotate(-4 380 545)">
 			<rect x="110" y="470" width="540" height="150" rx="14" fill="#fffdf6" ${line}/>

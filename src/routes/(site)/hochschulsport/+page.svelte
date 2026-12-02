@@ -1,5 +1,7 @@
 <script lang="ts">
 	import BrandIcon from '#lib/components/site/BrandIcon.svelte';
+	import Krokki from '#lib/components/site/Krokki.svelte';
+	import { pickPose } from '#lib/content/krokki.ts';
 	import { groupByWeekday } from '#lib/content/weekdays.ts';
 	import { site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -117,7 +119,11 @@
 		</dl>
 	</div>
 
-	<div class="mt-16 border-t-2 border-ink pt-10 text-center">
+	<div class="relative mt-16 border-t-2 border-ink pt-10 text-center">
+		<Krokki
+			pose={pickPose('sport', 'ball')}
+			class="mx-auto mb-4 w-24 -rotate-3 lg:absolute lg:top-6 lg:right-0 lg:m-0 lg:w-36"
+		/>
 		<h2 class="text-4xl font-extrabold tracking-tight uppercase [font-stretch:75%] sm:text-5xl">
 			So machst du mit
 		</h2>
