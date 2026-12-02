@@ -43,9 +43,7 @@
 
 		<p class="mt-6 max-w-md text-lg text-grey">{message}</p>
 		{#if notFound}
-			<p class="mt-2 font-hand text-2xl text-ink">
-				Diese Seite haben wir leider nicht auf der Hand.
-			</p>
+			<p class="mt-2 font-hand text-2xl text-ink">Ooops, du bist irgendwo falsch abgebogen.</p>
 		{/if}
 
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
