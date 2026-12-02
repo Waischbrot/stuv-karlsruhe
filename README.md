@@ -7,11 +7,12 @@ Website der Studierendenvertretung der DHBW Karlsruhe: eine schnelle, mobile-fir
 ## Was die Seite kann
 
 - **Startseite:** Hero, Countdown zum nächsten Event (mit Ticket-Link), News-Pinnwand, Instagram-Feed
-- **News:** Posts und Events als Instagram-artige Karten, Detailseite mit Text und Fotogalerie
+- **News:** Posts und Events als Instagram-artige Karten im Feed, Beitragsseite als Artikel mit Bildern im Text, Kalender-Datei für Events
 - **Infoseiten:** Über uns, AdA-Schein, Studi-Guide (im Studio editierbar)
 - **Merch** mit Farbvarianten und Bestellung per WhatsApp/Instagram, **Hochschulsport** mit Wochenplan, **Kummerkasten** (anonym), `/links` für die Insta-Bio
 - **Studio** (`/login`, nirgends verlinkt): Editor mit Live-Vorschau, Merch, Sport, Team-Einladungen, Kummerkasten-Postfach
 - Impressum, Datenschutz, Weiterleitungen der alten WordPress-URLs
+- Google-tauglich: Meta-Tags, schema.org, Sitemap, Link-Vorschauen für WhatsApp und Discord. Keine Cookies für Besucher*innen, daher kein Cookie-Banner
 
 ## Schnellstart
 

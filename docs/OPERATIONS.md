@@ -35,6 +35,8 @@ Update: `docker compose pull app && docker compose --profile app up -d`. Migrati
 
 Volumes: `pgdata` (Datenbank), `uploads` (Bilder), `caddy` (Zertifikate).
 
+Im Image gesetzt: `BODY_SIZE_LIMIT=16M` (Foto-Uploads bis 15 MB). In `compose.yaml`: `ADDRESS_HEADER=X-Forwarded-For` und `XFF_DEPTH=1`, weil die App immer hinter einem Proxy läuft. Läuft ein anderer Proxy als Caddy davor, muss er `X-Forwarded-For` setzen und eingehende Werte überschreiben.
+
 ## Backup
 
 ```bash
@@ -52,4 +54,5 @@ docker run --rm -v stuv_uploads:/u -v "$PWD":/b alpine tar czf /b/uploads-$(date
 - [ ] Erste Admin-Person einladen, danach `BOOTSTRAP_ADMIN_EMAIL` leeren
 - [ ] Optional: `INSTAGRAM_TOKEN` setzen (Profikonto, Meta-App mit Instagram-Login, Berechtigung `instagram_business_basic`)
 - [ ] Backup-Cronjob einrichten
+- [ ] Google Search Console: Domain bestätigen, `https://stuv-karlsruhe.de/sitemap.xml` einreichen. Danach Link-Vorschau testen, z. B. Link in WhatsApp an sich selbst schicken
 - [ ] pretix-Footer: Impressum/Datenschutz-Links zeigen danach automatisch auf die neuen Seiten (alte URLs werden umgeleitet)

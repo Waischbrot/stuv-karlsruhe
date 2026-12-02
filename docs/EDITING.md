@@ -6,17 +6,33 @@ Eingeloggt erscheint unten auf jeder Seite eine Leiste: **Studio**, **Bearbeiten
 
 ## Post oder Event anlegen
 
+Der Editor ist in der Reihenfolge aufgebaut, in der du arbeitest:
+
 1. **Neu** → Art wählen: Post, Event oder Infoseite
-2. Titel und Kurzbeschreibung eintragen
-3. **Karte** gestalten: Vorlage (Big Type, Zitat, Liste, Foto) und Farbe wählen. Rechts siehst du live, wie sie im Feed aussieht
-4. Optional längeren **Text** schreiben (Markdown) und **Fotos** für die Galerie hochladen
-5. Bei Events: Beginn, Ort, optional **Ticketverkauf** mit Link zum pretix-Shop. Das nächste Event erscheint mit Countdown auf der Startseite, alle Events laufen außerdem in den News
-6. Oben **Vorschau** anklicken: So sieht der Beitrag auf seiner Seite aus
+2. **Titel** und **Kurzbeschreibung**. Die Kurzbeschreibung steht unter dem Titel und erscheint bei Google und in WhatsApp-, Discord- oder Instagram-Vorschauen, wenn jemand den Link teilt
+3. Bei Events: Beginn, Ende, Ort, optional **Ticketverkauf** mit Link zum pretix-Shop
+4. **Text und Bilder** schreiben (siehe unten)
+5. **Vorschaubild im Feed** gestalten (siehe unten). Rechts siehst du, wie der Beitrag in den News aussieht
+6. Oben **Vorschau** anklicken: So sieht die fertige Beitragsseite aus
 7. **Veröffentlichen** oder **Als Entwurf speichern**
 
 Entwürfe sieht nur, wer eingeloggt ist. Ist ein Beitrag online, heißen die Buttons **Speichern** und **Offline nehmen**. **Oben anpinnen** hält einen Post vorne im Feed.
 
-## Markdown-Kurzreferenz
+Die Beitragsseite zeigt oben zentriert den Titel, darunter Datum oder Event-Infos (mit Countdown, Ticket-Button und „In den Kalender“), dann deinen Text. Das Vorschaubild ist dort nicht zu sehen, es ist nur für Feed und Startseite.
+
+## Text und Bilder
+
+Die Leiste über dem Textfeld hilft beim Formatieren: **H** (Zwischenüberschrift), **B** (fett), **I** (kursiv), **Link**, **Liste**, **Bilder**.
+
+**Bilder** lädt Fotos hoch und setzt sie an die Stelle, an der der Cursor steht:
+
+- **Ein Foto** wird groß über die Textbreite gezeigt. Der Text in Anführungszeichen ist die Bildunterschrift: `![Beschreibung](/media/… "Bildunterschrift")`. Ohne Anführungszeichen keine Unterschrift
+- **Mehrere Fotos auf einmal** werden eine Bilderreihe nebeneinander. Stehen Bilder direkt untereinander ohne Leerzeile, bilden sie eine Reihe; eine Leerzeile dazwischen trennt sie
+- Ein Klick auf ein Bild öffnet es auf der Seite groß, mit Pfeilen zum Blättern
+
+„Beschreibung“ ist der Text für Screenreader und Google. Schreib kurz, was zu sehen ist.
+
+Markdown-Kurzreferenz:
 
 ```
 ## Zwischenüberschrift
@@ -24,7 +40,18 @@ Entwürfe sieht nur, wer eingeloggt ist. Ist ein Beitrag online, heißen die But
 - Listenpunkt
 ```
 
-Bilder über **Bild einfügen** hochladen. Fotos werden automatisch verkleinert und Standortdaten entfernt.
+Fotos werden automatisch verkleinert, Standortdaten entfernt.
+
+## Vorschaubild im Feed
+
+Wähle eine **Vorlage**. Jede wird mit deinem Text als Vorschau gezeigt:
+
+- **Schlagzeile:** großer Text auf Farbe
+- **Foto:** dein Foto, wahlweise mit Text darauf. Tipp im Foto auf den wichtigsten Bereich (z. B. Gesichter), er bleibt im Ausschnitt sichtbar
+- **Zitat:** Zitat mit Namen
+- **Liste:** Überschrift und bis zu sechs Punkte
+
+Bleibt „Text auf der Karte“ leer, steht der Titel drauf. Lange Texte werden automatisch kleiner, nichts läuft über den Rand. Bei Events klebt das Datum oben rechts.
 
 ## Infoseiten
 
