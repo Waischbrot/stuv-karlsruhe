@@ -1,4 +1,3 @@
-import { sql } from 'drizzle-orm';
 import {
 	boolean,
 	index,
@@ -42,11 +41,6 @@ export const entry = pgTable(
 		body: text('body').notNull().default(''),
 		card: jsonb('card').$type<Card>().notNull(),
 		coverId: uuid('cover_id').references(() => media.id, { onDelete: 'set null' }),
-		/** Extra images shown as gallery on the detail page (media ids). */
-		gallery: uuid('gallery')
-			.array()
-			.notNull()
-			.default(sql`'{}'::uuid[]`),
 		startsAt: timestamp('starts_at', { withTimezone: true }),
 		endsAt: timestamp('ends_at', { withTimezone: true }),
 		location: text('location').notNull().default(''),

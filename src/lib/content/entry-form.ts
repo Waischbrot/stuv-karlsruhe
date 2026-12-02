@@ -11,7 +11,6 @@ export type EntryFormValues = {
 	body: string;
 	card: Card;
 	coverId: string | null;
-	gallery: string[];
 	startsAt: string;
 	endsAt: string;
 	location: string;
@@ -29,7 +28,6 @@ export function emptyForm(kind: EntryKind): EntryFormValues {
 		body: '',
 		card: cardSchema.parse({ tone: kind === 'event' ? 'red' : 'paper' }),
 		coverId: null,
-		gallery: [],
 		startsAt: '',
 		endsAt: '',
 		location: '',
@@ -57,9 +55,8 @@ export function toForm(e: EntryLike): EntryFormValues {
 		slug: e.slug,
 		excerpt: e.excerpt,
 		body: e.body,
-		card: e.card,
+		card: cardSchema.parse(e.card),
 		coverId: e.coverId,
-		gallery: e.gallery,
 		startsAt: e.startsAt ? toBerlinLocal(e.startsAt) : '',
 		endsAt: e.endsAt ? toBerlinLocal(e.endsAt) : '',
 		location: e.location,

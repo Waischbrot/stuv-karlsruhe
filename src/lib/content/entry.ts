@@ -46,7 +46,6 @@ export const entryInputSchema = z
 		body: z.string().max(50_000).default(''),
 		card: cardSchema,
 		coverId: z.uuid().nullable().default(null),
-		gallery: z.array(z.uuid()).max(40).default([]),
 		startsAt: optionalDate,
 		endsAt: optionalDate,
 		location: z.string().trim().max(120).default(''),

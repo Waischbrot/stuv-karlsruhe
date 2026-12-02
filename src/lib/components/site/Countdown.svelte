@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	let { to }: { to: Date } = $props();
+	let { to, centered = false }: { to: Date; centered?: boolean } = $props();
 
 	let now = $state(Date.now());
 	onMount(() => {
@@ -21,7 +21,7 @@
 </script>
 
 <div
-	class="flex items-start justify-center gap-3 sm:gap-5 md:justify-start"
+	class="flex items-start justify-center gap-3 sm:gap-5 {centered ? '' : 'md:justify-start'}"
 	role="timer"
 	aria-label="Countdown"
 >

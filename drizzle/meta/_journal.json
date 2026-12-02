@@ -29,6 +29,13 @@
       "when": 1796152246800,
       "tag": "0003_product_variants",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796213915097,
+      "tag": "0004_drop_gallery",
+      "breakpoints": true
     }
   ]
 }

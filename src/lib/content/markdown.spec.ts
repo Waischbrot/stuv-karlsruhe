@@ -26,4 +26,14 @@ describe('renderMarkdown images', () => {
 		expect(renderMarkdown('![a](/img/x.webp)')).toContain('<img src="/img/x.webp"');
 		expect(renderMarkdown('![a](http://evil.test/x.png)')).not.toContain('<img');
 	});
+	it('turns a lone image into a figure with caption', () => {
+		const html = renderMarkdown('![Alt](/media/abc "Unterschrift")');
+		expect(html).toContain('<figure><img src="/media/abc" alt="Alt"');
+		expect(html).toContain('<figcaption>Unterschrift</figcaption>');
+	});
+	it('puts images without blank line between them in a row', () => {
+		const html = renderMarkdown('![a](/media/a)\n![b](/media/b)');
+		expect(html).toContain('grid-cols-2');
+		expect(html.match(/<img/g)).toHaveLength(2);
+	});
 });

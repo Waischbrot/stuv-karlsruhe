@@ -101,7 +101,6 @@ function toRow(input: EntryInput, current?: Entry) {
 		body: input.body,
 		card: input.card,
 		coverId: input.coverId,
-		gallery: input.gallery,
 		startsAt: isEvent ? input.startsAt : null,
 		endsAt: isEvent ? input.endsAt : null,
 		location: isEvent ? input.location : '',
