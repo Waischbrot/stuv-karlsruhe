@@ -13,7 +13,8 @@ RUN DATABASE_URL=postgres://build ORIGIN=http://build BETTER_AUTH_SECRET=build p
 
 FROM node:24-alpine AS runtime
 WORKDIR /app
-ENV NODE_ENV=production PORT=3000 TZ=Europe/Berlin UPLOAD_DIR=/data/uploads
+# BODY_SIZE_LIMIT: photo uploads up to 15 MB (adapter-node default is 512 kB)
+ENV NODE_ENV=production PORT=3000 TZ=Europe/Berlin UPLOAD_DIR=/data/uploads BODY_SIZE_LIMIT=16M
 COPY --from=build --chown=node:node /app/build ./build
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/package.json ./
