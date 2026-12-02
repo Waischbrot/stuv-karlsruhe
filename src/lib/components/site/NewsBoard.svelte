@@ -10,7 +10,7 @@
 <ul class="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-4 md:gap-x-8">
 	{#each entries as e, i (e.id)}
 		<li class="min-w-0 {i === 0 ? 'col-span-2 md:row-span-2' : ''}">
-			<FeedItem entry={e} large={i === 0} cardClass={tilt[i % tilt.length]} />
+			<FeedItem entry={e} large={i === 0} eager={i < 2} cardClass={tilt[i % tilt.length]} />
 		</li>
 	{/each}
 </ul>

@@ -20,6 +20,7 @@
 			title={event.title}
 			coverId={event.coverId}
 			startsAt={event.startsAt}
+			eager
 			class="shadow-2xl"
 		/>
 	</a>

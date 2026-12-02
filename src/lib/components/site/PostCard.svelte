@@ -14,9 +14,18 @@
 		title: string;
 		coverId?: string | null;
 		startsAt?: Date | null;
+		/** Above the fold: load the photo right away. */
+		eager?: boolean;
 		class?: string;
 	};
-	let { card, title, coverId = null, startsAt = null, class: className = '' }: Props = $props();
+	let {
+		card,
+		title,
+		coverId = null,
+		startsAt = null,
+		eager = false,
+		class: className = ''
+	}: Props = $props();
 
 	let c = $derived(withCardDefaults(card));
 	let headline = $derived(cardHeadline(c, title));
@@ -48,7 +57,8 @@
 			alt=""
 			class="absolute inset-0 -z-10 size-full object-cover"
 			style:object-position="{c.focus.x}% {c.focus.y}%"
-			loading="lazy"
+			loading={eager ? 'eager' : 'lazy'}
+			fetchpriority={eager ? 'high' : undefined}
 		/>
 		{#if showText}
 			<div

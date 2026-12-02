@@ -28,6 +28,7 @@
 					title={lead.title}
 					coverId={lead.coverId}
 					startsAt={lead.kind === 'event' ? lead.startsAt : null}
+					eager
 					class="shadow-xl transition group-hover:shadow-2xl"
 				/>
 			</div>

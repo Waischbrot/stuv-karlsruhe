@@ -12,10 +12,17 @@
 		/** null renders a non-clickable preview (editor). */
 		href?: string | null;
 		large?: boolean;
+		eager?: boolean;
 		/** Extra classes on the card wrapper, e.g. a tilt. */
 		cardClass?: string;
 	};
-	let { entry: e, href = `/posts/${e.slug}`, large = false, cardClass = '' }: Props = $props();
+	let {
+		entry: e,
+		href = `/posts/${e.slug}`,
+		large = false,
+		eager = false,
+		cardClass = ''
+	}: Props = $props();
 
 	let isEvent = $derived(e.kind === 'event' && e.startsAt);
 	let showTitle = $derived(!cardShowsTitle(withCardDefaults(e.card), e.title));
@@ -40,6 +47,7 @@
 			title={e.title}
 			coverId={e.coverId}
 			startsAt={isEvent ? e.startsAt : null}
+			{eager}
 			class="shadow-md transition duration-300 group-hover:shadow-2xl"
 		/>
 	</div>
