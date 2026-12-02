@@ -9,7 +9,7 @@
 		<Logo light class="h-14" />
 		<address class="text-sm leading-relaxed text-paper/80 not-italic">
 			{#each site.address as line (line)}{line}<br />{/each}
-			<a class="mt-2 inline-block underline-offset-4 hover:underline" href="mailto:{site.email}">
+			<a class="mt-2 inline-block hover:text-red" href="mailto:{site.email}">
 				{site.email}
 			</a>
 		</address>
