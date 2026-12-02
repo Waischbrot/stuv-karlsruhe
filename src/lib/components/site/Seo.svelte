@@ -63,7 +63,9 @@
 				location: {
 					'@type': 'Place',
 					name: event.location || 'DHBW Karlsruhe',
-					address: event.location || site.address.join(', ')
+					address: event.location
+						? `${event.location}, Karlsruhe`
+						: site.address.slice(1).join(', ')
 				},
 				organizer: { '@type': 'Organization', name: site.longName, url: origin },
 				...(event.ticketUrl && {

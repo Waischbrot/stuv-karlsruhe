@@ -42,6 +42,25 @@ export async function readImage(id: string): Promise<Buffer | undefined> {
 	return readFile(fileFor(id)).catch(() => undefined);
 }
 
+/**
+ * 1200×630 JPEG for link previews (WhatsApp, Discord, Google). Built once per image
+ * and kept next to the original, so crawlers cannot make the server re-encode endlessly.
+ */
+export async function readPreviewImage(id: string): Promise<Buffer | undefined> {
+	if (!UUID.test(id)) return undefined;
+	const cached = path.join(UPLOAD_DIR, `${id}.og.jpg`);
+	const hit = await readFile(cached).catch(() => undefined);
+	if (hit) return hit;
+	const source = await readImage(id);
+	if (!source) return undefined;
+	const jpg = await sharp(source)
+		.resize(1200, 630, { fit: 'cover', position: 'attention' })
+		.jpeg({ quality: 82, mozjpeg: true })
+		.toBuffer();
+	await writeFile(cached, jpg);
+	return jpg;
+}
+
 export function listMedia() {
 	return db.select().from(media).orderBy(media.createdAt);
 }
@@ -49,4 +68,5 @@ export function listMedia() {
 export async function deleteImage(id: string) {
 	await db.delete(media).where(eq(media.id, id));
 	await rm(fileFor(id), { force: true });
+	await rm(path.join(UPLOAD_DIR, `${id}.og.jpg`), { force: true });
 }
