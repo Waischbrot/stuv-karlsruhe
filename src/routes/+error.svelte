@@ -50,21 +50,21 @@
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
 			<a
 				href="/"
-				class="bg-red px-6 py-3 text-sm font-bold tracking-wide text-white uppercase [font-stretch:75%] transition-colors hover:bg-ink"
+				class="inline-flex w-48 justify-center border-2 border-red bg-red py-3 text-sm font-bold tracking-wide text-white uppercase [font-stretch:75%] transition-colors hover:border-ink hover:bg-ink"
 			>
 				Startseite
 			</a>
 			{#if notFound}
 				<a
 					href="/posts"
-					class="border-2 border-ink px-6 py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
+					class="inline-flex w-48 justify-center border-2 border-ink py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
 				>
 					News
 				</a>
 			{:else}
 				<a
 					href={page.url.pathname}
-					class="border-2 border-ink px-6 py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
+					class="inline-flex w-48 justify-center border-2 border-ink py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
 					data-sveltekit-reload
 				>
 					Nochmal versuchen
