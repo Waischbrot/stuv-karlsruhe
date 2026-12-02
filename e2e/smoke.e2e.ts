@@ -27,3 +27,11 @@ test('security headers are set', async ({ request }) => {
 	expect(res.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
 	expect(res.headers()['x-content-type-options']).toBe('nosniff');
 });
+
+test('search engines get robots.txt, sitemap and meta tags', async ({ page, request }) => {
+	expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /studio');
+	expect(await (await request.get('/sitemap.xml')).text()).toContain('/posts</loc>');
+	await page.goto('/');
+	await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.jpg$/);
+	await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
+});
