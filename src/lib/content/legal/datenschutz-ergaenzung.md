@@ -12,11 +12,11 @@ Die Website wird auf einem Server von **[HOSTER EINTRAGEN]** betrieben. Beim Auf
 
 ### Cookies
 
-Für Besucher*innen setzen wir keine Cookies. Nur wer sich als Redakteur*in anmeldet, erhält ein technisch notwendiges Sitzungs-Cookie (§ 25 Abs. 2 Nr. 2 TDDDG). Es wird beim Abmelden bzw. spätestens nach 14 Tagen ungültig.
+Für Besucher*innen setzen wir keine Cookies und speichern nichts im Browser. Es gibt kein Tracking, keine Reichweitenmessung und keine Werbung, deshalb auch kein Cookie-Banner. Nur wer sich als Redakteur*in anmeldet, erhält ein technisch notwendiges Sitzungs-Cookie (§ 25 Abs. 2 Nr. 2 TDDDG). Es wird beim Abmelden bzw. spätestens nach 14 Tagen ungültig.
 
 ### Kummerkasten
 
-Über den Kummerkasten kannst du uns anonym schreiben. Wir speichern nur Betreff, Nachricht und – falls du sie freiwillig angibst – eine Kontaktmöglichkeit. Deine IP-Adresse wird nicht gespeichert, sondern nur kurzzeitig im Arbeitsspeicher zur Missbrauchsabwehr verwendet (max. 1 Stunde). Nachrichten sind nur für Administrator*innen der StuV Karlsruhe einsehbar und werden spätestens nach 180 Tagen automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO i. V. m. § 65 LHG (Wahrnehmung der Interessen der Studierenden).
+Über den Kummerkasten kannst du uns anonym schreiben. Wir speichern nur Betreff, Nachricht und eine Kontaktmöglichkeit, falls du sie freiwillig angibst. Deine IP-Adresse wird nicht gespeichert, sondern nur kurzzeitig im Arbeitsspeicher zur Missbrauchsabwehr verwendet (max. 1 Stunde). Nachrichten sind nur für Administrator*innen der StuV Karlsruhe einsehbar und werden spätestens nach 180 Tagen automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO i. V. m. § 65 LHG (Wahrnehmung der Interessen der Studierenden).
 
 ### Redaktionszugang
 
@@ -28,4 +28,8 @@ Auf der Startseite zeigen wir unsere neuesten Instagram-Beiträge. Unser Server 
 
 ### Ticketshop und externe Links
 
-Tickets verkaufen wir über unseren pretix-Shop unter tickets.stuv-karlsruhe.de; dort gilt die jeweilige Datenschutzerklärung des Shops. Links zu Instagram, WhatsApp, Moodle oder Google Forms sind einfache Links – Daten werden an diese Dienste erst übertragen, wenn du sie anklickst.
+Tickets verkaufen wir über unseren pretix-Shop unter tickets.stuv-karlsruhe.de; dort gilt die jeweilige Datenschutzerklärung des Shops. Links zu Instagram, WhatsApp, Moodle oder Google Forms sind einfache Links. Daten werden an diese Dienste erst übertragen, wenn du sie anklickst.
+
+### Kalender-Dateien
+
+Bei Events kannst du eine Kalender-Datei (.ics) herunterladen. Sie wird von unserem Server erzeugt und enthält nur die öffentlichen Angaben zum Event.
