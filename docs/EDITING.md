@@ -9,11 +9,12 @@ Eingeloggt erscheint unten auf jeder Seite eine Leiste: **Studio**, **Bearbeiten
 1. **Neu** → Art wählen: Post, Event oder Infoseite
 2. Titel und Kurzbeschreibung eintragen
 3. **Karte** gestalten: Vorlage (Big Type, Zitat, Liste, Foto) und Farbe wählen. Rechts siehst du live, wie sie im Feed aussieht
-4. Optional längeren **Text** schreiben (Markdown, Vorschau-Tab zum Prüfen)
-5. Bei Events: Beginn, Ort, Ticket-Link. Das nächste Event erscheint automatisch mit Countdown auf der Startseite
-6. **Veröffentlicht** einschalten → **Speichern**
+4. Optional längeren **Text** schreiben (Markdown) und **Fotos** für die Galerie hochladen
+5. Bei Events: Beginn, Ort, optional **Ticketverkauf** mit Link zum pretix-Shop. Das nächste Event erscheint mit Countdown auf der Startseite, alle Events laufen außerdem in den News
+6. Oben **Vorschau** anklicken: So sieht der Beitrag auf seiner Seite aus
+7. **Veröffentlichen** oder **Als Entwurf speichern**
 
-Entwürfe sind nur für Eingeloggte sichtbar. **Oben anpinnen** hält einen Post vorne im Feed.
+Entwürfe sieht nur, wer eingeloggt ist. Ist ein Beitrag online, heißen die Buttons **Speichern** und **Offline nehmen**. **Oben anpinnen** hält einen Post vorne im Feed.
 
 ## Markdown-Kurzreferenz
 
@@ -25,14 +26,16 @@ Entwürfe sind nur für Eingeloggte sichtbar. **Oben anpinnen** hält einen Post
 
 Bilder über **Bild einfügen** hochladen. Fotos werden automatisch verkleinert und Standortdaten entfernt.
 
+## Infoseiten
+
+Über uns, AdA-Schein und Studi-Guide sind Infoseiten: im Studio unter **Infoseiten** bearbeiten. Beim Studi-Guide ist jede `##`-Überschrift ein eigener Abschnitt.
+
+## Merch und Sport
+
+- **Merch:** Studio → Merch. Pro Produkt Name, Preis, Beschreibung, Größen (z. B. `XS, S, M, L, XL`), Schnitte (z. B. `Unisex, Women’s Fit`) und pro Farbe ein Foto. „Auf der Seite zeigen“ aus = ausgeblendet
+- **Sport:** Studio → Sport. Trainings mit Wochentag, Uhrzeit und Halle pflegen, die Seite zeigt daraus den Wochenplan
+
 ## Admins
 
 - **Team:** Einladungslink erstellen (7 Tage gültig) und der Person direkt schicken. Accounts entfernen
 - **Postfach:** Kummerkasten-Nachrichten. Vertraulich behandeln. Nach 180 Tagen werden sie automatisch gelöscht
-
-## Galerie, Merch, Sport
-
-- **Galerie:** Im Editor unter „Galerie“ mehrere Fotos hochladen. Sie erscheinen unter dem Beitrag, ideal für Event-Rückblicke
-- **Ticketverkauf:** Bei Events optional. Schalter „Ticketverkauf“ an, Link zum pretix-Shop eintragen
-- **Merch:** Studio → Merch. Produkte anlegen, Preis, Farben, Foto. Aus = nicht mehr auf der Seite
-- **Sport:** Studio → Sport. Trainings mit Wochentag, Uhrzeit und Halle pflegen. Die Seite zeigt daraus den Wochenplan

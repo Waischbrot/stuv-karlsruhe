@@ -1,17 +1,37 @@
 # Betrieb
 
-## Deployment (Docker Compose)
+## CI/CD
 
-Image: `ghcr.io/waischbrot/stuv-karlsruhe:latest` (CI baut bei jedem Push auf `main`).
+`.github/workflows/ci.yml`:
+
+- **Jeder Push und Pull Request:** Lint, Typecheck, Unit-Tests, Playwright-Smoke-Tests gegen eine echte Postgres
+- **Push auf `main`, wenn alles grün:** Docker-Image bauen und nach `ghcr.io/waischbrot/stuv-karlsruhe` pushen (Tags `latest` und `sha-<kurz>`). Danach werden alte Versionen gelöscht, die 10 neuesten bleiben. Keine Attestations, also keine verwaisten Image-Teile
+
+Das Repo ist privat, damit auch das Image. Auf dem Server einmal anmelden (Personal Access Token mit `read:packages`) oder das Package in GitHub auf public stellen:
 
 ```bash
-cp .env.example .env    # ORIGIN=https://stuv-karlsruhe.de, BETTER_AUTH_SECRET, POSTGRES_PASSWORD, BOOTSTRAP_ADMIN_EMAIL
+docker login ghcr.io -u Waischbrot
+```
+
+## Deployment (Docker Compose)
+
+```bash
+cp .env.example .env    # Werte siehe Tabelle
 docker compose --profile app up -d                  # App + DB, App auf 127.0.0.1:3000
 docker compose --profile app --profile proxy up -d  # zusätzlich Caddy mit automatischem HTTPS
 docker compose logs app | grep bootstrap            # erster Admin-Einladungslink
 ```
 
 Update: `docker compose pull app && docker compose --profile app up -d`. Migrationen laufen beim Start automatisch.
+
+| Variable                | Pflicht | Zweck                                              |
+| ----------------------- | ------- | -------------------------------------------------- |
+| `ORIGIN`                | ja      | Öffentliche URL, z. B. `https://stuv-karlsruhe.de` |
+| `BETTER_AUTH_SECRET`    | ja      | Session-Secret, `openssl rand -base64 32`          |
+| `POSTGRES_PASSWORD`     | ja      | DB-Passwort (Compose baut daraus `DATABASE_URL`)   |
+| `DOMAIN`                | Proxy   | Domain für Caddy/HTTPS                             |
+| `BOOTSTRAP_ADMIN_EMAIL` | einmal  | Loggt beim ersten Start einen Admin-Einladungslink |
+| `INSTAGRAM_TOKEN`       | nein    | Instagram-Feed auf der Startseite                  |
 
 Volumes: `pgdata` (Datenbank), `uploads` (Bilder), `caddy` (Zertifikate).
 
@@ -26,10 +46,10 @@ docker run --rm -v stuv_uploads:/u -v "$PWD":/b alpine tar czf /b/uploads-$(date
 
 - [ ] Steuer-IDs im Impressum aus legal.dhbw-asta.de/impressum übernehmen (`src/lib/content/legal/impressum.md`, Platzhalter `[REDACTED-SEE-SOURCE]`)
 - [ ] Hoster in `src/lib/content/legal/datenschutz-ergaenzung.md` eintragen, Ergänzung vom AStA/DSB freigeben lassen
-- [ ] Inhalte der Infoseiten prüfen (Sporttermine, AdA-Preise, Merch-Preise, WhatsApp-Zugang)
-- [ ] DNS auf neuen Server, `ORIGIN` mit `https://` setzen
-- [ ] pretix-Footer: Impressum/Datenschutz-Links zeigen dann automatisch auf die neuen Seiten
-- [ ] Erste Admin-Person einladen, danach `BOOTSTRAP_ADMIN_EMAIL` leeren
 - [ ] Echte WhatsApp-Links (Sportgruppe, Merch-Bestellungen) in `src/lib/site.ts` eintragen (aktuell Platzhalter)
-- [ ] Optional: `INSTAGRAM_TOKEN` setzen (Instagram-Profikonto, Instagram API mit Instagram-Login, Long-lived Token)
+- [ ] Inhalte prüfen: Sportzeiten (Studio → Sport), Merch-Preise, AdA-Preise, Studi-Guide, Über uns
+- [ ] DNS auf den neuen Server, `ORIGIN` mit `https://` setzen
+- [ ] Erste Admin-Person einladen, danach `BOOTSTRAP_ADMIN_EMAIL` leeren
+- [ ] Optional: `INSTAGRAM_TOKEN` setzen (Profikonto, Meta-App mit Instagram-Login, Berechtigung `instagram_business_basic`)
 - [ ] Backup-Cronjob einrichten
+- [ ] pretix-Footer: Impressum/Datenschutz-Links zeigen danach automatisch auf die neuen Seiten (alte URLs werden umgeleitet)

@@ -12,6 +12,7 @@ Lies zuerst `docs/ARCHITECTURE.md`. Arbeite nur an den Dateien deines Pakets.
 - UI: Tailwind + shadcn-svelte (`#lib/components/ui`, nur per `pnpm dlx shadcn-svelte add`). Farben nur über Tokens aus `routes/layout.css`
 - Design: StuV-Logo, Bricolage Grotesque (Headlines condensed, uppercase), Instrument Serif für Zitate, Gochi Hand für Notizen. Wenig Boxen, Inhalte direkt auf der Fläche. Mobile first
 - Texte: Deutsch, du-Form, sachlich. Keine Gedankenstriche, keine Emojis, keine Slogans
+- Maskottchen nur über `<Krokki pose={pickPose(...)} />`, höchstens eins pro Seite, am Handy nie über Text
 - Schema geändert → `pnpm db:generate --name <was>` und Migration committen
 
 ## Vor dem Abgeben

@@ -2,53 +2,56 @@
 
 ## Grundsätze
 
-- **Eine App, ein Container, eine DB.** Kein CMS, kein externer Dienst zur Laufzeit.
-- **Server ist die Wahrheit.** Jede Eingabe wird serverseitig mit zod validiert (`src/lib/content/entry.ts`).
-- **Inhalte ≠ Code.** Redaktion pflegt Posts, Events, Infoseiten in der DB. Rechtstexte und Site-Fakten liegen im Code (Review-Pflicht).
+- **Eine App, ein Container, eine DB.** Kein CMS. Einziger optionaler externer Dienst zur Laufzeit: Instagram-API (serverseitig)
+- **Server ist die Wahrheit.** Jede Eingabe wird serverseitig mit zod validiert
+- **Inhalte ≠ Code.** Redaktion pflegt Posts, Events, Infoseiten, Merch und Sport in der DB. Rechtstexte und Site-Fakten (`src/lib/site.ts`) liegen im Code und laufen über Review
 
 ## Ordnerstruktur
 
 ```
 src/
   env.ts                    Alle Env-Variablen (typisiert, validiert beim Start)
-  hooks.server.ts           Start: Migration, Seed, Bootstrap-Invite. Pro Request: Redirects, Header, Session
+  hooks.server.ts           Start: Migration, Seeds, Bootstrap-Invite. Pro Request: Redirects, Header, Session
+  error.html                Statische Fehlerseite, falls das Rendern selbst scheitert
   lib/
-    site.ts                 Statische Fakten: Adresse, Sitzung, Navigation, /links
-    content/                Geteilt Client+Server: Schemas, Karten, Zeit, Markdown, Slugs, Rechtstexte
-    components/site/        Öffentliche UI (PostCard, Hero, Countdown, …)
+    site.ts                 Fakten: Adresse, Sitzung, Social-Links, Navigation, /links
+    content/                Geteilt Client+Server: Schemas, Karten, Produkt, Zeit, Markdown, Slugs, Rechtstexte
+    components/site/        Öffentliche UI (PostCard, Hero, NewsBoard, EntryArticle, Gallery, Krokki, …)
     components/studio/      Editor
     components/ui/          shadcn-svelte (per CLI gepflegt, nicht von Hand ändern)
     server/
       db/                   Drizzle-Schema + Client (auth.schema.ts ist generiert)
-      services/             Gesamte DB-Logik: entries, media, feedback, invites
-      seed/                 Startinhalte der Infoseiten (nur wenn noch keine existieren)
-      auth.ts guard.ts …    Auth-Config, Zugriffsschutz, Hilfen
+      services/             Gesamte DB-Logik: entries, media, feedback, invites, products, sport, instagram
+      seed/                 Start-Infoseiten (nur wenn noch keine Infoseite existiert)
+      auth.ts guard.ts …    Auth-Config, Zugriffsschutz, Formular-, QR- und Redirect-Hilfen
   routes/
-    (site)/                 Öffentliche Seiten. [slug] = Infoseiten (/merch, /ada, …)
-    studio/                 Redaktion (Login nötig). team/ und postfach/ nur für Admins
+    (site)/                 Öffentlich: Start, posts/, merch/, hochschulsport/, kummerkasten/, links/,
+                            impressum/, datenschutz/, [slug] = Infoseiten (/ueber-uns, /ada, /studi-guide)
+    studio/                 Redaktion (Login nötig): Inhalte, merch/, sport/; team/ und postfach/ nur für Admins
     login/ einladung/ logout/
-    media/[id]              Ausgabe hochgeladener Bilder
+    media/[id]  ig/[id]     Ausgabe hochgeladener bzw. Instagram-Bilder
     healthz                 Health-Check (prüft DB)
 drizzle/                    SQL-Migrationen (generiert, committen!)
 e2e/                        Playwright-Smoke-Tests
+scripts/  assets/mascot/    Krokodil-Pipeline (siehe MASCOT.md)
 ```
 
 SvelteKit-Routing: `+page.svelte` = Seite, `+page.server.ts` = Daten laden (`load`) und Formulare (`actions`), `+layout.svelte` = Rahmen um Unterseiten, `(gruppe)` taucht nicht in der URL auf, `[param]` = dynamisch.
 
 ## Datenmodell
 
-| Tabelle                                      | Inhalt                                                                                            |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `entry`                                      | Posts, Events, Infoseiten (`kind`). Event-Felder nur bei `event`. `published_at = null` → Entwurf |
-| `media`                                      | Bild-Metadaten. Datei liegt als `<UPLOAD_DIR>/<id>.webp`                                          |
-| `feedback`                                   | Kummerkasten. Auto-Löschung nach 180 Tagen                                                        |
-| `invite`                                     | Einladungen. Nur SHA-256-Hash des Tokens, 7 Tage gültig, einmalig                                 |
-| `product`                                    | Merch-Produkte (/merch). Bild als Pfad `/media/<id>` oder `/img/...`                              |
-| `sport_session`                              | Wochenplan Hochschulsport (Wochentag 1 bis 7, Uhrzeit als Text)                                   |
-| `app_setting`                                | Laufzeitwerte, z. B. erneuerter Instagram-Token                                                   |
-| `user`, `session`, `account`, `verification` | Better Auth (generiert)                                                                           |
+| Tabelle                                      | Inhalt                                                                                                                   |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `entry`                                      | Posts, Events, Infoseiten (`kind`). Event-Felder nur bei `event`, `gallery` = Media-IDs. `published_at = null` → Entwurf |
+| `media`                                      | Bild-Metadaten. Datei liegt als `<UPLOAD_DIR>/<id>.webp`                                                                 |
+| `feedback`                                   | Kummerkasten. Auto-Löschung nach 180 Tagen                                                                               |
+| `invite`                                     | Einladungen. Nur SHA-256-Hash des Tokens, 7 Tage gültig, einmalig                                                        |
+| `product`                                    | Merch: Preis, `variants` (Farbe + Foto), Größen, Schnitte, aktiv/Reihenfolge                                             |
+| `sport_session`                              | Wochenplan Hochschulsport (Wochentag 1 bis 7, Uhrzeit als Text)                                                          |
+| `app_setting`                                | Laufzeitwerte, z. B. erneuerter Instagram-Token                                                                          |
+| `user`, `session`, `account`, `verification` | Better Auth (generiert)                                                                                                  |
 
-Die Karte eines Posts (`entry.card`, JSONB) beschreibt nur Vorlage, Farbe und Text. Gerendert wird sie von `PostCard.svelte`, damit sie überall gleich aussieht und ohne Bilddateien auskommt.
+Die Karte eines Posts (`entry.card`, JSONB) beschreibt nur Vorlage, Farbe und Text. Gerendert wird sie von `PostCard.svelte`, damit sie überall gleich aussieht und ohne Bilddateien auskommt. Events erscheinen wie Posts in den News; das nächste Event bekommt auf der Startseite einen Countdown.
 
 Zeiten werden in UTC gespeichert und in `Europe/Berlin` angezeigt bzw. eingegeben (`content/time.ts`).
 
@@ -62,10 +65,22 @@ Zeiten werden in UTC gespeichert und in `Europe/Berlin` angezeigt bzw. eingegebe
 - Kummerkasten: Honeypot, Zeitfalle, Rate-Limit pro IP im RAM; IP wird nicht gespeichert
 - CSRF: SvelteKit-Origin-Check für alle Formulare
 
+## Design
+
+- Farben: DHBW-Rot `#E2001A` und Grau `#5C6971` auf `#F7F7F7`, Pastelltöne nur in Post-Karten. Tokens in `routes/layout.css`
+- Schriften (alle OFL, selbst gehostet via fontsource, kein Google-CDN): Bricolage Grotesque (Headlines, condensed), Instrument Serif (Zitate), Gochi Hand (Notizen)
+- Canva-Inspiration: Karten wie Insta-Posts, Handschrift-Notizen, Papierstapel (`PaperStack`), wenig Boxen
+
+## Entscheidungen
+
+- **Markdown statt mdsvex:** Inhalte kommen zur Laufzeit aus der DB, mdsvex kompiliert nur zur Build-Zeit. `content/markdown.ts` (marked) rendert sicher
+- **Instagram serverseitig:** Bilder werden auf unserem Server gecacht, Besucher laden nichts von Meta, deshalb kein Cookie-Banner nötig
+- **Login versteckt:** Redakteur*innen gehen direkt auf `/login`, danach erscheint auf jeder Seite eine Bearbeiten-Leiste
+
 ## Erweiterungspunkte
 
-- **Instagram-Feed:** `services/instagram.ts` holt alle 30 Min die neuesten Posts (Instagram API, Token in `INSTAGRAM_TOKEN`, wird wöchentlich erneuert und in `app_setting` gespeichert). Bilder liegen unter `<UPLOAD_DIR>/instagram`, ausgeliefert über `/ig/[id]`. Ohne Token bleibt der Bereich aus.
-- **Maskottchen Krokki:** Posen als Sticker in `static/img/croc/`, gebaut von `pnpm mascot`. Neue Posen per Bildgenerator, siehe [MASCOT.md](MASCOT.md). Einsatz über `components/site/Krokki.svelte` und `pickPose()`, höchstens einmal pro Seite; aktuell nur im Kummerkasten.
-- **pretix:** Heute `ticketUrl` pro Event. Später ein Service `server/services/pretix.ts`, der Events per pretix-API liest und `entry` synchronisiert. UI bleibt gleich.
-- **Neue Kartenvorlage:** `CARD_TEMPLATES` in `content/card.ts` + Zweig in `PostCard.svelte`.
-- **Neue Farbe:** `CARD_TONES` + `content/tones.ts` + Token in `routes/layout.css`.
+- **Instagram-Feed:** `services/instagram.ts` holt alle 30 Min die neuesten Posts (Token in `INSTAGRAM_TOKEN`, wird wöchentlich erneuert und in `app_setting` gespeichert). Bilder unter `<UPLOAD_DIR>/instagram`. Ohne Token bleibt der Bereich aus
+- **Maskottchen Krokki:** Sticker in `static/img/croc/`, gebaut von `pnpm mascot`, Größen in `content/krokki-poses.json`. Einsatz über `components/site/Krokki.svelte` und `pickPose()` (`content/krokki.ts`), höchstens einmal pro Seite; aktuell nur im Kummerkasten. Neue Posen: [MASCOT.md](MASCOT.md)
+- **pretix:** Heute `ticketUrl` pro Event. Später ein Service `server/services/pretix.ts`, der Events per pretix-API liest und `entry` synchronisiert. UI bleibt gleich
+- **Neue Kartenvorlage:** `CARD_TEMPLATES` in `content/card.ts` + Zweig in `PostCard.svelte`
+- **Neue Farbe:** `CARD_TONES` + `content/tones.ts` + Token in `routes/layout.css`
