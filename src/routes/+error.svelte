@@ -25,10 +25,10 @@
 
 	<div class="my-auto flex w-full max-w-3xl flex-col items-center pt-8 text-center">
 		{#if notFound}
-			<div class="relative mt-6 w-full [perspective:700px]">
+			<div class="relative mx-auto mt-6 w-fit [perspective:700px]">
 				<Krokki
 					pose={pickPose('baustelle', 'helmet')}
-					class="mx-auto -mb-[clamp(1.5rem,6vw,3.5rem)] w-[clamp(7rem,26vw,12rem)] -rotate-3"
+					class="absolute bottom-[30%] left-[-20%] w-[40%] -rotate-12"
 				/>
 				<p
 					aria-hidden="true"
