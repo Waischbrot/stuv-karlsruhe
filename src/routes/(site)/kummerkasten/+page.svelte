@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/site/Seo.svelte';
 	import { enhance } from '$app/forms';
 	import { onMount } from 'svelte';
 	import EyeOffIcon from '@lucide/svelte/icons/eye-off';
@@ -31,7 +32,10 @@
 		'w-full border-0 border-b-2 border-ink/15 bg-transparent px-0 py-2 text-lg outline-none placeholder:text-grey/60 focus:border-red';
 </script>
 
-<svelte:head><title>Kummerkasten | StuV Karlsruhe</title></svelte:head>
+<Seo
+	title="Kummerkasten"
+	description="Schick der StuV der DHBW Karlsruhe anonym ein Problem, eine Idee oder Kritik. Wir kümmern uns."
+/>
 
 <header class="mx-auto max-w-3xl px-4 pt-14 text-center">
 	<h1 class="text-6xl leading-[0.88] font-extrabold uppercase [font-stretch:75%] sm:text-8xl">

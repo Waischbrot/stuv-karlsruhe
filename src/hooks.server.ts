@@ -50,6 +50,9 @@ const securityHeaders: Handle = async ({ event, resolve }) => {
 	h.set('Cross-Origin-Opener-Policy', 'same-origin');
 	if (ORIGIN.startsWith('https://'))
 		h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+	// Studio, login and invites never show up in search results.
+	if (/^\/(studio|login|einladung|logout)(\/|$)/.test(event.url.pathname))
+		h.set('X-Robots-Tag', 'noindex, nofollow');
 	// Logged-in pages must never land in shared caches.
 	if (event.locals.user) h.set('Cache-Control', 'private, no-store');
 	return response;

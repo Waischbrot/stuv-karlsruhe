@@ -1,7 +1,11 @@
 /** Static site facts. Change here, not in components. */
 export const site = {
 	name: 'StuV Karlsruhe',
+	longName: 'Studierendenvertretung der DHBW Karlsruhe',
 	tagline: 'Die Studierendenvertretung der DHBW Karlsruhe',
+	/** Default meta description: what Google and link previews show when a page has none. */
+	description:
+		'Die StuV ist die Studierendenvertretung der DHBW Karlsruhe. Wir organisieren Partys und Events, vertreten die Studis gegenüber der Hochschule und helfen bei Fragen rund ums duale Studium.',
 	meeting: { label: 'StuV Sitzung', room: 'Raum B353', day: 'Dienstag', time: '18 Uhr' },
 	address: [
 		'Studierendenvertretung Karlsruhe',

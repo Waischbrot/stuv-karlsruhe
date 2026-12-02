@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/site/Seo.svelte';
 	import BrandIcon from '#lib/components/site/BrandIcon.svelte';
 	import Krokki from '#lib/components/site/Krokki.svelte';
 	import { pickPose } from '#lib/content/krokki.ts';
@@ -14,13 +15,10 @@
 	]);
 </script>
 
-<svelte:head>
-	<title>Merch | StuV Karlsruhe</title>
-	<meta
-		name="description"
-		content="Hoodies und T-Shirts der StuV Karlsruhe. Bestellen per WhatsApp oder Instagram."
-	/>
-</svelte:head>
+<Seo
+	title="Merch"
+	description="Hoodies und T-Shirts der StuV Karlsruhe mit Karlsruhe-Print. Bestellen per WhatsApp oder Instagram."
+/>
 
 <section class="relative mx-auto max-w-3xl px-4 pt-12 text-center sm:pt-16">
 	<Krokki

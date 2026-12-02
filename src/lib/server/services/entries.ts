@@ -56,6 +56,14 @@ export async function getBySlug(slug: string, kinds: EntryKind[], includeDrafts 
 	return found;
 }
 
+/** Everything public, for sitemap.xml. */
+export function listPublicPaths() {
+	return db
+		.select({ kind: entry.kind, slug: entry.slug, updatedAt: entry.updatedAt })
+		.from(entry)
+		.where(isPublished());
+}
+
 // --- Studio -----------------------------------------------------------------
 
 export function listAll(kind?: EntryKind) {

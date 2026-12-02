@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/site/Seo.svelte';
 	import BrandIcon from '#lib/components/site/BrandIcon.svelte';
 	import Krokki from '#lib/components/site/Krokki.svelte';
 	import { pickPose } from '#lib/content/krokki.ts';
@@ -30,7 +31,10 @@
 	let activeDays = $derived(days.filter((d) => d.items.length));
 </script>
 
-<svelte:head><title>Hochschulsport | StuV Karlsruhe</title></svelte:head>
+<Seo
+	title="Hochschulsport"
+	description="Basketball, Badminton, Volleyball und Laufen: Trainingszeiten und Hallen des Hochschulsports an der DHBW Karlsruhe und wie du mitmachst."
+/>
 
 {#snippet session(s: (typeof data.sessions)[number])}
 	<p class="font-extrabold tracking-tight uppercase [font-stretch:75%]">{s.sport}</p>

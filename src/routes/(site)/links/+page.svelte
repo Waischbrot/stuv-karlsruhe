@@ -1,9 +1,10 @@
 <script lang="ts">
+	import Seo from '#lib/components/site/Seo.svelte';
 	import { links, studyLinks } from '#lib/site.ts';
 	import Logo from '#lib/components/site/Logo.svelte';
 </script>
 
-<svelte:head><title>Links | StuV Karlsruhe</title></svelte:head>
+<Seo title="Links" description="Alle wichtigen Links der StuV Karlsruhe auf einen Blick." />
 
 <section class="mx-auto max-w-md px-4 py-12 text-center">
 	<h1 class="sr-only">Links</h1>

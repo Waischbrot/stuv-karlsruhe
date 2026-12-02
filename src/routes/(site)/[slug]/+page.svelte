@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/site/Seo.svelte';
 	import Krokki from '#lib/components/site/Krokki.svelte';
 	import Prose from '#lib/components/site/Prose.svelte';
 	import { pickPose } from '#lib/content/krokki.ts';
@@ -10,10 +11,11 @@
 	let image = $derived(p.coverId ? `/media/${p.coverId}` : null);
 </script>
 
-<svelte:head>
-	<title>{p.title} | StuV Karlsruhe</title>
-	{#if p.excerpt}<meta name="description" content={p.excerpt} />{/if}
-</svelte:head>
+<Seo
+	title={p.title}
+	description={p.excerpt}
+	image={p.coverId ? `/media/${p.coverId}` : undefined}
+/>
 
 <header class="relative mx-auto max-w-5xl px-4 pt-14 text-center">
 	{#if site.pageMascot[p.slug]}

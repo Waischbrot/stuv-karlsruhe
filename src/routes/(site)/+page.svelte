@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import Seo from '#lib/components/site/Seo.svelte';
 	import Hero from '#lib/components/site/Hero.svelte';
 	import NextEvent from '#lib/components/site/NextEvent.svelte';
 	import NewsBoard from '#lib/components/site/NewsBoard.svelte';
@@ -7,15 +9,48 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	/** Who we are, for Google's knowledge panel and AI answers. */
+	let schema = $derived.by(() => {
+		const url = page.url.origin;
+		return [
+			{
+				'@context': 'https://schema.org',
+				'@type': 'Organization',
+				'@id': `${url}/#org`,
+				name: site.longName,
+				alternateName: [site.name, 'StuV DHBW Karlsruhe', 'Studierendenvertretung Karlsruhe'],
+				description: site.description,
+				url,
+				logo: `${url}/icon-512.png`,
+				email: site.email,
+				address: {
+					'@type': 'PostalAddress',
+					streetAddress: 'Erzbergerstraße 121',
+					postalCode: '76133',
+					addressLocality: 'Karlsruhe',
+					addressCountry: 'DE'
+				},
+				parentOrganization: {
+					'@type': 'CollegeOrUniversity',
+					name: 'Duale Hochschule Baden-Württemberg Karlsruhe',
+					url: 'https://www.karlsruhe.dhbw.de/'
+				},
+				sameAs: [site.instagram.url]
+			},
+			{
+				'@context': 'https://schema.org',
+				'@type': 'WebSite',
+				name: site.name,
+				url,
+				inLanguage: 'de-DE',
+				publisher: { '@id': `${url}/#org` }
+			}
+		];
+	});
 </script>
 
-<svelte:head>
-	<title>{site.name} | {site.tagline}</title>
-	<meta
-		name="description"
-		content="Events, News und Infos der Studierendenvertretung der DHBW Karlsruhe."
-	/>
-</svelte:head>
+<Seo {schema} />
 
 <Hero />
 
