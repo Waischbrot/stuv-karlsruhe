@@ -1,7 +1,8 @@
 import { asc, count, eq } from 'drizzle-orm';
 import type { ProductInput } from '#lib/content/product.ts';
 import { db } from '#lib/server/db/index.ts';
-import { product } from '#lib/server/db/schema.ts';
+import { product, type Product } from '#lib/server/db/schema.ts';
+import { mediaIdsIn, pruneImages } from '#lib/server/services/media.ts';
 
 const toValues = ({ price, ...rest }: ProductInput) => ({ ...rest, priceCents: price });
 
@@ -21,12 +22,19 @@ export async function createProduct(input: ProductInput) {
 	await db.insert(product).values(toValues(input));
 }
 
+const imagesOf = (p: Pick<Product, 'variants'> | undefined) =>
+	p ? p.variants.flatMap((v) => mediaIdsIn(v.image)) : [];
+
 export async function updateProduct(id: string, input: ProductInput) {
+	const [before] = await db.select().from(product).where(eq(product.id, id)).limit(1);
 	await db.update(product).set(toValues(input)).where(eq(product.id, id));
+	const kept = new Set(input.variants.flatMap((v) => mediaIdsIn(v.image)));
+	await pruneImages(imagesOf(before).filter((m) => !kept.has(m)));
 }
 
 export async function removeProduct(id: string) {
-	await db.delete(product).where(eq(product.id, id));
+	const [removed] = await db.delete(product).where(eq(product.id, id)).returning();
+	await pruneImages(imagesOf(removed));
 }
 
 /** Inserts the current StuV merch when the table is empty. */

@@ -1,10 +1,10 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { eq } from 'drizzle-orm';
+import { eq, like, or, sql } from 'drizzle-orm';
 import { UPLOAD_DIR } from '$app/env/private';
 import { db } from '#lib/server/db/index.ts';
-import { media } from '#lib/server/db/schema.ts';
+import { entry, media, product } from '#lib/server/db/schema.ts';
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 const MAX_EDGE = 2000;
@@ -19,7 +19,7 @@ const fileFor = (id: string) => path.join(UPLOAD_DIR, `${id}.webp`);
 export async function saveImage(file: File, alt: string, userId: string) {
 	if (file.size > MAX_UPLOAD_BYTES) throw new Error('Bild ist größer als 15 MB');
 	const input = Buffer.from(await file.arrayBuffer());
-	const { data, info } = await sharp(input, { limitInputPixels: 50_000_000 })
+	const { data, info } = await sharp(input, { limitInputPixels: 25_000_000 })
 		.rotate()
 		.resize({ width: MAX_EDGE, height: MAX_EDGE, fit: 'inside', withoutEnlargement: true })
 		.webp({ quality: 82 })
@@ -99,4 +99,39 @@ export async function deleteImage(id: string) {
 	await rm(fileFor(id), { force: true });
 	await rm(path.join(UPLOAD_DIR, `${id}.og.jpg`), { force: true });
 	for (const w of RESIZE_WIDTHS) await rm(resizedFor(id, w), { force: true });
+}
+
+const MEDIA_REF = /\/media\/([0-9a-f-]{36})/g;
+
+/** Upload ids referenced in a text (markdown body, variant image paths). */
+export function mediaIdsIn(text: string): string[] {
+	return [...text.matchAll(MEDIA_REF)].map((m) => m[1]);
+}
+
+/** True if an entry cover, an entry body or a product variant still points at the upload. */
+async function isReferenced(id: string): Promise<boolean> {
+	const path = `%/media/${id}%`;
+	const [usedByEntry] = await db
+		.select({ id: entry.id })
+		.from(entry)
+		.where(or(eq(entry.coverId, id), like(entry.body, path)))
+		.limit(1);
+	if (usedByEntry) return true;
+	const [usedByProduct] = await db
+		.select({ id: product.id })
+		.from(product)
+		.where(like(sql`${product.variants}::text`, path))
+		.limit(1);
+	return Boolean(usedByProduct);
+}
+
+/**
+ * Deletes uploads (file + row) that are no longer used anywhere. Call with the ids an
+ * entry or product referenced before it was changed or deleted.
+ */
+export async function pruneImages(ids: Iterable<string>) {
+	for (const id of new Set(ids)) {
+		if (!UUID.test(id) || (await isReferenced(id))) continue;
+		await deleteImage(id);
+	}
 }
