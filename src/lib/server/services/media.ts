@@ -28,13 +28,26 @@ export async function saveImage(file: File, alt: string, userId: string) {
 			throw new Error('Datei ist kein gültiges Bild');
 		});
 
-	const [row] = await db
-		.insert(media)
-		.values({ width: info.width, height: info.height, alt: alt.slice(0, 200), uploadedBy: userId })
-		.returning();
+	// File first, then the row: a failed write never leaves a row pointing at nothing.
+	const id = crypto.randomUUID();
 	await mkdir(UPLOAD_DIR, { recursive: true });
-	await writeFile(fileFor(row.id), data);
-	return row;
+	await writeFile(fileFor(id), data);
+	try {
+		const [row] = await db
+			.insert(media)
+			.values({
+				id,
+				width: info.width,
+				height: info.height,
+				alt: alt.slice(0, 200),
+				uploadedBy: userId
+			})
+			.returning();
+		return row;
+	} catch (e) {
+		await rm(fileFor(id), { force: true });
+		throw e;
+	}
 }
 
 export async function readImage(id: string): Promise<Buffer | undefined> {
@@ -61,12 +74,29 @@ export async function readPreviewImage(id: string): Promise<Buffer | undefined> 
 	return jpg;
 }
 
-export function listMedia() {
-	return db.select().from(media).orderBy(media.createdAt);
+export const RESIZE_WIDTHS = [400, 800, 1200] as const;
+export type ResizeWidth = (typeof RESIZE_WIDTHS)[number];
+const resizedFor = (id: string, w: number) => path.join(UPLOAD_DIR, `${id}.w${w}.webp`);
+
+/** Smaller WebP for srcset. Built once per width and kept next to the original. */
+export async function readResizedImage(id: string, w: ResizeWidth): Promise<Buffer | undefined> {
+	if (!UUID.test(id)) return undefined;
+	const cached = resizedFor(id, w);
+	const hit = await readFile(cached).catch(() => undefined);
+	if (hit) return hit;
+	const source = await readImage(id);
+	if (!source) return undefined;
+	const out = await sharp(source)
+		.resize({ width: w, withoutEnlargement: true })
+		.webp({ quality: 80 })
+		.toBuffer();
+	await writeFile(cached, out);
+	return out;
 }
 
 export async function deleteImage(id: string) {
 	await db.delete(media).where(eq(media.id, id));
 	await rm(fileFor(id), { force: true });
 	await rm(path.join(UPLOAD_DIR, `${id}.og.jpg`), { force: true });
+	for (const w of RESIZE_WIDTHS) await rm(resizedFor(id, w), { force: true });
 }

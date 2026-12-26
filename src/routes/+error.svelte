@@ -18,7 +18,7 @@
 </script>
 
 <svelte:head>
-	<title>{heading} · StuV Karlsruhe</title>
+	<title>{heading} | StuV Karlsruhe</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -26,7 +26,7 @@
 	class="relative isolate flex min-h-svh flex-col items-center overflow-hidden bg-paper px-6 pt-8 pb-16 text-ink"
 >
 	<a href="/" class="self-start sm:absolute sm:top-8 sm:left-8" aria-label="Zur Startseite">
-		<img src="/logo-stuv.png" alt="StuV Karlsruhe" class="h-12 w-auto" />
+		<img src="/logo-stuv.png" alt="StuV Karlsruhe" width="600" height="200" class="h-12 w-auto" />
 	</a>
 
 	<div class="my-auto flex w-full max-w-3xl flex-col items-center pt-8 text-center">

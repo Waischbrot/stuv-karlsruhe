@@ -4,7 +4,7 @@
 -->
 <script lang="ts">
 	import PostCard from './PostCard.svelte';
-	import { cardShowsTitle, withCardDefaults, type FeedEntry } from '#lib/content/card-layout.ts';
+	import { cardShowsTitle, type FeedEntry } from '#lib/content/card-layout.ts';
 	import { formatDate, formatShortDate } from '#lib/content/time.ts';
 
 	type Props = {
@@ -13,6 +13,8 @@
 		href?: string | null;
 		large?: boolean;
 		eager?: boolean;
+		/** Passed to PostCard for srcset. */
+		sizes?: string;
 		/** Extra classes on the card wrapper, e.g. a tilt. */
 		cardClass?: string;
 	};
@@ -21,11 +23,12 @@
 		href = `/posts/${e.slug}`,
 		large = false,
 		eager = false,
+		sizes,
 		cardClass = ''
 	}: Props = $props();
 
 	let isEvent = $derived(e.kind === 'event' && e.startsAt);
-	let showTitle = $derived(!cardShowsTitle(withCardDefaults(e.card), e.title));
+	let showTitle = $derived(!cardShowsTitle(e.card, e.title));
 	let meta = $derived(
 		isEvent
 			? `Event am ${formatShortDate(e.startsAt!)}`
@@ -48,6 +51,7 @@
 			coverId={e.coverId}
 			startsAt={isEvent ? e.startsAt : null}
 			{eager}
+			{sizes}
 			class="shadow-md transition duration-300 group-hover:shadow-2xl"
 		/>
 	</div>

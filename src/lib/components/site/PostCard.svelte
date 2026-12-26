@@ -5,17 +5,19 @@
 -->
 <script lang="ts">
 	import type { Card } from '#lib/content/card.ts';
-	import { cardHeadline, headlineSize, withCardDefaults } from '#lib/content/card-layout.ts';
+	import { cardHeadline, headlineSize } from '#lib/content/card-layout.ts';
 	import { TONE_ACCENT, TONE_CLASSES } from '#lib/content/tones.ts';
 	import { TZ } from '#lib/content/time.ts';
 
 	type Props = {
-		card: Partial<Card>;
+		card: Card;
 		title: string;
 		coverId?: string | null;
 		startsAt?: Date | null;
 		/** Above the fold: load the photo right away. */
 		eager?: boolean;
+		/** Rendered width for srcset, default fits the 2 to 3 column feeds. */
+		sizes?: string;
 		class?: string;
 	};
 	let {
@@ -24,16 +26,16 @@
 		coverId = null,
 		startsAt = null,
 		eager = false,
+		sizes = '(min-width: 1024px) 360px, 50vw',
 		class: className = ''
 	}: Props = $props();
 
-	let c = $derived(withCardDefaults(card));
-	let headline = $derived(cardHeadline(c, title));
-	let size = $derived(headlineSize(headline, c.template));
-	let photo = $derived(c.template === 'photo' && Boolean(coverId));
-	let showText = $derived(!photo || c.overlay);
-	let tone = $derived(TONE_CLASSES[c.tone] ?? TONE_CLASSES.paper);
-	let accent = $derived(TONE_ACCENT[c.tone] ?? TONE_ACCENT.paper);
+	let headline = $derived(cardHeadline(card, title));
+	let size = $derived(headlineSize(headline, card.template));
+	let photo = $derived(card.template === 'photo' && Boolean(coverId));
+	let showText = $derived(!photo || card.overlay);
+	let tone = $derived(TONE_CLASSES[card.tone]);
+	let accent = $derived(TONE_ACCENT[card.tone]);
 	let date = $derived(
 		startsAt
 			? {
@@ -53,12 +55,13 @@
 >
 	{#if photo}
 		<img
-			src="/media/{coverId}"
+			src="/media/{coverId}?w=800"
+			srcset="/media/{coverId}?w=400 400w, /media/{coverId}?w=800 800w, /media/{coverId}?w=1200 1200w"
+			{sizes}
 			alt=""
 			class="absolute inset-0 -z-10 size-full object-cover"
-			style:object-position="{c.focus.x}% {c.focus.y}%"
+			style:object-position="{card.focus.x}% {card.focus.y}%"
 			loading={eager ? 'eager' : 'lazy'}
-			fetchpriority={eager ? 'high' : undefined}
 		/>
 		{#if showText}
 			<div
@@ -69,7 +72,7 @@
 
 	{#if showText}
 		<div class="flex h-full flex-col p-[8cqw] [overflow-wrap:anywhere] hyphens-auto">
-			{#if c.template === 'quote'}
+			{#if card.template === 'quote'}
 				<div class="mt-auto">
 					<span aria-hidden="true" class="block font-serif text-[30cqw] leading-[0.5] {accent}">
 						“
@@ -81,21 +84,21 @@
 						{headline}
 					</p>
 				</div>
-				{#if c.caption}
-					<p class="mt-[6cqw] text-[3.6cqw] font-bold tracking-wider uppercase">{c.caption}</p>
+				{#if card.caption}
+					<p class="mt-[6cqw] text-[3.6cqw] font-bold tracking-wider uppercase">{card.caption}</p>
 				{/if}
-			{:else if c.template === 'list'}
+			{:else if card.template === 'list'}
 				<p
 					class="leading-[1] font-extrabold text-balance {date ? 'pr-[22cqw]' : ''}"
 					style:font-size="{size}cqw"
 				>
 					{headline}
 				</p>
-				{#if c.caption}
-					<p class="mt-[2cqw] text-[3.6cqw] font-semibold opacity-80">{c.caption}</p>
+				{#if card.caption}
+					<p class="mt-[2cqw] text-[3.6cqw] font-semibold opacity-80">{card.caption}</p>
 				{/if}
 				<ol class="mt-auto">
-					{#each c.items as item, i (i)}
+					{#each card.items as item, i (i)}
 						<li
 							class="flex items-baseline gap-[3cqw] border-t border-current/25 py-[2.2cqw] text-[4.6cqw] leading-tight font-semibold"
 						>
@@ -113,7 +116,7 @@
 				>
 					{headline}
 				</p>
-				{#if c.caption}<p class="mt-[3cqw] text-[4cqw] font-semibold">{c.caption}</p>{/if}
+				{#if card.caption}<p class="mt-[3cqw] text-[4cqw] font-semibold">{card.caption}</p>{/if}
 			{/if}
 		</div>
 	{/if}

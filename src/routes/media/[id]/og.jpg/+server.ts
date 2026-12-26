@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { imageResponse } from '#lib/server/image-response.ts';
 import { readPreviewImage } from '#lib/server/services/media.ts';
 import type { RequestHandler } from './$types';
 
@@ -6,11 +7,5 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async ({ params }) => {
 	const jpg = await readPreviewImage(params.id);
 	if (!jpg) error(404, 'Bild nicht gefunden');
-	return new Response(new Uint8Array(jpg), {
-		headers: {
-			'Content-Type': 'image/jpeg',
-			'Cache-Control': 'public, max-age=31536000, immutable',
-			'X-Content-Type-Options': 'nosniff'
-		}
-	});
+	return imageResponse(jpg, 'image/jpeg');
 };

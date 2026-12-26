@@ -20,14 +20,21 @@ const REFRESH_AFTER_MS = 7 * 86_400_000;
 const TOKEN_KEY = 'instagram_token';
 const DIR = path.join(UPLOAD_DIR, 'instagram');
 
+const TIMEOUT_MS = 10_000;
+/** Only Meta's CDNs, so a tampered API response cannot make us fetch arbitrary hosts. */
+const IMAGE_HOSTS = /(^|\.)(cdninstagram\.com|fbcdn\.net)$/;
+
 let cache: { at: number; posts: InstagramPost[] } | null = null;
+let inflight: Promise<InstagramPost[]> | null = null;
+
+const get = (url: string) => fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
 
 async function getToken(): Promise<string | undefined> {
 	const [row] = await db.select().from(appSetting).where(eq(appSetting.key, TOKEN_KEY)).limit(1);
 	const token = row?.value ?? INSTAGRAM_TOKEN;
 	if (!token) return undefined;
 	if (!row || Date.now() - row.updatedAt.getTime() > REFRESH_AFTER_MS) {
-		const res = await fetch(
+		const res = await get(
 			`${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`
 		);
 		if (res.ok) {
@@ -48,9 +55,13 @@ async function getToken(): Promise<string | undefined> {
 async function storeImage(id: string, url: string) {
 	const file = path.join(DIR, `${id}.webp`);
 	if (await stat(file).catch(() => null)) return;
-	const res = await fetch(url);
+	const { protocol, hostname } = new URL(url);
+	if (protocol !== 'https:' || !IMAGE_HOSTS.test(hostname)) {
+		throw new Error(`Instagram image ${id}: host ${hostname} not allowed`);
+	}
+	const res = await get(url);
 	if (!res.ok) throw new Error(`Instagram image ${id}: ${res.status}`);
-	const data = await sharp(Buffer.from(await res.arrayBuffer()))
+	const data = await sharp(Buffer.from(await res.arrayBuffer()), { limitInputPixels: 50_000_000 })
 		.resize(800, 800, { fit: 'cover' })
 		.webp({ quality: 75 })
 		.toBuffer();
@@ -70,31 +81,44 @@ type ApiMedia = {
 
 export async function latestInstagram(limit = 8): Promise<InstagramPost[]> {
 	if (cache && Date.now() - cache.at < TTL_MS) return cache.posts.slice(0, limit);
+	// Concurrent requests share one refresh instead of each hitting the API.
+	inflight ??= refresh().finally(() => (inflight = null));
+	return (await inflight).slice(0, limit);
+}
+
+async function refresh(): Promise<InstagramPost[]> {
 	try {
 		const token = await getToken();
 		if (!token) return [];
 		const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-		const res = await fetch(`${API}/me/media?fields=${fields}&limit=12&access_token=${token}`);
+		const res = await get(`${API}/me/media?fields=${fields}&limit=12&access_token=${token}`);
 		if (!res.ok) throw new Error(`Instagram API ${res.status}`);
 		const { data } = (await res.json()) as { data: ApiMedia[] };
-		const posts: InstagramPost[] = [];
-		for (const m of data) {
+		const candidates = data.flatMap((m) => {
 			const image = m.media_type === 'VIDEO' ? m.thumbnail_url : m.media_url;
-			if (!image || !/^\d+$/.test(m.id)) continue;
-			await storeImage(m.id, image);
+			return image && /^\d+$/.test(m.id) ? [{ m, image }] : [];
+		});
+		const stored = await Promise.allSettled(candidates.map((c) => storeImage(c.m.id, c.image)));
+		const posts: InstagramPost[] = [];
+		stored.forEach((r, i) => {
+			const { m } = candidates[i];
+			if (r.status === 'rejected') {
+				console.error('[instagram]', r.reason instanceof Error ? r.reason.message : r.reason);
+				return;
+			}
 			posts.push({
 				id: m.id,
 				image: `/ig/${m.id}`,
 				permalink: m.permalink,
 				caption: m.caption ?? ''
 			});
-		}
+		});
 		cache = { at: Date.now(), posts };
 	} catch (e) {
 		console.error('[instagram]', e instanceof Error ? e.message : e);
 		cache = { at: Date.now(), posts: cache?.posts ?? [] }; // back off, keep stale posts
 	}
-	return cache.posts.slice(0, limit);
+	return cache.posts;
 }
 
 export async function readInstagramImage(id: string): Promise<Buffer | undefined> {

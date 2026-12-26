@@ -27,7 +27,15 @@
 						? 'border-ink'
 						: 'border-transparent opacity-60 hover:opacity-100'}"
 				>
-					<img src={v.image} alt="" loading="lazy" class="size-full object-cover" />
+					<!-- alt empty: the button label already names product and colour. -->
+					<img
+						src={v.image}
+						alt=""
+						width="1200"
+						height="1200"
+						loading="lazy"
+						class="size-full object-cover"
+					/>
 				</button>
 			{/each}
 		</div>

@@ -21,6 +21,7 @@
 			coverId={event.coverId}
 			startsAt={event.startsAt}
 			eager
+			sizes="(min-width: 768px) 400px, 320px"
 			class="shadow-2xl"
 		/>
 	</a>

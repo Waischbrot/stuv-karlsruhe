@@ -30,7 +30,9 @@
 		</h2>
 		<ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 lg:grid-cols-3">
 			{#each data.more as m, i (m.id)}
-				<li class="min-w-0 {i === 2 ? 'hidden lg:block' : ''}"><FeedItem entry={m} /></li>
+				<li class="min-w-0 {i === 2 ? 'hidden lg:block' : ''}">
+					<FeedItem entry={m} sizes="(min-width: 1024px) 360px, 50vw" />
+				</li>
 			{/each}
 		</ul>
 	</section>
