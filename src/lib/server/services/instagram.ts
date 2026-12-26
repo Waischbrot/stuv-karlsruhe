@@ -61,7 +61,7 @@ async function storeImage(id: string, url: string) {
 	}
 	const res = await get(url);
 	if (!res.ok) throw new Error(`Instagram image ${id}: ${res.status}`);
-	const data = await sharp(Buffer.from(await res.arrayBuffer()), { limitInputPixels: 50_000_000 })
+	const data = await sharp(Buffer.from(await res.arrayBuffer()), { limitInputPixels: 25_000_000 })
 		.resize(800, 800, { fit: 'cover' })
 		.webp({ quality: 75 })
 		.toBuffer();

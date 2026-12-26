@@ -18,6 +18,7 @@ const stamp = (d: Date) =>
 const escape = (s: string) =>
 	s
 		.replace(/\\/g, '\\\\')
+		.replace(/\r/g, '')
 		.replace(/\n/g, '\\n')
 		.replace(/([,;])/g, '\\$1');
 

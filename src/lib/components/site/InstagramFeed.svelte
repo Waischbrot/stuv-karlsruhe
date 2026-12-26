@@ -25,7 +25,9 @@
 			{#each posts as post (post.id)}
 				<li>
 					<a
-						href={post.permalink}
+						href={post.permalink.startsWith('https://www.instagram.com/')
+							? post.permalink
+							: site.instagram.url}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="group relative block aspect-square overflow-hidden"

@@ -50,6 +50,9 @@ const redirects: Handle = ({ event, resolve }) => {
 };
 
 const authentication: Handle = async ({ event, resolve }) => {
+	// The app only calls `auth.api.*` server-side; the public Better Auth endpoints stay closed.
+	if (/^\/api\/auth(\/|$)/.test(event.url.pathname))
+		return new Response('Not Found', { status: 404 });
 	const session = await auth.api.getSession({ headers: event.request.headers });
 	if (session) {
 		event.locals.session = session.session;
@@ -80,7 +83,7 @@ const securityHeaders: Handle = async ({ event, resolve }) => {
 	h.set('X-Content-Type-Options', 'nosniff');
 	h.set('X-Frame-Options', 'DENY');
 	h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-	h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+	h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 	h.set('Cross-Origin-Opener-Policy', 'same-origin');
 	if (ORIGIN.startsWith('https://'))
 		h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

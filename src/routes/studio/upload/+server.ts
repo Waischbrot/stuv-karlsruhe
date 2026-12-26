@@ -13,6 +13,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		const media = await saveImage(file, text(form, 'alt'), user.id);
 		return json({ id: media.id, width: media.width, height: media.height });
 	} catch (e) {
-		error(400, e instanceof Error ? e.message : 'Upload fehlgeschlagen');
+		console.error('[upload]', e);
+		error(400, 'Das Bild konnte nicht hochgeladen werden. Probier eine andere Datei.');
 	}
 };
