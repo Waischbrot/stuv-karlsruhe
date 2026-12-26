@@ -25,10 +25,15 @@
 		{/each}
 	</ul>
 	<p class="mt-10 font-hand text-2xl text-red">fürs Studium</p>
-	<ul class="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 font-semibold">
+	<ul class="mt-2 flex flex-wrap justify-center gap-x-5 font-semibold">
 		{#each studyLinks as link (link.href)}
 			<li>
-				<a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-red">
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-11 items-center hover:text-red"
+				>
 					{link.label} ↗
 				</a>
 			</li>

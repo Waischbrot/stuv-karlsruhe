@@ -3,7 +3,8 @@
 	import { legalNav, nav, site } from '#lib/site.ts';
 	import Logo from './Logo.svelte';
 
-	const link = 'py-1.5 hover:text-red sm:py-1';
+	/** At least 40px tall on phones so stacked links are easy to tap. */
+	const link = 'flex min-h-10 items-center hover:text-red sm:min-h-0 sm:py-1';
 	const external = { rel: 'noopener noreferrer', target: '_blank' };
 </script>
 
@@ -12,7 +13,7 @@
 		<Logo light class="col-span-2 h-14 lg:col-span-1" />
 		<address class="col-span-2 text-sm leading-relaxed text-paper/80 not-italic lg:col-span-1">
 			{#each site.address as line (line)}{line}<br />{/each}
-			<a class="mt-1 inline-block py-1.5 hover:text-red" href="mailto:{site.email}">
+			<a class="mt-1 inline-flex min-h-10 items-center hover:text-red" href="mailto:{site.email}">
 				{site.email}
 			</a>
 		</address>
@@ -22,10 +23,10 @@
 			{/each}
 		</nav>
 		<div class="flex flex-col items-start text-sm">
-			<a class="inline-flex items-center gap-2 {link}" href={site.instagram.url} {...external}>
+			<a class="gap-2 {link}" href={site.instagram.url} {...external}>
 				<BrandIcon name="instagram" /> Instagram
 			</a>
-			<a class="inline-flex items-center gap-2 {link}" href={site.whatsapp.community} {...external}>
+			<a class="gap-2 {link}" href={site.whatsapp.community} {...external}>
 				<BrandIcon name="whatsapp" /> WhatsApp-Community
 			</a>
 			<a class={link} href={site.tickets} {...external}>Event-Tickets</a>

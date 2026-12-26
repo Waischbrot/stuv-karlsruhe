@@ -5,7 +5,7 @@
 <script lang="ts">
 	import PostCard from './PostCard.svelte';
 	import { cardShowsTitle, type FeedEntry } from '#lib/content/card-layout.ts';
-	import { formatDate, formatShortDate } from '#lib/content/time.ts';
+	import { formatShortDate } from '#lib/content/time.ts';
 
 	type Props = {
 		entry: FeedEntry;
@@ -33,7 +33,7 @@
 		isEvent
 			? `Event am ${formatShortDate(e.startsAt!)}`
 			: e.publishedAt
-				? formatDate(e.publishedAt)
+				? formatShortDate(e.publishedAt)
 				: 'Entwurf'
 	);
 </script>

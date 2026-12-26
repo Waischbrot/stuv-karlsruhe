@@ -66,19 +66,22 @@
 	<div class="mt-20"><NextEvent event={data.event} /></div>
 {/if}
 
-<section class="mx-auto mt-28 max-w-6xl px-4">
-	<h2 class="mb-12 text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
-		News
-	</h2>
-	{#if data.feed.length}
-		<NewsBoard entries={data.feed} />
-		<p class="mt-12 text-center">
-			<a href="/posts" class="font-hand text-3xl text-red hover:underline">alle News ansehen</a>
-		</p>
-	{:else}
-		<p class="text-center text-grey">Noch keine News.</p>
-	{/if}
-</section>
+<!-- With only the upcoming event there is nothing else to show, so the News block is skipped. -->
+{#if data.feed.length || !data.event}
+	<section class="mx-auto mt-28 max-w-6xl px-4">
+		<h2 class="mb-12 text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
+			News
+		</h2>
+		{#if data.feed.length}
+			<NewsBoard entries={data.feed} />
+			<p class="mt-12 text-center">
+				<a href="/posts" class="font-hand text-3xl text-red hover:underline">alle News ansehen</a>
+			</p>
+		{:else}
+			<p class="text-center text-grey">Noch keine News.</p>
+		{/if}
+	</section>
+{/if}
 
 {#await data.instagram then posts}
 	<InstagramFeed {posts} />

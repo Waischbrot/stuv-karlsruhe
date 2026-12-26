@@ -59,8 +59,18 @@ const shortFmt = new Intl.DateTimeFormat('de-DE', {
 	month: 'short'
 });
 
+const shortYearFmt = new Intl.DateTimeFormat('de-DE', {
+	timeZone: TZ,
+	weekday: 'short',
+	day: 'numeric',
+	month: 'short',
+	year: 'numeric'
+});
+const yearFmt = new Intl.DateTimeFormat('de-DE', { timeZone: TZ, year: 'numeric' });
+
 export const formatDate = (d: Date) => dateFmt.format(d);
-/** `Sa., 12. Dez.` for compact lists. */
-export const formatShortDate = (d: Date) => shortFmt.format(d);
+/** `Sa., 12. Dez.` for compact lists, with year (`Sa., 12. Dez. 2025`) outside the current year. */
+export const formatShortDate = (d: Date, now = new Date()) =>
+	(yearFmt.format(d) === yearFmt.format(now) ? shortFmt : shortYearFmt).format(d);
 export const formatTime = (d: Date) => timeFmt.format(d);
 export const formatDateTime = (d: Date) => `${dateFmt.format(d)}, ${timeFmt.format(d)} Uhr`;

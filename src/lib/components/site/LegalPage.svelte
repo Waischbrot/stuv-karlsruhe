@@ -9,6 +9,8 @@
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-4 py-12">
-	<h1 class="mb-8 text-5xl font-extrabold tracking-tight sm:text-7xl">{title}</h1>
+	<h1 class="mb-8 text-5xl font-extrabold tracking-tight break-words hyphens-auto sm:text-7xl">
+		{title}
+	</h1>
 	<Prose {source} class="prose-base" />
 </div>

@@ -40,7 +40,7 @@ export const nav = [
 	{
 		href: '/hochschulsport',
 		label: 'Sport',
-		teaser: 'Basketball, Volleyball, Badminton, Laufen und Bouldern. Kostenlos für alle Studis.'
+		teaser: 'Basketball, Volleyball, Badminton und Bouldern. Kostenlos für alle Studis.'
 	},
 	{ href: '/merch', label: 'Merch', teaser: 'Hoodies und Shirts mit Karlsruhe-Print.' },
 	{

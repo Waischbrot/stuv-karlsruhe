@@ -40,8 +40,6 @@ Beim Start laufen Migrationen und Seed automatisch. Ist `BOOTSTRAP_ADMIN_EMAIL` 
 | `pnpm db:studio`                 | DB im Browser ansehen                                  |
 | `pnpm mascot`                    | Krokodil-Posen freistellen und bauen (siehe MASCOT.md) |
 
-Fehlerseiten ansehen (nur im Dev-Modus): `/fehler/404`, `/fehler/500` usw.
-
 ## Doku
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Aufbau, Datenmodell, Sicherheit, Entscheidungen

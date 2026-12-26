@@ -58,10 +58,11 @@
 	{/each}
 </ul>
 
-<section class="relative mx-auto mt-16 max-w-2xl px-4 pb-8">
+<!-- Clip the tilted paper sheets so they never widen the page on phones. -->
+<section class="relative mx-auto mt-16 max-w-2xl overflow-x-clip px-4 pb-8 lg:overflow-x-visible">
 	<Krokki
 		pose={pickPose('brief', 'letter')}
-		class="z-10 -mb-4 ml-auto w-24 rotate-3 sm:absolute sm:-top-24 sm:-right-20 sm:mb-0 sm:w-40"
+		class="z-10 -mb-4 ml-auto w-24 rotate-3 sm:w-32 lg:absolute lg:-top-24 lg:-right-20 lg:mb-0 lg:w-40"
 	/>
 	<PaperStack class="rotate-[-0.6deg]">
 		{#if form?.sent}
