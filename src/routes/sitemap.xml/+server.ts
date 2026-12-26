@@ -1,19 +1,12 @@
+import { publicOrigin } from '#lib/server/origin.ts';
 import { listPublicPaths } from '#lib/server/services/entries.ts';
 import type { RequestHandler } from './$types';
 
-const STATIC = [
-	'/',
-	'/posts',
-	'/merch',
-	'/hochschulsport',
-	'/kummerkasten',
-	'/links',
-	'/impressum',
-	'/datenschutz'
-];
+const STATIC = ['/', '/posts', '/merch', '/hochschulsport', '/kummerkasten', '/links']; // Impressum and Datenschutz are noindex, so they stay out.
 
 /** Sitemap for Google: fixed pages plus every published post, event and info page. */
 export const GET: RequestHandler = async ({ url }) => {
+	const origin = publicOrigin(url);
 	const entries = await listPublicPaths();
 	const urls = [
 		...STATIC.map((path) => ({ path, lastmod: null as Date | null })),
@@ -27,7 +20,7 @@ export const GET: RequestHandler = async ({ url }) => {
 ${urls
 	.map(
 		(u) =>
-			`  <url><loc>${url.origin}${u.path}</loc>${u.lastmod ? `<lastmod>${u.lastmod.toISOString()}</lastmod>` : ''}</url>`
+			`  <url><loc>${origin}${u.path}</loc>${u.lastmod ? `<lastmod>${u.lastmod.toISOString()}</lastmod>` : ''}</url>`
 	)
 	.join('\n')}
 </urlset>

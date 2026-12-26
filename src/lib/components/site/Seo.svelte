@@ -34,7 +34,8 @@
 		schema = []
 	}: Props = $props();
 
-	let origin = $derived(page.url.origin);
+	/** From `ORIGIN` via the root layout, so canonical URLs never depend on the Host header. */
+	let origin = $derived((page.data.origin as string | undefined) ?? page.url.origin);
 	let url = $derived(origin + page.url.pathname);
 	let fullTitle = $derived(title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`);
 	let desc = $derived((description || site.description).slice(0, 200));
