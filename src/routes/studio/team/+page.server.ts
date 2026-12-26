@@ -3,7 +3,7 @@ import { parseId, text, validate } from '#lib/server/form.ts';
 import { inviteSchema } from '#lib/content/invite.ts';
 import { requireAdmin } from '#lib/server/guard.ts';
 import { createInvite, listOpenInvites, revokeInvite } from '#lib/server/services/invites.ts';
-import { listUsers, removeUser } from '#lib/server/services/users.ts';
+import { emailHasAccount, listUsers, removeUser } from '#lib/server/services/users.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -21,6 +21,8 @@ export const actions: Actions = {
 			role: text(fd, 'role')
 		});
 		if ('failure' in parsed) return parsed.failure;
+		if (await emailHasAccount(parsed.data.email))
+			return fail(400, { error: 'Für diese Adresse gibt es schon einen Account' });
 		const link = await createInvite(parsed.data.email, parsed.data.role, me.id);
 		return { link };
 	},

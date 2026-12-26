@@ -2,16 +2,16 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { text, validate } from '#lib/server/form.ts';
 import { acceptInviteSchema } from '#lib/content/invite.ts';
 import { auth } from '#lib/server/auth.ts';
-import { createRateLimiter } from '#lib/server/rate-limit.ts';
+import { createRateLimiter, ipKey } from '#lib/server/rate-limit.ts';
 import { acceptInvite, findOpenInvite } from '#lib/server/services/invites.ts';
 import type { Actions, PageServerLoad } from './$types';
 
+const INVALID = 'Dieser Einladungslink wurde schon benutzt oder ist abgelaufen.';
 const allowIp = createRateLimiter(10, 15 * 60 * 1000);
-const allowGlobal = createRateLimiter(100, 15 * 60 * 1000);
 
 export const load: PageServerLoad = async ({ params }) => {
 	const invite = await findOpenInvite(params.token);
-	if (!invite) error(404, 'Einladung ungültig oder abgelaufen');
+	if (!invite) error(404, INVALID);
 	return { email: invite.email };
 };
 
@@ -23,7 +23,7 @@ export const actions: Actions = {
 			password: text(fd, 'password'),
 			confirm: text(fd, 'confirm')
 		};
-		if (!allowIp(getClientAddress()) || !allowGlobal('global'))
+		if (!allowIp(ipKey(getClientAddress())))
 			return fail(429, { name: form.name, error: 'Zu viele Versuche. Bitte warte kurz.' });
 		const parsed = validate(acceptInviteSchema, form, { name: form.name });
 		if ('failure' in parsed) return parsed.failure;
@@ -36,7 +36,7 @@ export const actions: Actions = {
 					name: form.name,
 					error: 'Für diese E-Mail gibt es schon einen Account. Melde dich einfach an.'
 				});
-			error(404, 'Einladung ungültig oder abgelaufen');
+			error(404, INVALID);
 		}
 		await auth.api.signInEmail({
 			body: { email: result.email, password: data.password },

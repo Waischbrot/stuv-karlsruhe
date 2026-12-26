@@ -6,14 +6,52 @@
 
 	const status = $derived(page.status);
 	const notFound = $derived(status === 404);
-	const heading = $derived(notFound ? 'Seite nicht gefunden' : `Fehler ${status}`);
+	const forbidden = $derived(status === 403);
+	const invite = $derived(notFound && page.url.pathname.startsWith('/einladung/'));
+	// SvelteKit's own English defaults ("Not Found: /x", "Internal Error") are not shown.
+	const custom = $derived.by(() => {
+		const text = page.error?.message ?? '';
+		return status < 500 &&
+			!/^(Not Found|Forbidden|Unauthorized|Bad Request|Internal Error)/.test(text)
+			? text
+			: '';
+	});
+
+	const heading = $derived(
+		invite
+			? 'Einladung ungültig'
+			: forbidden
+				? 'Kein Zugriff'
+				: notFound
+					? 'Seite nicht gefunden'
+					: `Fehler ${status}`
+	);
 	const message = $derived(
-		notFound
-			? 'Die Seite, die du suchst, gibt es nicht oder nicht mehr.'
-			: 'Bei uns ist gerade etwas schiefgelaufen. Versuch es gleich noch einmal.'
+		invite
+			? custom || 'Dieser Einladungslink wurde schon benutzt oder ist abgelaufen.'
+			: forbidden
+				? 'Diesen Bereich können nur Admins öffnen.'
+				: notFound
+					? 'Die Seite, die du suchst, gibt es nicht oder nicht mehr.'
+					: custom || 'Bei uns ist gerade etwas schiefgelaufen. Versuch es gleich noch einmal.'
 	);
 	const note = $derived(
-		notFound ? 'Ooops, du bist irgendwo falsch abgebogen.' : 'Wir bauen hier gerade kurz um.'
+		invite
+			? 'Frag im Team nach einem neuen Link.'
+			: forbidden
+				? 'Frag jemanden mit Admin-Rechten.'
+				: notFound
+					? 'Ooops, du bist irgendwo falsch abgebogen.'
+					: 'Wir bauen hier gerade kurz um.'
+	);
+	const secondary = $derived(
+		invite
+			? { href: '/login', label: 'Zum Login', reload: false }
+			: forbidden
+				? { href: '/studio', label: 'Zum Studio', reload: false }
+				: notFound
+					? { href: '/posts', label: 'News', reload: false }
+					: { href: page.url.pathname, label: 'Nochmal versuchen', reload: true }
 	);
 </script>
 
@@ -54,22 +92,13 @@
 			>
 				Startseite
 			</a>
-			{#if notFound}
-				<a
-					href="/posts"
-					class="inline-flex w-48 justify-center border-2 border-ink py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
-				>
-					News
-				</a>
-			{:else}
-				<a
-					href={page.url.pathname}
-					class="inline-flex w-48 justify-center border-2 border-ink py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
-					data-sveltekit-reload
-				>
-					Nochmal versuchen
-				</a>
-			{/if}
+			<a
+				href={secondary.href}
+				class="inline-flex w-48 justify-center border-2 border-ink py-3 text-sm font-bold tracking-wide uppercase [font-stretch:75%] transition-colors hover:bg-ink hover:text-white"
+				data-sveltekit-reload={secondary.reload || undefined}
+			>
+				{secondary.label}
+			</a>
 		</div>
 	</div>
 </main>
