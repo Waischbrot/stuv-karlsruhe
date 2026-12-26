@@ -5,10 +5,18 @@
 	import NextEvent from '#lib/components/site/NextEvent.svelte';
 	import NewsBoard from '#lib/components/site/NewsBoard.svelte';
 	import InstagramFeed from '#lib/components/site/InstagramFeed.svelte';
-	import { site } from '#lib/site.ts';
+	import { nav, site } from '#lib/site.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	/** Every section from the nav except News (shown above), plus info pages that are not in the nav. */
+	let more = $derived([
+		...nav
+			.filter((item) => item.href !== '/posts')
+			.map((item) => ({ href: item.href, title: item.label, excerpt: item.teaser })),
+		...data.extraPages.map((p) => ({ href: `/${p.slug}`, title: p.title, excerpt: p.excerpt }))
+	]);
 
 	/** Who we are, for Google's knowledge panel and AI answers. */
 	let schema = $derived.by(() => {
@@ -76,29 +84,27 @@
 	<InstagramFeed {posts} />
 {/await}
 
-{#if data.pages.length}
-	<section class="mx-auto mt-28 max-w-4xl px-4">
-		<h2 class="mb-6 text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
-			Mehr von uns
-		</h2>
-		<ul class="border-t-2 border-ink">
-			{#each [{ slug: 'merch', title: 'Merch', excerpt: 'Hoodies und Shirts mit Karlsruhe-Print.' }, { slug: 'hochschulsport', title: 'Hochschulsport', excerpt: 'Trainings, Zeiten und die WhatsApp-Gruppe.' }, ...data.pages] as p (p.slug)}
-				<li class="border-b border-ink/15">
-					<a href="/{p.slug}" class="group flex items-baseline justify-between gap-6 py-5">
-						<span>
-							<span
-								class="block text-3xl font-extrabold uppercase [font-stretch:75%] transition group-hover:text-red sm:text-4xl"
-							>
-								{p.title}
-							</span>
-							<span class="mt-1 block text-grey">{p.excerpt}</span>
+<section class="mx-auto mt-28 max-w-4xl px-4">
+	<h2 class="mb-6 text-center text-5xl font-extrabold uppercase [font-stretch:75%] sm:text-7xl">
+		Mehr von uns
+	</h2>
+	<ul class="border-t-2 border-ink">
+		{#each more as p (p.href)}
+			<li class="border-b border-ink/15">
+				<a href={p.href} class="group flex items-baseline justify-between gap-6 py-5">
+					<span>
+						<span
+							class="block text-3xl font-extrabold uppercase [font-stretch:75%] transition group-hover:text-red sm:text-4xl"
+						>
+							{p.title}
 						</span>
-						<span aria-hidden="true" class="text-3xl text-red transition group-hover:translate-x-1">
-							→
-						</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</section>
-{/if}
+						<span class="mt-1 block text-grey">{p.excerpt}</span>
+					</span>
+					<span aria-hidden="true" class="text-3xl text-red transition group-hover:translate-x-1">
+						→
+					</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</section>

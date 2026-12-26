@@ -1,40 +1,38 @@
 <script lang="ts">
 	import BrandIcon from './BrandIcon.svelte';
-	import { site } from '#lib/site.ts';
+	import { legalNav, nav, site } from '#lib/site.ts';
 	import Logo from './Logo.svelte';
+
+	const link = 'py-1.5 hover:text-red sm:py-1';
+	const external = { rel: 'noopener noreferrer', target: '_blank' };
 </script>
 
 <footer class="relative mt-24 bg-ink text-paper">
-	<div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-3">
-		<Logo light class="h-14" />
-		<address class="text-sm leading-relaxed text-paper/80 not-italic">
+	<div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-14 lg:grid-cols-4">
+		<Logo light class="col-span-2 h-14 lg:col-span-1" />
+		<address class="col-span-2 text-sm leading-relaxed text-paper/80 not-italic lg:col-span-1">
 			{#each site.address as line (line)}{line}<br />{/each}
-			<a class="mt-2 inline-block hover:text-red" href="mailto:{site.email}">
+			<a class="mt-1 inline-block py-1.5 hover:text-red" href="mailto:{site.email}">
 				{site.email}
 			</a>
 		</address>
-		<div class="flex flex-col gap-2 text-sm">
-			<a
-				class="inline-flex items-center gap-2 hover:text-red"
-				href={site.instagram.url}
-				rel="noopener noreferrer"
-				target="_blank"
-			>
+		<nav class="flex flex-col items-start text-sm" aria-label="Seiten">
+			{#each nav as item (item.href)}
+				<a class={link} href={item.href}>{item.label}</a>
+			{/each}
+		</nav>
+		<div class="flex flex-col items-start text-sm">
+			<a class="inline-flex items-center gap-2 {link}" href={site.instagram.url} {...external}>
 				<BrandIcon name="instagram" /> Instagram
 			</a>
-			<a
-				class="inline-flex items-center gap-2 hover:text-red"
-				href={site.whatsapp.community}
-				rel="noopener noreferrer"
-				target="_blank"
-			>
+			<a class="inline-flex items-center gap-2 {link}" href={site.whatsapp.community} {...external}>
 				<BrandIcon name="whatsapp" /> WhatsApp-Community
 			</a>
-			<a class="hover:text-red" href={site.tickets} rel="noopener noreferrer" target="_blank">
-				Event-Tickets
-			</a>
-			<a class="hover:text-red" href="/impressum">Impressum</a>
-			<a class="hover:text-red" href="/datenschutz">Datenschutz</a>
+			<a class={link} href={site.tickets} {...external}>Event-Tickets</a>
+			<a class={link} href="/links">Alle Links</a>
+			{#each legalNav as item (item.href)}
+				<a class={link} href={item.href}>{item.label}</a>
+			{/each}
 		</div>
 	</div>
 </footer>

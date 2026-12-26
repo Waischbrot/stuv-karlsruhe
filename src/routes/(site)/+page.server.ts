@@ -1,4 +1,5 @@
 import { listFeed, listPages, nextEvent } from '#lib/server/services/entries.ts';
+import { nav } from '#lib/site.ts';
 import { latestInstagram } from '#lib/server/services/instagram.ts';
 import type { PageServerLoad } from './$types';
 
@@ -9,7 +10,7 @@ export const load: PageServerLoad = async () => {
 	return {
 		event,
 		feed: feed.filter((e) => e.id !== event?.id),
-		pages: pages.filter((p) => p.slug !== 'studi-guide'),
+		extraPages: pages.filter((p) => !nav.some((item) => item.href === `/${p.slug}`)),
 		instagram
 	};
 };

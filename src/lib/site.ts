@@ -30,14 +30,44 @@ export const site = {
 	pageMascot: { ada: ['abschluss', 'cap'] } as Record<string, string[]>
 } as const;
 
+/**
+ * The site's sections, single source for header (desktop + mobile), footer and the
+ * "Alles von der StuV" overview on the home page. Order = importance for students.
+ * Home is the logo, legal pages live only in the footer.
+ */
 export const nav = [
-	{ href: '/', label: 'Home' },
-	{ href: '/posts', label: 'News' },
-	{ href: '/merch', label: 'Merch' },
-	{ href: '/hochschulsport', label: 'Sport' },
-	{ href: '/studi-guide', label: 'Studi-Guide' },
-	{ href: '/ueber-uns', label: 'Über uns' },
-	{ href: '/kummerkasten', label: 'Kummerkasten' }
+	{ href: '/posts', label: 'News', teaser: 'Events, Partys und was an der DHBW gerade los ist.' },
+	{
+		href: '/hochschulsport',
+		label: 'Sport',
+		teaser: 'Basketball, Volleyball, Badminton, Laufen und Bouldern. Kostenlos für alle Studis.'
+	},
+	{ href: '/merch', label: 'Merch', teaser: 'Hoodies und Shirts mit Karlsruhe-Print.' },
+	{
+		href: '/studi-guide',
+		label: 'Studi-Guide',
+		teaser: 'Alles, was du im Studium an der DHBW Karlsruhe wirklich brauchst.'
+	},
+	{
+		href: '/ada',
+		label: 'AdA-Schein',
+		teaser: 'Werde offiziell Ausbilder*in, neben dem Studium und direkt am Campus.'
+	},
+	{
+		href: '/ueber-uns',
+		label: 'Über uns',
+		teaser: 'Studis für Studis. Wer wir sind und wie du dabei bist.'
+	},
+	{
+		href: '/kummerkasten',
+		label: 'Kummerkasten',
+		teaser: 'Sag uns anonym, was im Studium nicht rund läuft.'
+	}
+] as const;
+
+export const legalNav = [
+	{ href: '/impressum', label: 'Impressum' },
+	{ href: '/datenschutz', label: 'Datenschutz' }
 ] as const;
 
 /** Uni portals students need constantly. Shown on home and /links. */

@@ -15,7 +15,7 @@
 <header class="sticky top-0 z-40 border-b border-ink/5 bg-paper/85 backdrop-blur-md">
 	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
 		<a href="/" aria-label="{site.name}, Startseite"><Logo class="h-10" /></a>
-		<nav class="hidden items-center gap-6 lg:flex" aria-label="Hauptnavigation">
+		<nav class="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Hauptnavigation">
 			{#each nav as item (item.href)}
 				<a
 					href={item.href}
