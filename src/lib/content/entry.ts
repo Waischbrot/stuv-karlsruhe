@@ -5,6 +5,11 @@ import { parseBerlinLocal } from './time.ts';
 export const ENTRY_KINDS = ['post', 'event', 'page'] as const;
 export type EntryKind = (typeof ENTRY_KINDS)[number];
 
+/** `?kind=` query value → EntryKind, or undefined if missing/unknown. */
+export function parseKind(value: string | null | undefined): EntryKind | undefined {
+	return ENTRY_KINDS.find((k) => k === value);
+}
+
 export const KIND_LABELS: Record<EntryKind, string> = {
 	post: 'Post',
 	event: 'Event',

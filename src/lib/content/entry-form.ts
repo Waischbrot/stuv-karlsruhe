@@ -55,7 +55,7 @@ export function toForm(e: EntryLike): EntryFormValues {
 		slug: e.slug,
 		excerpt: e.excerpt,
 		body: e.body,
-		card: cardSchema.parse(e.card),
+		card: e.card,
 		coverId: e.coverId,
 		startsAt: e.startsAt ? toBerlinLocal(e.startsAt) : '',
 		endsAt: e.endsAt ? toBerlinLocal(e.endsAt) : '',

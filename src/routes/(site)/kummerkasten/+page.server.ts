@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
-import { text } from '#lib/server/form.ts';
-import { createFeedback, feedbackSchema } from '#lib/server/services/feedback.ts';
+import { feedbackSchema } from '#lib/content/feedback.ts';
+import { text, validate } from '#lib/server/form.ts';
+import { createFeedback } from '#lib/server/services/feedback.ts';
 import { createRateLimiter } from '#lib/server/rate-limit.ts';
 import type { Actions } from './$types';
 
@@ -23,10 +24,10 @@ export const actions: Actions = {
 		if (!allow(getClientAddress()))
 			return fail(429, { values, error: 'Zu viele Nachrichten. Bitte versuch es später nochmal.' });
 
-		const parsed = feedbackSchema.safeParse(values);
-		if (!parsed.success) return fail(400, { values, error: parsed.error.issues[0].message });
+		const { data, failure } = validate(feedbackSchema, values, { values });
+		if (failure) return failure;
 
-		await createFeedback(parsed.data);
+		await createFeedback(data);
 		return { sent: true };
 	}
 };

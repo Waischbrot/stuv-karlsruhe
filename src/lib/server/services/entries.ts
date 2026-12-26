@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, isNotNull, lte, ne, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, isNotNull, like, lte, ne, or, sql } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { entry, type Entry } from '#lib/server/db/schema.ts';
 import type { EntryInput, EntryKind } from '#lib/content/entry.ts';
@@ -48,7 +48,7 @@ export async function getBySlug(slug: string, kinds: EntryKind[], includeDrafts 
 		.where(
 			and(
 				eq(entry.slug, slug),
-				or(...kinds.map((k) => eq(entry.kind, k))),
+				inArray(entry.kind, kinds),
 				includeDrafts ? undefined : isPublished()
 			)
 		)
@@ -79,16 +79,47 @@ export async function getById(id: string) {
 	return found;
 }
 
+/** Free slug for `wanted`: the base itself or the lowest free `base-N`, in one query. */
 async function uniqueSlug(wanted: string, ownId?: string): Promise<string> {
 	const base = slugify(wanted) || 'beitrag';
+	const rows = await db
+		.select({ slug: entry.slug })
+		.from(entry)
+		.where(
+			and(
+				// slugify() only yields a-z, 0-9 and '-', so no LIKE wildcards to escape.
+				or(eq(entry.slug, base), like(entry.slug, `${base}-%`)),
+				ownId ? ne(entry.id, ownId) : undefined
+			)
+		);
+	const taken = new Set(rows.map((r) => r.slug));
 	for (let i = 1; ; i++) {
 		const candidate = i === 1 ? base : `${base}-${i}`;
-		const [clash] = await db
-			.select({ id: entry.id })
-			.from(entry)
-			.where(and(eq(entry.slug, candidate), ownId ? ne(entry.id, ownId) : undefined))
-			.limit(1);
-		if (!clash) return candidate;
+		if (!taken.has(candidate)) return candidate;
+	}
+}
+
+/** Postgres unique violation (23505), also when wrapped by drizzle. */
+function isUniqueViolation(err: unknown): boolean {
+	for (let e = err; e && typeof e === 'object'; e = (e as { cause?: unknown }).cause) {
+		if ((e as { code?: unknown }).code === '23505') return true;
+	}
+	return false;
+}
+
+/** Runs `write` with a free slug; retries if a concurrent save took the same slug. */
+async function withUniqueSlug<T>(
+	wanted: string,
+	ownId: string | undefined,
+	write: (slug: string) => Promise<T>
+): Promise<T> {
+	for (let attempt = 1; ; attempt++) {
+		const slug = await uniqueSlug(wanted, ownId);
+		try {
+			return await write(slug);
+		} catch (err) {
+			if (attempt >= 5 || !isUniqueViolation(err)) throw err;
+		}
 	}
 }
 
@@ -111,24 +142,26 @@ function toRow(input: EntryInput, current?: Entry) {
 }
 
 export async function createEntry(input: EntryInput, authorId: string) {
-	const slug = await uniqueSlug(input.slug || input.title);
-	const [created] = await db
-		.insert(entry)
-		.values({ ...toRow(input), slug, authorId })
-		.returning();
-	return created;
+	return withUniqueSlug(input.slug || input.title, undefined, async (slug) => {
+		const [created] = await db
+			.insert(entry)
+			.values({ ...toRow(input), slug, authorId })
+			.returning();
+		return created;
+	});
 }
 
 export async function updateEntry(id: string, input: EntryInput) {
 	const current = await getById(id);
 	if (!current) return undefined;
-	const slug = await uniqueSlug(input.slug || input.title, id);
-	const [updated] = await db
-		.update(entry)
-		.set({ ...toRow(input, current), slug })
-		.where(eq(entry.id, id))
-		.returning();
-	return updated;
+	return withUniqueSlug(input.slug || input.title, id, async (slug) => {
+		const [updated] = await db
+			.update(entry)
+			.set({ ...toRow(input, current), slug })
+			.where(eq(entry.id, id))
+			.returning();
+		return updated;
+	});
 }
 
 export async function deleteEntry(id: string) {

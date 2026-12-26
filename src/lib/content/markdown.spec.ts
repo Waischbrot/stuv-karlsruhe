@@ -12,6 +12,11 @@ describe('renderMarkdown', () => {
 		expect(html).not.toContain('href');
 		expect(html).toContain('klick');
 	});
+	it('drops protocol-relative links', () => {
+		expect(renderMarkdown('[a](//evil.example)')).not.toContain('href');
+		expect(renderMarkdown('[a](/\\evil.example)')).not.toContain('href');
+		expect(renderMarkdown('[a](/merch)')).toContain('href="/merch"');
+	});
 	it('opens external links safely', () => {
 		expect(renderMarkdown('[a](https://x.de)')).toContain('rel="noopener noreferrer"');
 		expect(renderMarkdown('[a](/merch)')).not.toContain('target=');
@@ -25,6 +30,7 @@ describe('renderMarkdown images', () => {
 	it('allows same-origin /img and /media paths only', () => {
 		expect(renderMarkdown('![a](/img/x.webp)')).toContain('<img src="/img/x.webp"');
 		expect(renderMarkdown('![a](http://evil.test/x.png)')).not.toContain('<img');
+		expect(renderMarkdown('![a](https://evil.test/x.png)')).not.toContain('<img');
 	});
 	it('turns a lone image into a figure with caption', () => {
 		const html = renderMarkdown('![Alt](/media/abc "Unterschrift")');

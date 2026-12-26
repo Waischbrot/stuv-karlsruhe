@@ -6,23 +6,11 @@ export type FeedEntry = {
 	slug: string;
 	title: string;
 	kind: string;
-	card: Partial<Card>;
+	card: Card;
 	coverId: string | null;
 	startsAt: Date | null;
 	publishedAt: Date | null;
 };
-
-/** Cards stored before a field existed get its default (old rows have no `focus`/`overlay`). */
-export const withCardDefaults = (card: Partial<Card>): Card => ({
-	template: 'bigtype',
-	tone: 'red',
-	headline: '',
-	caption: '',
-	items: [],
-	focus: { x: 50, y: 50 },
-	overlay: true,
-	...card
-});
 
 /** Text the card actually shows: own headline or the entry title. */
 export const cardHeadline = (card: Card, title: string) => card.headline || title;

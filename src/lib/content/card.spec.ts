@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cardShowsTitle, headlineSize, withCardDefaults } from './card-layout.ts';
+import { cardSchema } from './card.ts';
+import { cardShowsTitle, headlineSize } from './card-layout.ts';
 import { toIcs } from './ics.ts';
 
 describe('headlineSize', () => {
@@ -16,7 +17,7 @@ describe('headlineSize', () => {
 });
 
 describe('cardShowsTitle', () => {
-	const card = withCardDefaults({});
+	const card = cardSchema.parse({});
 	it('is true when the card prints the title', () => {
 		expect(cardShowsTitle(card, 'Glühweinparty')).toBe(true);
 	});

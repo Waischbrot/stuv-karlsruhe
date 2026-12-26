@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { parsePrice } from './price.ts';
 
 /** One colour of a product with its photo. */
 export const variantSchema = z.object({
@@ -10,6 +11,22 @@ export const variantSchema = z.object({
 		.refine((s) => s === '' || s.startsWith('/media/') || s.startsWith('/img/'), 'Bild ungültig')
 });
 export type Variant = z.infer<typeof variantSchema>;
+
+export const productSchema = z.object({
+	name: z.string().trim().min(2, 'Name fehlt').max(80),
+	description: z.string().trim().max(500).default(''),
+	price: z.string().transform((s, ctx) => {
+		const cents = parsePrice(s);
+		if (cents === null) ctx.addIssue({ code: 'custom', message: 'Preis ungültig' });
+		return cents ?? 0;
+	}),
+	variants: z.array(variantSchema).min(1, 'Mindestens eine Farbe').max(8),
+	sizes: z.string().trim().max(80).default(''),
+	fits: z.string().trim().max(80).default(''),
+	sort: z.coerce.number().int().min(0).max(9999).default(0),
+	active: z.boolean().default(false)
+});
+export type ProductInput = z.infer<typeof productSchema>;
 
 /** Swatch colours for common colour names; unknown names fall back to grey. */
 const SWATCHES: Record<string, string> = {

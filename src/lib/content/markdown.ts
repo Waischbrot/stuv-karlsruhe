@@ -1,8 +1,8 @@
 import { Marked, type Tokens } from 'marked';
 import { slugify } from './slug.ts';
 
-const SAFE_PROTOCOL = /^(https?:|mailto:|tel:|\/|#)/i;
-const SAFE_IMAGE = /^(https:|\/(media|img)\/)/i;
+const SAFE_PROTOCOL = /^(https?:|mailto:|tel:|\/(?![/\\])|#)/i;
+const SAFE_IMAGE = /^\/(media|img)\//i;
 
 const escape = (s: string) =>
 	s.replace(

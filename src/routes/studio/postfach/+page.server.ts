@@ -1,5 +1,6 @@
+import { fail } from '@sveltejs/kit';
 import { requireAdmin } from '#lib/server/guard.ts';
-import { text } from '#lib/server/form.ts';
+import { parseId, text } from '#lib/server/form.ts';
 import { deleteFeedback, listFeedback, RETENTION_DAYS } from '#lib/server/services/feedback.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -11,6 +12,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 export const actions: Actions = {
 	delete: async ({ request, locals }) => {
 		requireAdmin(locals);
-		await deleteFeedback(text(await request.formData(), 'id'));
+		const id = parseId(text(await request.formData(), 'id'));
+		if (!id) return fail(400, { error: 'Ungültige Nachricht' });
+		await deleteFeedback(id);
 	}
 };
