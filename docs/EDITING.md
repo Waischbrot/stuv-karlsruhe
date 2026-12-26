@@ -60,7 +60,7 @@ Bleibt „Text auf der Karte“ leer, steht der Titel drauf. Lange Texte werden 
 ## Merch und Sport
 
 - **Merch:** Studio → Merch. Pro Produkt Name, Preis, Beschreibung, Größen (z. B. `XS, S, M, L, XL`), Schnitte (z. B. `Unisex, Women’s Fit`) und pro Farbe ein Foto. „Auf der Seite zeigen“ aus = ausgeblendet
-- **Sport:** Studio → Sport. Trainings mit Wochentag, Uhrzeit und Halle pflegen, die Seite zeigt daraus den Wochenplan
+- **Sport:** Studio → Sport. Pro Sportart Beschreibung, Zielgruppe, ungefähre Zeiten, Ort, was man mitbringt und optional einen eigenen WhatsApp-Link pflegen. Ohne Link gilt die allgemeine Sportgruppe
 
 ## Admins
 

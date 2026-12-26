@@ -5,7 +5,6 @@
 	"packageManager": "pnpm@10.30.3",
 	"type": "module",
 	"imports": {
-		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
@@ -21,7 +20,7 @@
 		"test": "vitest --run && playwright test",
 		"test:e2e": "playwright test",
 		"mascot": "node scripts/build-mascot.mjs",
-		"db:start": "docker compose up -d --wait db",
+		"db:start": "POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-stuv} docker compose up -d --wait db",
 		"db:push": "drizzle-kit push",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
@@ -50,11 +49,13 @@
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.24.1",
 		"globals": "^17.14.0",
+		"marked": "^18.4.0",
 		"mode-watcher": "^1.1.0",
 		"postgres": "^4.1.1",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
 		"prettier-plugin-tailwindcss": "^0.8.1",
+		"qrcode": "^1.5.4",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"svelte-sonner": "^1.2.3",
@@ -65,15 +66,13 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8",
-		"vitest": "^5.1.0"
+		"vitest": "^5.1.0",
+		"zod": "^4.6.7"
 	},
 	"dependencies": {
 		"@fontsource-variable/bricolage-grotesque": "^5.3.0",
 		"@fontsource/gochi-hand": "^5.3.0",
 		"@fontsource/instrument-serif": "^5.3.0",
-		"marked": "^18.4.0",
-		"qrcode": "^1.5.4",
-		"sharp": "^0.35.6",
-		"zod": "^4.6.7"
+		"sharp": "^0.35.6"
 	}
 }

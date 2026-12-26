@@ -41,20 +41,20 @@ SvelteKit-Routing: `+page.svelte` = Seite, `+page.server.ts` = Daten laden (`loa
 
 ## Datenmodell
 
-| Tabelle                                      | Inhalt                                                                                            |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `entry`                                      | Posts, Events, Infoseiten (`kind`). Event-Felder nur bei `event`. `published_at = null` → Entwurf |
-| `media`                                      | Bild-Metadaten. Datei liegt als `<UPLOAD_DIR>/<id>.webp`                                          |
-| `feedback`                                   | Kummerkasten. Auto-Löschung nach 180 Tagen                                                        |
-| `invite`                                     | Einladungen. Nur SHA-256-Hash des Tokens, 7 Tage gültig, einmalig                                 |
-| `product`                                    | Merch: Preis, `variants` (Farbe + Foto), Größen, Schnitte, aktiv/Reihenfolge                      |
-| `sport_session`                              | Wochenplan Hochschulsport (Wochentag 1 bis 7, Uhrzeit als Text)                                   |
-| `app_setting`                                | Laufzeitwerte, z. B. erneuerter Instagram-Token                                                   |
-| `user`, `session`, `account`, `verification` | Better Auth (generiert)                                                                           |
+| Tabelle                                      | Inhalt                                                                                                                                   |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `entry`                                      | Posts, Events, Infoseiten (`kind`). Event-Felder nur bei `event`. `published_at = null` → Entwurf                                        |
+| `media`                                      | Bild-Metadaten. Datei liegt als `<UPLOAD_DIR>/<id>.webp`                                                                                 |
+| `feedback`                                   | Kummerkasten. Auto-Löschung nach 180 Tagen                                                                                               |
+| `invite`                                     | Einladungen. Nur SHA-256-Hash des Tokens, 7 Tage (Bootstrap: 1 Stunde) gültig, einmalig                                                  |
+| `product`                                    | Merch: Preis, `variants` (Farbe + Foto), Größen, Schnitte, aktiv/Reihenfolge                                                             |
+| `sport`                                      | Sportarten mit Beschreibung, Zielgruppe, ungefähren Zeiten, Ort, Mitbringen, WhatsApp-Link (leer = allgemeine Sportgruppe aus `site.ts`) |
+| `app_setting`                                | Laufzeitwerte, z. B. erneuerter Instagram-Token                                                                                          |
+| `user`, `session`, `account`, `verification` | Better Auth (generiert)                                                                                                                  |
 
 Ein Beitrag hat zwei Darstellungen:
 
-- **Karte** (`entry.card`, JSONB): das Vorschaubild in Feed, Startseite und „Mehr News“. Beschreibt Vorlage, Farbe, Text, bei Fotos Fokuspunkt und ob Text auf dem Foto steht. Gerendert von `PostCard.svelte` als HTML (keine Bilddatei), Schriftgröße per `headlineSize()` aus Textlänge und längstem Wort, damit nichts überläuft. Ältere Karten ohne neue Felder bekommen Standardwerte (`withCardDefaults`)
+- **Karte** (`entry.card`, JSONB): das Vorschaubild in Feed, Startseite und „Mehr News“. Beschreibt Vorlage, Farbe, Text, bei Fotos Fokuspunkt und ob Text auf dem Foto steht. Gerendert von `PostCard.svelte` als HTML (keine Bilddatei), Schriftgröße per `headlineSize()` aus Textlänge und längstem Wort, damit nichts überläuft. Standardwerte stehen nur in `cardSchema` (`content/card.ts`)
 - **Artikel** (`EntryArticle.svelte`): Titel zentriert, Datum bzw. Event-Infos, dann Markdown. Bilder stehen im Text: ein Bild allein = Figur mit Bildunterschrift (Titel im Markdown), mehrere Bilder ohne Leerzeile = Reihe (`content/markdown.ts`). `Lightbox` öffnet sie groß
 
 Events erscheinen wie Posts in den News; das nächste Event bekommt auf der Startseite einen Countdown, jede Event-Seite eine Kalender-Datei (`/posts/<slug>/kalender.ics`).
@@ -65,8 +65,8 @@ Zeiten werden in UTC gespeichert und in `Europe/Berlin` angezeigt bzw. eingegebe
 
 - Kein öffentlicher Login-Link, keine Registrierung. Accounts nur per Einladung. Rollen: `admin`, `user` (Redaktion)
 - Passwörter ≥ 12 Zeichen, Login-Rate-Limit (Better Auth), Sessions 14 Tage, Secure-Cookies bei HTTPS
-- Strikte CSP mit Nonces, `frame-ancestors 'none'`, nosniff, HSTS, eingeloggte Seiten `no-store`
-- Markdown: rohes HTML wird escaped, Links nur `http(s)`/`mailto`/`tel`/relativ, Bilder nur `https:`, `/media/`, `/img/`
+- Strikte CSP mit Nonces, `img-src 'self' data: blob:` (keine externen Bilder), `frame-ancestors 'none'`, nosniff, HSTS, eingeloggte Seiten `no-store`
+- Markdown: rohes HTML wird escaped, Links nur `http(s)`/`mailto`/`tel`/relativ, Bilder nur `/media/` und `/img/` (externe Bilder blockiert auch die CSP)
 - Uploads werden immer neu als WebP kodiert (max. 2000 px, ohne EXIF/GPS), nie roh ausgeliefert
 - Kummerkasten: Honeypot, Zeitfalle, Rate-Limit pro IP im RAM; IP wird nicht gespeichert. Hinter dem Proxy kommt die IP aus `X-Forwarded-For` (`ADDRESS_HEADER`, `XFF_DEPTH` in `compose.yaml`)
 - Studio, Login und Einladungen: `X-Robots-Tag: noindex` und in `robots.txt` gesperrt
@@ -83,7 +83,8 @@ Zeiten werden in UTC gespeichert und in `Europe/Berlin` angezeigt bzw. eingegebe
 
 - `components/site/Seo.svelte` auf jeder öffentlichen Seite: Titel, Beschreibung, Canonical, Open Graph und Twitter-Card. Ohne eigenes Bild gilt `static/og.jpg` (neu bauen mit `node scripts/og-image.mjs`), sonst die Karte bzw. das erste Bild im Text als 1200×630-JPEG (`/media/<id>/og.jpg`, einmal erzeugt und neben dem Original gespeichert)
 - schema.org-Daten: `Organization` und `WebSite` auf der Startseite, `Event` bzw. `NewsArticle` auf Beitragsseiten. Daraus lernt Google (auch für KI-Antworten), wer die StuV ist
-- `sitemap.xml` listet alle öffentlichen Seiten mit Änderungsdatum, `robots.txt` verweist darauf. Impressum und Datenschutz sind `noindex`
+- `sitemap.xml` listet alle öffentlichen Seiten mit Änderungsdatum, `robots.txt` verweist darauf. Impressum und Datenschutz sind `noindex` und fehlen in der Sitemap
+- Absolute URLs (Canonical, `og:url`, JSON-LD, Sitemap, robots.txt) kommen aus `ORIGIN` (`server/origin.ts`), nie aus dem Host-Header
 
 ## Entscheidungen
 

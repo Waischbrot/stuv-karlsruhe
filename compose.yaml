@@ -1,15 +1,16 @@
-# Local dev:   docker compose up -d db      (then `pnpm dev`)
-# Production:  docker compose --profile app up -d
+# Local dev:   pnpm db:start   (sets POSTGRES_PASSWORD=stuv if unset, then `pnpm dev`)
+# Production:  docker compose --profile app up -d   (POSTGRES_PASSWORD in .env is required)
 #              add `--profile proxy` if this host should terminate TLS itself (Caddy)
 name: stuv
 
 services:
   db:
+    # Major pinned: Postgres minor releases are bugfix/security only.
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-stuv}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stuv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-stuv}
     ports:
       - 127.0.0.1:5432:5432
@@ -28,7 +29,7 @@ services:
       db: { condition: service_healthy }
     env_file: .env
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-stuv}:${POSTGRES_PASSWORD:-stuv}@db:5432/${POSTGRES_DB:-stuv}
+      DATABASE_URL: postgres://${POSTGRES_USER:-stuv}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-stuv}
       UPLOAD_DIR: /data/uploads
       # The app always sits behind a reverse proxy (port is bound to localhost):
       # take the visitor IP from the proxy, for rate limits.
@@ -36,13 +37,29 @@ services:
       XFF_DEPTH: '1'
     ports:
       - 127.0.0.1:3000:3000
+    # Only the uploads volume and /tmp are writable.
+    read_only: true
+    tmpfs:
+      - /tmp
     volumes:
       - uploads:/data/uploads
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/healthz || exit 1']
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
 
   caddy:
     profiles: [proxy]
-    image: caddy:2-alpine
+    image: caddy:2.11-alpine
     restart: unless-stopped
+    depends_on:
+      app: { condition: service_healthy }
+    # No --access-log: Caddy writes no access logs, so no visitor IPs (Kummerkasten) end up on disk.
     command: caddy reverse-proxy --from ${DOMAIN:-stuv-karlsruhe.de} --to app:3000
     ports:
       - 80:80
