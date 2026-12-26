@@ -2,6 +2,8 @@
 
 Website der Studierendenvertretung der DHBW Karlsruhe: eine schnelle, mobile-first Seite im Instagram-Look und ein verstecktes Studio, in dem das Marketing alles selbst pflegt.
 
+> Work in progress. Noch nicht live, Funktionen und Struktur können sich ändern.
+
 **Stack:** SvelteKit 3 · Svelte 5 · TypeScript · Tailwind 4 · shadcn-svelte · Drizzle + Postgres · Better Auth · Docker
 
 ## Was die Seite kann
@@ -48,3 +50,7 @@ Fehlerseiten ansehen (nur im Dev-Modus): `/fehler/404`, `/fehler/500` usw.
 - [docs/MASCOT.md](docs/MASCOT.md): Neue Krokodil-Posen generieren und einbinden
 - [docs/WORKFLOW.md](docs/WORKFLOW.md): Entwicklungsprozess (Anforderung bis Release)
 - [AGENTS.md](AGENTS.md): Regeln für Coding-Agents
+
+## Lizenz
+
+Code unter [MIT](LICENSE). Logos, Maskottchen, Fotos und Texte der StuV Karlsruhe sind davon ausgenommen und dürfen nicht ohne Erlaubnis weiterverwendet werden.
