@@ -1,47 +1,40 @@
 import { fail } from '@sveltejs/kit';
-import { text } from '#lib/server/form.ts';
-import { asc } from 'drizzle-orm';
-import { z } from 'zod';
-import { auth } from '#lib/server/auth.ts';
-import { db } from '#lib/server/db/index.ts';
-import { user } from '#lib/server/db/schema.ts';
+import { parseId, text, validate } from '#lib/server/form.ts';
+import { inviteSchema } from '#lib/content/invite.ts';
 import { requireAdmin } from '#lib/server/guard.ts';
 import { createInvite, listOpenInvites, revokeInvite } from '#lib/server/services/invites.ts';
+import { listUsers, removeUser } from '#lib/server/services/users.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const me = requireAdmin(locals);
-	const [users, invites] = await Promise.all([
-		db
-			.select({ id: user.id, name: user.name, email: user.email, role: user.role })
-			.from(user)
-			.orderBy(asc(user.name)),
-		listOpenInvites()
-	]);
+	const [users, invites] = await Promise.all([listUsers(), listOpenInvites()]);
 	return { users, invites, meId: me.id };
 };
-
-const inviteSchema = z.object({
-	email: z.email('Ungültige E-Mail'),
-	role: z.enum(['user', 'admin'])
-});
 
 export const actions: Actions = {
 	invite: async ({ request, locals }) => {
 		const me = requireAdmin(locals);
-		const parsed = inviteSchema.safeParse(Object.fromEntries(await request.formData()));
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0].message });
+		const fd = await request.formData();
+		const parsed = validate(inviteSchema, {
+			email: text(fd, 'email'),
+			role: text(fd, 'role')
+		});
+		if ('failure' in parsed) return parsed.failure;
 		const link = await createInvite(parsed.data.email, parsed.data.role, me.id);
 		return { link };
 	},
 	revoke: async ({ request, locals }) => {
 		requireAdmin(locals);
-		await revokeInvite(text(await request.formData(), 'id'));
+		const id = parseId(text(await request.formData(), 'id'));
+		if (!id) return fail(400, { error: 'Einladung nicht gefunden.' });
+		await revokeInvite(id);
 	},
 	remove: async ({ request, locals }) => {
 		const me = requireAdmin(locals);
 		const userId = text(await request.formData(), 'id');
+		if (!userId) return fail(400, { error: 'Account nicht gefunden.' });
 		if (userId === me.id) return fail(400, { error: 'Du kannst dich nicht selbst entfernen.' });
-		await auth.api.removeUser({ body: { userId }, headers: request.headers });
+		await removeUser(userId, request.headers);
 	}
 };

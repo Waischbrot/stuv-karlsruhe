@@ -25,4 +25,4 @@ export const auth = betterAuth({
 	]
 });
 
-export type Role = 'admin' | 'user';
+export type { Role } from '#lib/content/invite.ts';
