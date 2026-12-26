@@ -3,6 +3,8 @@ title: Studi-Guide
 excerpt: Alles, was du im Studium an der DHBW Karlsruhe wirklich brauchst. Kurz und ehrlich.
 tone: olive
 ---
+**Hinweis:** Wir überarbeiten den Studi-Guide gerade, bald gibt es hier eine neue Version. Bis dahin kann manches noch veraltet sein.
+
 ## Deine ersten Tage
 
 Neu hier? Willkommen! Die ersten Wochen sind viel auf einmal, das geht allen so.
