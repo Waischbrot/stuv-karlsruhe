@@ -5,36 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1796137600161,
+      "when": 1798302355352,
       "tag": "0000_init",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1796139956076,
-      "tag": "0001_merch_sport_gallery",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1796152246084,
-      "tag": "0002_drop_product_colors",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1796152246800,
-      "tag": "0003_product_variants",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1796213915097,
-      "tag": "0004_drop_gallery",
       "breakpoints": true
     }
   ]

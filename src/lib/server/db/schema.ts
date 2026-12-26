@@ -1,5 +1,7 @@
+import { sql } from 'drizzle-orm';
 import {
 	boolean,
+	check,
 	index,
 	integer,
 	jsonb,
@@ -10,6 +12,7 @@ import {
 	uuid
 } from 'drizzle-orm/pg-core';
 import type { Card } from '#lib/content/card.ts';
+import { ROLES } from '#lib/content/invite.ts';
 import type { Variant } from '#lib/content/product.ts';
 import { user } from './auth.schema.ts';
 
@@ -71,16 +74,20 @@ export const feedback = pgTable('feedback', {
 });
 
 /** One-time invite links. Only the SHA-256 hash of the token is stored. */
-export const invite = pgTable('invite', {
-	id: uuid('id').primaryKey().defaultRandom(),
-	tokenHash: text('token_hash').notNull().unique(),
-	email: text('email').notNull(),
-	role: text('role').notNull().default('user'),
-	expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-	usedAt: timestamp('used_at', { withTimezone: true }),
-	createdBy: text('created_by').references(() => user.id, { onDelete: 'set null' }),
-	createdAt: createdAt()
-});
+export const invite = pgTable(
+	'invite',
+	{
+		id: uuid('id').primaryKey().defaultRandom(),
+		tokenHash: text('token_hash').notNull().unique(),
+		email: text('email').notNull(),
+		role: text('role', { enum: ROLES }).notNull().default('user'),
+		expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+		usedAt: timestamp('used_at', { withTimezone: true }),
+		createdBy: text('created_by').references(() => user.id, { onDelete: 'set null' }),
+		createdAt: createdAt()
+	},
+	(t) => [check('invite_role_check', sql`${t.role} in ('admin', 'user')`)]
+);
 
 export type Entry = typeof entry.$inferSelect;
 export type Media = typeof media.$inferSelect;
@@ -104,16 +111,23 @@ export const product = pgTable('product', {
 	createdAt: createdAt()
 });
 
-/** Weekly Hochschulsport sessions. weekday: 1 = Montag … 7 = Sonntag. */
-export const sportSession = pgTable('sport_session', {
+/** Hochschulsport offers. Current dates live in the WhatsApp groups, the site only describes each sport. */
+export const sport = pgTable('sport', {
 	id: uuid('id').primaryKey().defaultRandom(),
-	sport: text('sport').notNull(),
-	weekday: integer('weekday').notNull(),
-	/** "HH:MM" Berlin wall clock. */
-	startTime: text('start_time').notNull(),
-	endTime: text('end_time').notNull().default(''),
+	name: text('name').notNull(),
+	/** One or two sentences: what happens there. */
+	description: text('description').notNull().default(''),
+	/** Who it is for, level. */
+	audience: text('audience').notNull().default(''),
+	/** Usual rhythm, e.g. "Montags und donnerstags abends". Not a binding schedule. */
+	schedule: text('schedule').notNull().default(''),
 	location: text('location').notNull().default(''),
-	note: text('note').notNull().default(''),
+	/** What to bring, costs. */
+	bring: text('bring').notNull().default(''),
+	/** Own group link, only if the sport has one. The page always has the central WhatsApp CTA. */
+	whatsapp: text('whatsapp').notNull().default(''),
+	sort: integer('sort').notNull().default(0),
+	active: boolean('active').notNull().default(true),
 	createdAt: createdAt()
 });
 
@@ -125,4 +139,4 @@ export const appSetting = pgTable('app_setting', {
 });
 
 export type Product = typeof product.$inferSelect;
-export type SportSession = typeof sportSession.$inferSelect;
+export type Sport = typeof sport.$inferSelect;

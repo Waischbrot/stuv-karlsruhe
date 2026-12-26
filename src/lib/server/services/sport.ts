@@ -1,70 +1,85 @@
 import { asc, eq } from 'drizzle-orm';
-import { z } from 'zod';
 import { db } from '#lib/server/db/index.ts';
-import { sportSession } from '#lib/server/db/schema.ts';
+import { sport } from '#lib/server/db/schema.ts';
+import type { SportInput } from '#lib/content/sport.ts';
 
-const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Uhrzeit im Format HH:MM');
-
-export const sportSchema = z
-	.object({
-		sport: z.string().trim().min(2, 'Sportart fehlt').max(80),
-		weekday: z.coerce.number().int().min(1).max(7),
-		startTime: time,
-		endTime: z.union([time, z.literal('')]).default(''),
-		location: z.string().trim().max(160).default(''),
-		note: z.string().trim().max(300).default('')
-	})
-	.refine((v) => v.endTime === '' || v.endTime > v.startTime, {
-		message: 'Das Ende muss nach dem Beginn liegen',
-		path: ['endTime']
-	});
-
-export type SportInput = z.infer<typeof sportSchema>;
-
-export function listSportSessions() {
-	return db
-		.select()
-		.from(sportSession)
-		.orderBy(asc(sportSession.weekday), asc(sportSession.startTime));
+export function listSports({ activeOnly = false } = {}) {
+	const query = db.select().from(sport).orderBy(asc(sport.sort), asc(sport.name));
+	return activeOnly ? query.where(eq(sport.active, true)) : query;
 }
 
-export async function createSportSession(input: SportInput) {
-	await db.insert(sportSession).values(input);
+export async function createSport(input: SportInput) {
+	await db.insert(sport).values(input);
 }
 
-export async function updateSportSession(id: string, input: SportInput) {
-	await db.update(sportSession).set(input).where(eq(sportSession.id, id));
+export async function updateSport(id: string, input: SportInput) {
+	await db.update(sport).set(input).where(eq(sport.id, id));
 }
 
-export async function deleteSportSession(id: string) {
-	await db.delete(sportSession).where(eq(sportSession.id, id));
+export async function deleteSport(id: string) {
+	await db.delete(sport).where(eq(sport.id, id));
 }
 
-/** Start values taken from the StuV Instagram posts (Basketball, Badminton, Volleyball). Only on an empty table. */
-export async function seedSportSessions() {
-	const [existing] = await db.select({ id: sportSession.id }).from(sportSession).limit(1);
+/**
+ * Start values from the old StuV site (stuv-karlsruhe.de/hochschulsport) and the
+ * StuV sport posts on Instagram. Only on an empty table; the Studio owns them afterwards.
+ */
+export async function seedSports() {
+	const [existing] = await db.select({ id: sport.id }).from(sport).limit(1);
 	if (existing) return;
 	const kant = 'Sporthalle des Kant-Gymnasiums';
 	const huebsch = 'Sporthalle der Heinrich-Hübsch-Schule';
-	await db.insert(sportSession).values([
-		{ sport: 'Basketball', weekday: 1, startTime: '17:30', endTime: '18:30', location: kant },
+	await db.insert(sport).values([
 		{
-			sport: 'Basketball',
-			weekday: 4,
-			startTime: '17:30',
-			endTime: '19:00',
-			location: 'Sporthalle der Hebel-Schule'
+			name: 'Basketball',
+			description: 'Wir spielen zusammen in der Halle. Bring gern deine Freunde mit.',
+			audience: '',
+			schedule: 'Montags 17:30 bis 18:30 Uhr, donnerstags 17:30 bis 19 Uhr.',
+			location: `Montags ${kant}, donnerstags Sporthalle der Hebel-Schule`,
+			bring: '',
+			sort: 10
 		},
 		{
-			sport: 'Badminton',
-			weekday: 2,
-			startTime: '20:30',
-			endTime: '22:00',
-			location: 'Sporthalle der Marylandschule'
+			name: 'Volleyball',
+			description: 'Volleyball in der Halle. Das Training organisiert der KTV.',
+			audience: '',
+			schedule: 'Montags ab 18:30 Uhr, donnerstags 18:15 bis 20 Uhr.',
+			location: `Montags ${kant}, donnerstags ${huebsch}`,
+			bring: '',
+			sort: 20
 		},
-		{ sport: 'Badminton', weekday: 4, startTime: '17:30', endTime: '19:00', location: huebsch },
-		{ sport: 'Volleyball', weekday: 1, startTime: '18:30', endTime: '22:30', location: kant },
-		{ sport: 'Volleyball', weekday: 4, startTime: '18:15', endTime: '20:00', location: huebsch }
+		{
+			name: 'Badminton',
+			description: 'Unsere Badminton-Gruppe trainiert zweimal pro Woche.',
+			audience: '',
+			schedule: 'Dienstags 20:30 bis 22 Uhr, donnerstags 17:30 bis 19 Uhr.',
+			location: `Dienstags Sporthalle der Marylandschule, donnerstags ${huebsch}`,
+			bring: 'Schläger und Bälle gibt es vor Ort, eigene Schläger sind auch willkommen.',
+			sort: 30
+		},
+		{
+			name: 'Laufen',
+			description:
+				'Wir laufen rund 6 km bei etwa 6 Minuten pro Kilometer. Strecke und Tempo passen wir an die Gruppe an.',
+			audience: 'Alle, die locker mitlaufen wollen. Es geht um Spaß, nicht um Bestzeiten.',
+			schedule:
+				'Einmal pro Woche, den Tag stimmen wir in der Gruppe ab. Winter 18 Uhr, Sommer 19 Uhr.',
+			location: 'Treffpunkt am Haupteingang der DHBW',
+			bring: 'Laufschuhe',
+			sort: 40
+		},
+		{
+			name: 'Bouldern',
+			description:
+				'Wir treffen uns mindestens einmal pro Woche in einer der Karlsruher Boulderhallen und probieren die neuen Routen.',
+			audience:
+				'Gemischte kleine Gruppe von Anfänger*innen bis Fortgeschrittene. Neue Leute sind immer willkommen.',
+			schedule: 'Mindestens einmal pro Woche, Tag und Halle stehen in der Gruppe.',
+			location: 'Wechselnd: Boulderwelt, The Rock, Steil oder DAV-Kletterhalle',
+			bring:
+				'Eintritt und Leihschuhe zahlst du selbst, je nach Halle etwa 7 bis 10 Euro plus 3,50 bis 5 Euro für Schuhe.',
+			sort: 50
+		}
 	]);
-	console.info('[seed] inserted sport sessions');
+	console.info('[seed] inserted sports');
 }

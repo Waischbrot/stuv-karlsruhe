@@ -1,49 +1,53 @@
 import { fail } from '@sveltejs/kit';
-import { text } from '#lib/server/form.ts';
+import { sportSchema } from '#lib/content/sport.ts';
+import { parseId, text, validate } from '#lib/server/form.ts';
 import { requireUser } from '#lib/server/guard.ts';
-import {
-	createSportSession,
-	deleteSportSession,
-	listSportSessions,
-	sportSchema,
-	updateSportSession
-} from '#lib/server/services/sport.ts';
+import { createSport, deleteSport, listSports, updateSport } from '#lib/server/services/sport.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	requireUser(locals, url);
-	return { sessions: await listSportSessions() };
+	return { sports: await listSports() };
 };
 
-function parse(data: FormData) {
-	return sportSchema.safeParse({
-		sport: text(data, 'sport'),
-		weekday: text(data, 'weekday'),
-		startTime: text(data, 'startTime'),
-		endTime: text(data, 'endTime'),
-		location: text(data, 'location'),
-		note: text(data, 'note')
+function parse(form: FormData) {
+	return validate(sportSchema, {
+		name: text(form, 'name'),
+		description: text(form, 'description'),
+		audience: text(form, 'audience'),
+		schedule: text(form, 'schedule'),
+		location: text(form, 'location'),
+		bring: text(form, 'bring'),
+		whatsapp: text(form, 'whatsapp'),
+		sort: text(form, 'sort') || '0',
+		active: form.get('active') === 'on'
 	});
 }
+
+const badId = () => fail(400, { error: 'Ungültige Sportart' });
 
 export const actions: Actions = {
 	create: async ({ request, locals }) => {
 		requireUser(locals);
-		const parsed = parse(await request.formData());
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0].message });
-		await createSportSession(parsed.data);
+		const { data, failure } = parse(await request.formData());
+		if (failure) return failure;
+		await createSport(data);
 		return { saved: true };
 	},
 	update: async ({ request, locals }) => {
 		requireUser(locals);
-		const data = await request.formData();
-		const parsed = parse(data);
-		if (!parsed.success) return fail(400, { error: parsed.error.issues[0].message });
-		await updateSportSession(text(data, 'id'), parsed.data);
+		const form = await request.formData();
+		const id = parseId(text(form, 'id'));
+		if (!id) return badId();
+		const { data, failure } = parse(form);
+		if (failure) return failure;
+		await updateSport(id, data);
 		return { saved: true };
 	},
 	delete: async ({ request, locals }) => {
 		requireUser(locals);
-		await deleteSportSession(text(await request.formData(), 'id'));
+		const id = parseId(text(await request.formData(), 'id'));
+		if (!id) return badId();
+		await deleteSport(id);
 	}
 };

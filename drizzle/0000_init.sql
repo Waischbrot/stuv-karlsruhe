@@ -1,4 +1,10 @@
 CREATE TYPE "public"."entry_kind" AS ENUM('post', 'event', 'page');--> statement-breakpoint
+CREATE TABLE "app_setting" (
+	"key" text PRIMARY KEY NOT NULL,
+	"value" text NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "entry" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"kind" "entry_kind" NOT NULL,
@@ -37,7 +43,8 @@ CREATE TABLE "invite" (
 	"used_at" timestamp with time zone,
 	"created_by" text,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "invite_token_hash_unique" UNIQUE("token_hash")
+	CONSTRAINT "invite_token_hash_unique" UNIQUE("token_hash"),
+	CONSTRAINT "invite_role_check" CHECK ("invite"."role" in ('admin', 'user'))
 );
 --> statement-breakpoint
 CREATE TABLE "media" (
@@ -46,6 +53,33 @@ CREATE TABLE "media" (
 	"height" integer NOT NULL,
 	"alt" text DEFAULT '' NOT NULL,
 	"uploaded_by" text,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "product" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"name" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"price_cents" integer NOT NULL,
+	"variants" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"sizes" text DEFAULT '' NOT NULL,
+	"fits" text DEFAULT '' NOT NULL,
+	"sort" integer DEFAULT 0 NOT NULL,
+	"active" boolean DEFAULT true NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "sport" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"name" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"audience" text DEFAULT '' NOT NULL,
+	"schedule" text DEFAULT '' NOT NULL,
+	"location" text DEFAULT '' NOT NULL,
+	"bring" text DEFAULT '' NOT NULL,
+	"whatsapp" text DEFAULT '' NOT NULL,
+	"sort" integer DEFAULT 0 NOT NULL,
+	"active" boolean DEFAULT true NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint

@@ -3,7 +3,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
-	import { WEEKDAYS, weekdayLabel } from '#lib/content/weekdays.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -12,54 +12,83 @@
 
 <svelte:head><title>Sport | Studio</title></svelte:head>
 
-{#snippet fields(s?: (typeof data.sessions)[number])}
-	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+{#snippet fields(s?: (typeof data.sports)[number])}
+	{@const key = s?.id ?? 'new'}
+	<div class="grid gap-3 sm:grid-cols-2">
 		<div class="grid gap-2">
-			<Label for="sport-{s?.id ?? 'new'}">Sportart</Label>
-			<Input id="sport-{s?.id ?? 'new'}" name="sport" value={s?.sport ?? ''} required />
+			<Label for="name-{key}">Sportart</Label>
+			<Input id="name-{key}" name="name" value={s?.name ?? ''} required />
 		</div>
 		<div class="grid gap-2">
-			<Label for="weekday-{s?.id ?? 'new'}">Wochentag</Label>
-			<select
-				id="weekday-{s?.id ?? 'new'}"
-				name="weekday"
-				class="h-9 rounded-md border bg-white px-3 text-sm"
-			>
-				{#each WEEKDAYS as day, i (day)}
-					<option value={i + 1} selected={(s?.weekday ?? 1) === i + 1}>{day}</option>
-				{/each}
-			</select>
-		</div>
-		<div class="grid gap-2">
-			<Label for="start-{s?.id ?? 'new'}">Beginn</Label>
+			<Label for="audience-{key}">Für wen</Label>
 			<Input
-				id="start-{s?.id ?? 'new'}"
-				name="startTime"
-				type="time"
-				value={s?.startTime ?? ''}
-				required
+				id="audience-{key}"
+				name="audience"
+				value={s?.audience ?? ''}
+				placeholder="z. B. Anfänger*innen willkommen"
+			/>
+		</div>
+		<div class="grid gap-2 sm:col-span-2">
+			<Label for="description-{key}">Beschreibung</Label>
+			<Textarea
+				id="description-{key}"
+				name="description"
+				rows={2}
+				value={s?.description ?? ''}
+				placeholder="Was erwartet einen? Ein bis zwei Sätze."
 			/>
 		</div>
 		<div class="grid gap-2">
-			<Label for="end-{s?.id ?? 'new'}">Ende (optional)</Label>
-			<Input id="end-{s?.id ?? 'new'}" name="endTime" type="time" value={s?.endTime ?? ''} />
+			<Label for="schedule-{key}">Wann ungefähr</Label>
+			<Input
+				id="schedule-{key}"
+				name="schedule"
+				value={s?.schedule ?? ''}
+				placeholder="z. B. Montags und donnerstags abends"
+			/>
 		</div>
-		<div class="grid gap-2 sm:col-span-1 lg:col-span-2">
-			<Label for="loc-{s?.id ?? 'new'}">Ort</Label>
-			<Input id="loc-{s?.id ?? 'new'}" name="location" value={s?.location ?? ''} />
+		<div class="grid gap-2">
+			<Label for="location-{key}">Wo</Label>
+			<Input id="location-{key}" name="location" value={s?.location ?? ''} />
 		</div>
-		<div class="grid gap-2 sm:col-span-1 lg:col-span-2">
-			<Label for="note-{s?.id ?? 'new'}">Hinweis</Label>
-			<Input id="note-{s?.id ?? 'new'}" name="note" value={s?.note ?? ''} />
+		<div class="grid gap-2 sm:col-span-2">
+			<Label for="bring-{key}">Mitbringen und Kosten</Label>
+			<Input
+				id="bring-{key}"
+				name="bring"
+				value={s?.bring ?? ''}
+				placeholder="z. B. Hallenschuhe, Schläger gibt es vor Ort"
+			/>
 		</div>
+		<div class="grid gap-2 sm:col-span-2">
+			<Label for="whatsapp-{key}">Link zur WhatsApp-Gruppe (optional)</Label>
+			<Input
+				id="whatsapp-{key}"
+				name="whatsapp"
+				type="url"
+				value={s?.whatsapp ?? ''}
+				placeholder="https://chat.whatsapp.com/… Nur wenn es eine eigene Gruppe gibt"
+			/>
+		</div>
+		<div class="grid gap-2">
+			<Label for="sort-{key}">Reihenfolge</Label>
+			<Input id="sort-{key}" name="sort" type="number" min="0" value={s?.sort ?? 0} />
+		</div>
+		<label class="flex items-center gap-2 self-end text-sm font-semibold">
+			<input type="checkbox" name="active" checked={s?.active ?? true} class="size-4 accent-red" />
+			Auf der Seite zeigen
+		</label>
 	</div>
 {/snippet}
 
 <h1 class="text-3xl font-extrabold tracking-tight">Sport</h1>
-<p class="mt-1 text-sm text-grey">Der Wochenplan der Seite Hochschulsport.</p>
+<p class="mt-1 text-sm text-grey">
+	Die Sportarten auf der Seite Hochschulsport. Aktuelle Termine laufen über die WhatsApp-Gruppen,
+	hier steht nur, was man wissen muss, um dazuzukommen.
+</p>
 
 <section class="mt-6 rounded-2xl bg-white p-5">
-	<h2 class="font-extrabold">Termin hinzufügen</h2>
+	<h2 class="font-extrabold">Sportart hinzufügen</h2>
 	<form method="POST" action="?/create" use:enhance class="mt-4 grid gap-4">
 		{@render fields()}
 		<div><Button type="submit">Hinzufügen</Button></div>
@@ -68,12 +97,12 @@
 </section>
 
 <section class="mt-6 rounded-2xl bg-white p-5">
-	<h2 class="font-extrabold">Termine</h2>
-	{#if data.sessions.length === 0}
-		<p class="mt-3 text-sm text-grey">Noch keine Termine. Die Seite zeigt dann einen Hinweis.</p>
+	<h2 class="font-extrabold">Sportarten</h2>
+	{#if data.sports.length === 0}
+		<p class="mt-3 text-sm text-grey">Noch keine Sportarten. Die Seite zeigt dann einen Hinweis.</p>
 	{:else}
 		<ul class="mt-3 divide-y">
-			{#each data.sessions as s (s.id)}
+			{#each data.sports as s (s.id)}
 				<li class="py-3 text-sm">
 					{#if editing === s.id}
 						<form
@@ -98,11 +127,10 @@
 					{:else}
 						<div class="flex flex-wrap items-center gap-3">
 							<span class="min-w-0 flex-1">
-								<strong>{s.sport}</strong>
-								<span class="text-grey">
-									· {weekdayLabel(s.weekday)}, {s.startTime}{s.endTime ? ` bis ${s.endTime}` : ''}
-									{s.location ? `· ${s.location}` : ''}
-									{s.note ? `· ${s.note}` : ''}
+								<strong>{s.name}</strong>
+								{#if !s.active}<span class="text-grey"> (ausgeblendet)</span>{/if}
+								<span class="block truncate text-grey">
+									{[s.schedule, s.location].filter(Boolean).join(' · ') || 'Noch keine Details'}
 								</span>
 							</span>
 							<Button size="sm" variant="secondary" onclick={() => (editing = s.id)}>
@@ -112,7 +140,7 @@
 								method="POST"
 								action="?/delete"
 								use:enhance={({ cancel }) => {
-									if (!confirm(`${s.sport} löschen?`)) cancel();
+									if (!confirm(`${s.name} löschen?`)) cancel();
 								}}
 							>
 								<input type="hidden" name="id" value={s.id} />
