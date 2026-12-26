@@ -15,5 +15,6 @@ export const actions: Actions = {
 		const id = parseId(text(await request.formData(), 'id'));
 		if (!id) return fail(400, { error: 'Ungültige Nachricht' });
 		await deleteFeedback(id);
+		return { deleted: true };
 	}
 };

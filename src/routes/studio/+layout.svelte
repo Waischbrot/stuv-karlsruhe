@@ -26,14 +26,20 @@
 
 <div class="min-h-svh bg-cream/50">
 	<header class="sticky top-0 z-40 border-b bg-white/90 backdrop-blur">
-		<div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4">
+		<!-- Phone: logo and icons on top, tabs in their own row below (wrapping, never scrolling). -->
+		<div
+			class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 sm:h-14 sm:flex-nowrap sm:py-0"
+		>
 			<a href="/studio" class="mr-2 flex items-center gap-2 font-extrabold">
 				<img src="/logo-stuv.png" alt="" class="h-7 w-auto" /><span class="sr-only">Studio</span>
 			</a>
-			<nav class="flex min-w-0 gap-1 overflow-x-auto text-sm font-semibold">
+			<nav
+				class="order-last -mx-1 flex w-full flex-wrap gap-1 text-sm font-semibold sm:order-none sm:mx-0 sm:w-auto"
+			>
 				{#each items as item (item.href)}
 					<a
 						href={item.href}
+						aria-current={active(item.href) ? 'page' : undefined}
 						class="rounded-full px-3 py-1.5 whitespace-nowrap {active(item.href)
 							? 'bg-ink text-white'
 							: 'hover:bg-ink/5'}"

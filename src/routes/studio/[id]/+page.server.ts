@@ -1,9 +1,9 @@
-import { error, redirect } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import { toForm } from '#lib/content/entry-form.ts';
 import { requireUser } from '#lib/server/guard.ts';
 import { parseId } from '#lib/server/form.ts';
 import { parseEntryForm } from '#lib/server/entry-action.ts';
-import { deleteEntry, getById, updateEntry } from '#lib/server/services/entries.ts';
+import { deleteEntry, getById, isNavPage, updateEntry } from '#lib/server/services/entries.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** Invalid UUIDs in the URL are a 404, not a DB error. */
@@ -17,7 +17,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 	requireUser(locals, url);
 	const entry = await getById(entryId(params.id));
 	if (!entry) error(404, 'Nicht gefunden');
-	return { id: entry.id, values: toForm(entry) };
+	return { id: entry.id, values: toForm(entry), navPage: isNavPage(entry) };
 };
 
 export const actions: Actions = {
@@ -32,7 +32,12 @@ export const actions: Actions = {
 	},
 	delete: async ({ params, locals }) => {
 		requireUser(locals);
-		await deleteEntry(entryId(params.id));
-		redirect(303, '/studio');
+		const deleted = await deleteEntry(entryId(params.id));
+		if (!deleted) {
+			return fail(400, {
+				error: 'Diese Seite ist im Menü verlinkt und kann nicht gelöscht werden'
+			});
+		}
+		redirect(303, '/studio?deleted');
 	}
 };

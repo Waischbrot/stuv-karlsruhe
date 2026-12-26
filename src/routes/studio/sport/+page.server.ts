@@ -32,7 +32,7 @@ export const actions: Actions = {
 		const { data, failure } = parse(await request.formData());
 		if (failure) return failure;
 		await createSport(data);
-		return { saved: true };
+		return { created: true };
 	},
 	update: async ({ request, locals }) => {
 		requireUser(locals);
@@ -49,5 +49,6 @@ export const actions: Actions = {
 		const id = parseId(text(await request.formData(), 'id'));
 		if (!id) return badId();
 		await deleteSport(id);
+		return { deleted: true };
 	}
 };

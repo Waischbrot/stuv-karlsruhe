@@ -3,6 +3,7 @@ import { db } from '#lib/server/db/index.ts';
 import { entry, type Entry } from '#lib/server/db/schema.ts';
 import type { EntryInput, EntryKind } from '#lib/content/entry.ts';
 import { slugify } from '#lib/content/slug.ts';
+import { mediaIdsIn, pruneImages } from '#lib/server/services/media.ts';
 
 const isPublished = () => and(isNotNull(entry.publishedAt), lte(entry.publishedAt, new Date()));
 /** An event counts as upcoming until it ends (or 6h after start if no end is set). */
@@ -79,6 +80,41 @@ export async function getById(id: string) {
 	return found;
 }
 
+/**
+ * Top-level paths of the app (routes, static folders). Pages live at `/<slug>`, so an
+ * entry must never get one of these, or the route would shadow the page.
+ */
+const RESERVED_SLUGS = new Set([
+	'posts',
+	'merch',
+	'hochschulsport',
+	'kummerkasten',
+	'links',
+	'impressum',
+	'datenschutz',
+	'studio',
+	'login',
+	'logout',
+	'einladung',
+	'media',
+	'ig',
+	'healthz',
+	'sitemap-xml',
+	'robots-txt',
+	'kalender',
+	'kalender-ics',
+	'api',
+	'img',
+	'docs',
+	'favicon'
+]);
+
+/** Seeded info pages the site navigation links to. Their address and kind stay fixed. */
+const NAV_PAGE_SLUGS = new Set(['ueber-uns', 'ada', 'studi-guide']);
+
+export const isNavPage = (e: Pick<Entry, 'kind' | 'slug'>) =>
+	e.kind === 'page' && NAV_PAGE_SLUGS.has(e.slug);
+
 /** Free slug for `wanted`: the base itself or the lowest free `base-N`, in one query. */
 async function uniqueSlug(wanted: string, ownId?: string): Promise<string> {
 	const base = slugify(wanted) || 'beitrag';
@@ -94,6 +130,7 @@ async function uniqueSlug(wanted: string, ownId?: string): Promise<string> {
 		);
 	const taken = new Set(rows.map((r) => r.slug));
 	for (let i = 1; ; i++) {
+		if (i === 1 && RESERVED_SLUGS.has(base)) continue;
 		const candidate = i === 1 ? base : `${base}-${i}`;
 		if (!taken.has(candidate)) return candidate;
 	}
@@ -151,19 +188,37 @@ export async function createEntry(input: EntryInput, authorId: string) {
 	});
 }
 
+/** Uploads an entry points at: the cover and every image in the body. */
+const imagesOf = (e: Pick<Entry, 'coverId' | 'body'>) => [
+	...(e.coverId ? [e.coverId] : []),
+	...mediaIdsIn(e.body)
+];
+
 export async function updateEntry(id: string, input: EntryInput) {
 	const current = await getById(id);
 	if (!current) return undefined;
-	return withUniqueSlug(input.slug || input.title, id, async (slug) => {
+	const write = async (slug: string, kind = input.kind) => {
 		const [updated] = await db
 			.update(entry)
-			.set({ ...toRow(input, current), slug })
+			.set({ ...toRow({ ...input, kind }, current), slug })
 			.where(eq(entry.id, id))
 			.returning();
 		return updated;
-	});
+	};
+	const updated = isNavPage(current)
+		? await write(current.slug, 'page')
+		: await withUniqueSlug(input.slug || input.title, id, (slug) => write(slug));
+	const kept = new Set(imagesOf(updated));
+	await pruneImages(imagesOf(current).filter((m) => !kept.has(m)));
+	return updated;
 }
 
-export async function deleteEntry(id: string) {
+/** Deletes the entry and its uploads. Returns false for nav pages, which stay. */
+export async function deleteEntry(id: string): Promise<boolean> {
+	const current = await getById(id);
+	if (!current) return true;
+	if (isNavPage(current)) return false;
 	await db.delete(entry).where(eq(entry.id, id));
+	await pruneImages(imagesOf(current));
+	return true;
 }

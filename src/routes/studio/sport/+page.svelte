@@ -1,16 +1,46 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance, type SubmitFunction } from '$app/forms';
+	import { toast } from 'svelte-sonner';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import type { PageProps } from './$types';
 
-	let { data, form }: PageProps = $props();
+	let { data }: PageProps = $props();
 	let editing = $state<string | null>(null);
+	/** Validation error per form ('new' or the sport id), shown right at that form. */
+	let errors = $state<Record<string, string>>({});
+
+	/** Enhance handler for one form: inline error on failure, toast on success. */
+	function submit(key: string, done: string, after?: () => void): SubmitFunction {
+		return () =>
+			async ({ result, update }) => {
+				await update({ reset: key === 'new' });
+				if (result.type === 'failure') {
+					errors[key] =
+						typeof result.data?.error === 'string' ? result.data.error : 'Speichern fehlgeschlagen';
+				} else if (result.type === 'success') {
+					delete errors[key];
+					toast.success(done);
+					after?.();
+				}
+			};
+	}
+
+	function startEditing(id: string) {
+		delete errors[id];
+		editing = id;
+	}
 </script>
 
 <svelte:head><title>Sport | Studio</title></svelte:head>
+
+{#snippet problem(key: string)}
+	{#if errors[key]}
+		<p class="text-sm font-semibold text-destructive" role="alert">{errors[key]}</p>
+	{/if}
+{/snippet}
 
 {#snippet fields(s?: (typeof data.sports)[number])}
 	{@const key = s?.id ?? 'new'}
@@ -89,11 +119,16 @@
 
 <section class="mt-6 rounded-2xl bg-white p-5">
 	<h2 class="font-extrabold">Sportart hinzufügen</h2>
-	<form method="POST" action="?/create" use:enhance class="mt-4 grid gap-4">
+	<form
+		method="POST"
+		action="?/create"
+		use:enhance={submit('new', 'Hinzugefügt')}
+		class="mt-4 grid gap-4"
+	>
 		{@render fields()}
+		{@render problem('new')}
 		<div><Button type="submit">Hinzufügen</Button></div>
 	</form>
-	{#if form?.error}<p class="mt-3 text-sm font-semibold text-destructive">{form.error}</p>{/if}
 </section>
 
 <section class="mt-6 rounded-2xl bg-white p-5">
@@ -109,14 +144,11 @@
 							method="POST"
 							action="?/update"
 							class="grid gap-4"
-							use:enhance={() =>
-								async ({ result, update }) => {
-									await update({ reset: false });
-									if (result.type === 'success') editing = null;
-								}}
+							use:enhance={submit(s.id, 'Gespeichert', () => (editing = null))}
 						>
 							<input type="hidden" name="id" value={s.id} />
 							{@render fields(s)}
+							{@render problem(s.id)}
 							<div class="flex gap-2">
 								<Button type="submit" size="sm">Speichern</Button>
 								<Button type="button" size="sm" variant="ghost" onclick={() => (editing = null)}>
@@ -133,20 +165,22 @@
 									{[s.schedule, s.location].filter(Boolean).join(' · ') || 'Noch keine Details'}
 								</span>
 							</span>
-							<Button size="sm" variant="secondary" onclick={() => (editing = s.id)}>
+							<Button size="sm" variant="secondary" onclick={() => startEditing(s.id)}>
 								Bearbeiten
 							</Button>
 							<form
 								method="POST"
 								action="?/delete"
-								use:enhance={({ cancel }) => {
-									if (!confirm(`${s.name} löschen?`)) cancel();
+								use:enhance={(input) => {
+									if (!confirm(`${s.name} löschen?`)) return input.cancel();
+									return submit(`delete-${s.id}`, 'Gelöscht')(input);
 								}}
 							>
 								<input type="hidden" name="id" value={s.id} />
 								<Button size="sm" variant="destructive" type="submit">Löschen</Button>
 							</form>
 						</div>
+						{@render problem(`delete-${s.id}`)}
 					{/if}
 				</li>
 			{/each}

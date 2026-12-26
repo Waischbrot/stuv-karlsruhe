@@ -1,4 +1,4 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { fail } from '@sveltejs/kit';
 import { productSchema } from '#lib/content/product.ts';
 import { requireUser } from '#lib/server/guard.ts';
 import { parseId, text, validate } from '#lib/server/form.ts';
@@ -50,7 +50,7 @@ export const actions: Actions = {
 		const { data, failure } = parse(await request.formData());
 		if (failure) return failure;
 		await createProduct(data);
-		redirect(303, '/studio/merch');
+		return { created: true };
 	},
 	save: async ({ request, locals }) => {
 		requireUser(locals);
@@ -67,5 +67,6 @@ export const actions: Actions = {
 		const id = parseId(text(await request.formData(), 'id'));
 		if (!id) return badId();
 		await removeProduct(id);
+		return { deleted: true };
 	}
 };

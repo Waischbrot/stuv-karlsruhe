@@ -7,7 +7,9 @@
 -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
+	import { onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
 	import EntryArticle from '#lib/components/site/EntryArticle.svelte';
 	import FeedItem from '#lib/components/site/FeedItem.svelte';
@@ -23,10 +25,15 @@
 	import { FORM_FIELD, type EntryFormValues } from '#lib/content/entry-form.ts';
 	import { parseBerlinLocal } from '#lib/content/time.ts';
 
-	type Props = { initial: EntryFormValues; error?: string; isNew?: boolean };
+	type Props = {
+		initial: EntryFormValues;
+		isNew?: boolean;
+		/** Info page linked from the site menu: address and kind stay fixed. */
+		navPage?: boolean;
+	};
 	const BODY_PLACEHOLDER =
 		'Erzähl, worum es geht.\n\n## Zwischenüberschrift\n\nText mit **fett** und [Links](https://…).\n\n- Liste';
-	let { initial, error, isNew = false }: Props = $props();
+	let { initial, isNew = false, navPage = false }: Props = $props();
 
 	// The editor works on its own copy of the initial values.
 	// svelte-ignore state_referenced_locally
@@ -66,11 +73,14 @@
 		publishedAt: new Date()
 	});
 
-	$effect(() => {
-		if (page.url.searchParams.has('saved')) toast.success('Gespeichert');
-	});
-	$effect(() => {
-		if (error) toast.error(error);
+	// After creating, the server redirects here with ?saved: toast once, then drop the flag
+	// so reloads and later saves do not repeat it.
+	onMount(() => {
+		if (!page.url.searchParams.has('saved')) return;
+		toast.success(initial.published ? 'Gespeichert und online' : 'Als Entwurf gespeichert');
+		const url = new URL(page.url.href);
+		url.searchParams.delete('saved');
+		void replaceState(url, page.state);
 	});
 
 	async function upload(file: File): Promise<string | undefined> {
@@ -179,6 +189,12 @@
 			if (result.type === 'success') {
 				online = v.published;
 				toast.success(v.published ? 'Gespeichert und online' : 'Als Entwurf gespeichert');
+			} else if (result.type === 'failure') {
+				toast.error(
+					typeof result.data?.error === 'string' ? result.data.error : 'Speichern fehlgeschlagen'
+				);
+			} else if (result.type === 'error') {
+				toast.error('Speichern fehlgeschlagen');
 			}
 		};
 	}}
@@ -191,8 +207,9 @@
 				{#each ENTRY_KINDS as kind (kind)}
 					<button
 						type="button"
-						class={seg(v.kind === kind)}
+						class="{seg(v.kind === kind)} disabled:pointer-events-none disabled:opacity-40"
 						aria-pressed={v.kind === kind}
+						disabled={navPage && kind !== v.kind}
 						onclick={() => (v.kind = kind)}
 					>
 						{KIND_LABELS[kind]}
@@ -247,6 +264,7 @@
 					<Label for="sellTickets">Ticketverkauf</Label>
 					<Switch
 						id="sellTickets"
+						class="data-unchecked:bg-grey/60"
 						bind:checked={sellTickets}
 						onCheckedChange={(on) => {
 							if (!on) v.ticketUrl = '';
@@ -309,7 +327,7 @@
 			{#if !isPage}
 				<div class="flex items-center justify-between gap-3">
 					<Label for="pinned">Oben anpinnen</Label>
-					<Switch id="pinned" bind:checked={v.pinned} />
+					<Switch id="pinned" bind:checked={v.pinned} class="data-unchecked:bg-grey/60" />
 				</div>
 			{/if}
 			<details class="text-sm">
@@ -318,15 +336,23 @@
 					class="mt-2"
 					bind:value={v.slug}
 					placeholder="wird aus dem Titel erzeugt"
-					pattern="[a-z0-9-]*"
+					pattern="[a-z0-9\-]*"
+					title="Nur a–z, 0–9 und Bindestriche"
+					readonly={navPage}
+					aria-describedby={navPage ? 'slug-locked' : undefined}
 				/>
+				{#if navPage}
+					<p id="slug-locked" class="mt-2 text-grey">
+						Die Seite ist im Menü verlinkt, deshalb bleibt die Adresse gleich.
+					</p>
+				{/if}
 			</details>
 		</section>
 		<div
 			class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t bg-white p-3 lg:static lg:border-0 lg:bg-transparent lg:p-0"
 		>
 			{@render saveButtons('h-12 text-base')}
-			{#if !isNew}
+			{#if !isNew && !navPage}
 				<Button
 					type="submit"
 					formaction="?/delete"

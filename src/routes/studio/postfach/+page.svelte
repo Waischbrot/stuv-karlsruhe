@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { toast } from 'svelte-sonner';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { formatDateTime } from '#lib/content/time.ts';
 	import type { PageProps } from './$types';
@@ -28,7 +29,12 @@
 					method="POST"
 					action="?/delete"
 					use:enhance={({ cancel }) => {
-						if (!confirm('Nachricht löschen?')) cancel();
+						if (!confirm('Nachricht löschen?')) return cancel();
+						return async ({ result, update }) => {
+							await update();
+							if (result.type === 'success') toast.success('Gelöscht');
+							else if (result.type === 'failure') toast.error('Löschen fehlgeschlagen');
+						};
 					}}
 				>
 					<input type="hidden" name="id" value={m.id} /><Button

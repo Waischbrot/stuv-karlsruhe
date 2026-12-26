@@ -1,4 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { toast } from 'svelte-sonner';
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import PostCard from '#lib/components/site/PostCard.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { KIND_LABELS } from '#lib/content/entry.ts';
@@ -12,6 +16,15 @@
 		{ kind: 'event', label: 'Events' },
 		{ kind: 'page', label: 'Infoseiten' }
 	] as const;
+
+	// Deleting an entry redirects here with ?deleted: toast once, then drop the flag.
+	onMount(() => {
+		if (!page.url.searchParams.has('deleted')) return;
+		toast.success('Gelöscht');
+		const url = new URL(page.url.href);
+		url.searchParams.delete('deleted');
+		void replaceState(url, page.state);
+	});
 </script>
 
 <svelte:head><title>Studio | StuV Karlsruhe</title></svelte:head>

@@ -157,7 +157,7 @@
 				</div>
 				<div class="flex items-center justify-between gap-3">
 					<Label for="overlay">Text auf dem Foto</Label>
-					<Switch id="overlay" bind:checked={card.overlay} />
+					<Switch id="overlay" bind:checked={card.overlay} class="data-unchecked:bg-grey/60" />
 				</div>
 			{:else}
 				<label

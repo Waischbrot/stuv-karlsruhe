@@ -44,13 +44,16 @@
 		requestAnimationFrame(() => ref?.focus());
 	}
 
-	/** Inserts a block on its own paragraph at the cursor. */
-	function insertBlock(block: string) {
+	/** Inserts a block on its own paragraph at the cursor and returns where it starts. */
+	function insertBlock(block: string): number {
 		const at = ref?.selectionEnd ?? value.length;
 		const before = value.slice(0, at).replace(/\s*$/, '');
 		const after = value.slice(at).replace(/^\s*/, '');
 		value = [before, block, after].filter(Boolean).join('\n\n') + (after ? '' : '\n');
+		return before ? before.length + 2 : 0;
 	}
+
+	const CAPTION = 'Bildunterschrift';
 
 	async function addImages(e: Event & { currentTarget: HTMLInputElement }) {
 		const input = e.currentTarget;
@@ -60,9 +63,15 @@
 			if (id) ids.push(id);
 		}
 		input.value = '';
-		if (ids.length === 1) insertBlock(`![Bildbeschreibung](/media/${ids[0]} "Bildunterschrift")`);
-		else if (ids.length)
-			insertBlock(ids.map((id) => `![Bildbeschreibung](/media/${id})`).join('\n'));
+		if (ids.length === 1) {
+			// Empty alt text; the caption placeholder is selected so you can type over it.
+			const block = `![](/media/${ids[0]} "${CAPTION}")`;
+			const start = insertBlock(block) + block.indexOf(CAPTION);
+			requestAnimationFrame(() => {
+				ref?.focus();
+				ref?.setSelectionRange(start, start + CAPTION.length);
+			});
+		} else if (ids.length) insertBlock(ids.map((id) => `![](/media/${id})`).join('\n'));
 	}
 
 	const tool =
@@ -136,5 +145,6 @@
 </div>
 <p class="mt-2 text-sm text-grey">
 	Mehrere Bilder auf einmal hochladen ergibt eine Bilderreihe. Text in Anführungszeichen hinter dem
-	Bild ist die Bildunterschrift.
+	Bild ist die Bildunterschrift. In die eckigen Klammern kannst du schreiben, was auf dem Bild zu
+	sehen ist, das hilft Menschen mit Screenreader.
 </p>
